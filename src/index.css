@@ -29,3 +29,71 @@ body {
 .font-sans-clean {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
 }
+
+.font-arabic {
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+}
+
+/* ---------------- Undangan digital: animasi ---------------- */
+@keyframes inv-fall {
+  0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translate3d(40px, 110vh, 0) rotate(360deg); opacity: 0; }
+}
+@keyframes inv-rise {
+  0% { transform: translate3d(0, 10vh, 0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.8; }
+  100% { transform: translate3d(-20px, -110vh, 0) scale(1.1); opacity: 0; }
+}
+@keyframes inv-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes inv-zoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+@keyframes inv-spin {
+  to { transform: rotate(360deg); }
+}
+.inv-particle {
+  position: absolute;
+  top: 0;
+  will-change: transform, opacity;
+  animation-name: inv-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.inv-particle.rise {
+  top: auto;
+  bottom: 0;
+  animation-name: inv-rise;
+}
+.inv-float { animation: inv-float 3.2s ease-in-out infinite; }
+.inv-zoom { animation: inv-zoom 12s ease-out both; }
+.inv-spin { animation: inv-spin 6s linear infinite; }
+
+.inv-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.inv-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.inv-cover {
+  transition: transform 1s cubic-bezier(0.7, 0, 0.3, 1), opacity 1s ease;
+}
+.inv-cover.is-open {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+.inv-scroll::-webkit-scrollbar { width: 0; height: 0; }
+.inv-scroll { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-particle, .inv-float, .inv-zoom, .inv-spin { animation: none !important; }
+  .inv-reveal { opacity: 1; transform: none; transition: none; }
+}

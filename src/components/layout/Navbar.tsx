@@ -20,10 +20,9 @@ import {
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
-  const { user, profile, membership, signOut, isConfigured, demoLoginAs } = useAuth();
+  const { user, profile, membership, signOut } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
-  const [demoMenuOpen, setDemoMenuOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -37,82 +36,13 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#F0E7E9]">
-      {/* Top Banner: Supabase status & Quick Persona Switcher for reviewer */}
+      {/* Top Banner */}
       <div className="bg-[#FFF5F7] border-b border-[#F7E6EA] text-xs py-1.5 px-4 text-[#777078]">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 font-medium text-[#A95570]">
-              <span className={`w-2 h-2 rounded-full ${isConfigured ? 'bg-emerald-500 animate-pulse' : 'bg-amber-400'}`} />
-              {isConfigured ? 'Supabase Connected' : 'Demo / Development Mode'}
-            </span>
-            <span className="hidden sm:inline text-neutral-300">|</span>
-            <span className="hidden sm:inline">Platform Syar’i Menemukan Jodoh Menuju Pernikahan</span>
-          </div>
-
-          {/* Quick Role Switcher */}
-          <div className="relative">
-            <button
-              onClick={() => setDemoMenuOpen(!demoMenuOpen)}
-              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-white border border-[#F7E6EA] text-[11px] font-medium text-[#A95570] hover:bg-[#F7E6EA]/40 transition"
-              title="Ganti persona untuk menguji akses"
-            >
-              <Sparkles className="w-3 h-3 text-[#A95570]" />
-              Role Tester: <span className="font-bold underline">{profile?.role === 'admin' ? 'Admin' : membership?.tier === 'free_trial' ? 'Free (7 Hari)' : user ? 'Premium' : 'Guest'}</span>
-              <ChevronDown className="w-3 h-3" />
-            </button>
-
-            {demoMenuOpen && (
-              <div className="absolute right-0 mt-1 w-52 bg-white rounded-lg shadow-lg border border-[#F0E7E9] py-1 z-50">
-                <div className="px-3 py-1.5 text-[10px] uppercase tracking-wider text-[#777078] font-semibold border-b border-[#F0E7E9]">
-                  Pilih Role Pengujian:
-                </div>
-                <button
-                  onClick={() => {
-                    demoLoginAs('free');
-                    setDemoMenuOpen(false);
-                    navigate('/dashboard');
-                  }}
-                  className="w-full text-left px-3 py-1.5 text-xs text-[#29252A] hover:bg-[#FFF5F7] flex items-center justify-between"
-                >
-                  <span>Member Free (Trial)</span>
-                  <span className="text-[10px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">7 Hari</span>
-                </button>
-                <button
-                  onClick={() => {
-                    demoLoginAs('premium');
-                    setDemoMenuOpen(false);
-                    navigate('/dashboard');
-                  }}
-                  className="w-full text-left px-3 py-1.5 text-xs text-[#29252A] hover:bg-[#FFF5F7] flex items-center justify-between"
-                >
-                  <span>Member Premium</span>
-                  <span className="text-[10px] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Full</span>
-                </button>
-                <button
-                  onClick={() => {
-                    demoLoginAs('admin');
-                    setDemoMenuOpen(false);
-                    navigate('/dashboard');
-                  }}
-                  className="w-full text-left px-3 py-1.5 text-xs text-[#29252A] hover:bg-[#FFF5F7] flex items-center justify-between"
-                >
-                  <span>Administrator</span>
-                  <span className="text-[10px] text-[#A95570] bg-[#F7E6EA] px-1.5 py-0.5 rounded">Super</span>
-                </button>
-                <div className="border-t border-[#F0E7E9] mt-1 pt-1">
-                  <button
-                    onClick={() => {
-                      handleSignOut();
-                      setDemoMenuOpen(false);
-                    }}
-                    className="w-full text-left px-3 py-1.5 text-xs text-rose-600 hover:bg-rose-50"
-                  >
-                    Logout (Guest Mode)
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
+          <span className="truncate">Platform Syar’i Menemukan Jodoh Menuju Pernikahan</span>
+          <Link to="/reseller" className="shrink-0 font-semibold text-[#A95570] hover:underline">
+            Jualan Undangan Digital →
+          </Link>
         </div>
       </div>
 

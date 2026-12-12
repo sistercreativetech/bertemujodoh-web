@@ -9,7 +9,7 @@ export const LoginPage: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const { signIn, demoLoginAs, isConfigured } = useAuth();
+  const { signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -32,11 +32,6 @@ export const LoginPage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleQuickDemo = (role: 'free' | 'premium' | 'admin') => {
-    demoLoginAs(role);
-    navigate(from, { replace: true });
   };
 
   return (
@@ -114,41 +109,6 @@ export const LoginPage: React.FC = () => {
             )}
           </button>
         </form>
-
-        {/* 1-Click Tester Persona Buttons */}
-        <div className="pt-2 border-t border-[#F0E7E9] space-y-2.5">
-          <div className="flex items-center justify-between text-[11px] text-[#777078]">
-            <span className="font-semibold flex items-center gap-1 text-[#A95570]">
-              <Sparkles className="w-3.5 h-3.5" />
-              1-Click Akun Uji Coba:
-            </span>
-            <span className="text-[10px] text-gray-400">Instan tanpa form</span>
-          </div>
-
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              onClick={() => handleQuickDemo('free')}
-              className="py-2 px-1 text-[11px] font-medium rounded-lg bg-[#FFF5F7] border border-[#F7E6EA] text-[#A95570] hover:bg-[#F7E6EA] transition text-center"
-            >
-              Member Free
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickDemo('premium')}
-              className="py-2 px-1 text-[11px] font-medium rounded-lg bg-emerald-50 border border-emerald-100 text-emerald-700 hover:bg-emerald-100 transition text-center"
-            >
-              Member Premium
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickDemo('admin')}
-              className="py-2 px-1 text-[11px] font-medium rounded-lg bg-purple-50 border border-purple-100 text-purple-700 hover:bg-purple-100 transition text-center"
-            >
-              Admin
-            </button>
-          </div>
-        </div>
 
         {/* Footer Redirect */}
         <div className="text-center pt-2 text-xs text-[#777078]">

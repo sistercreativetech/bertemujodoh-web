@@ -1,224 +1,226 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Sparkles,
-  Eye,
-  Heart,
-  Palette,
-  CheckCircle,
-  Smartphone,
-  Music,
-  MapPin,
+  BadgeCheck,
   Calendar,
+  Download,
+  Eye,
   Gift,
+  Globe,
+  Heart,
+  Image as ImageIcon,
+  MapPin,
+  Music,
+  Palette,
+  Repeat,
+  Share2,
+  Sparkles,
+  Store,
+  Wand2,
 } from 'lucide-react';
+import { THEMES, THEME_CATEGORIES } from '@/lib/themes';
+import { DEFAULT_PAYMENT_SETTINGS, formatRupiah, getPaymentSettings, type PaymentSettings } from '@/services/orderService';
 
-interface InvitationTheme {
-  id: string;
-  name: string;
-  category: string;
-  colorScheme: string;
-  description: string;
-  imageAccent: string;
-}
-
-const THEMES: InvitationTheme[] = [
-  {
-    id: 'sakura-blush',
-    name: 'Sakura Blush & Rose Gold',
-    category: 'Romantis & Minimalis',
-    colorScheme: 'Blush Pink & Rose',
-    description: 'Nuansa bunga sakura lembut dengan aksen kaligrafi basmalah kontemporer.',
-    imageAccent: 'from-[#FFF0F3] to-[#FCE4EC]',
-  },
-  {
-    id: 'emerald-syari',
-    name: 'Royal Emerald Syar’i',
-    category: 'Elegan Islami',
-    colorScheme: 'Hijau Zamrud & Emas',
-    description: 'Kesan agung dan teduh dengan ornamen arabesque islami tanpa gambar bernyawa.',
-    imageAccent: 'from-emerald-50 to-teal-100',
-  },
-  {
-    id: 'ivory-minimalist',
-    name: 'Ivory Pure Monochrome',
-    category: 'Modern Clean',
-    colorScheme: 'Putih Tulang & Abu Hangat',
-    description: 'Desain bersih dengan tipografi serif editorial modern yang memikat.',
-    imageAccent: 'from-amber-50 to-stone-100',
-  },
-  {
-    id: 'terracotta-earth',
-    name: 'Terracotta Warmth',
-    category: 'Warm Bohemian',
-    colorScheme: 'Terracotta & Sand Beige',
-    description: 'Warna tanah yang hangat, hangat untuk resepsi semi-outdoor dan intim.',
-    imageAccent: 'from-orange-50 to-amber-100',
-  },
+const FEATURES = [
+  { icon: Palette, title: `${THEMES.length} Tema Kekinian`, text: 'Estetik, Korea, Anime, Gen Z, Pantai, Gunung, Jawa, Mekah, Madinah, dan banyak lagi.' },
+  { icon: ImageIcon, title: 'Cover Foto Layar Penuh', text: 'Gambar pembuka elegan dengan nama tamu personal & tombol “Buka Undangan”.' },
+  { icon: Wand2, title: 'AI Penulis Kisah', text: 'Ceritakan singkat, AI merangkai kisah perjalanan cinta kalian.' },
+  { icon: Sparkles, title: 'Desain Sesukamu', text: 'Atur warna, font, dan nyalakan/matikan fitur sesuai kebutuhan.' },
+  { icon: Calendar, title: 'Countdown & Kalender', text: 'Hitung mundur hari H dan simpan jadwal ke Google Calendar.' },
+  { icon: MapPin, title: 'Peta Lokasi', text: 'Tombol Google Maps untuk tiap acara: akad, resepsi, ngunduh mantu.' },
+  { icon: Heart, title: 'RSVP & Ucapan', text: 'Konfirmasi kehadiran & doa tamu tersimpan rapi dan real-time.' },
+  { icon: Gift, title: 'Amplop Digital', text: 'Rekening, e-wallet, dan alamat kirim kado dengan tombol salin.' },
+  { icon: Music, title: 'Musik Latar', text: 'Unggah lagu favoritmu, diputar otomatis saat undangan dibuka.' },
+  { icon: Share2, title: 'Bagikan per Tamu', text: 'Link personal & pesan WhatsApp otomatis untuk setiap nama tamu.' },
+  { icon: Download, title: 'Download Video', text: 'Teaser video vertikal untuk Story & Status WhatsApp.' },
+  { icon: Globe, title: 'Domain Sendiri', text: 'Request subdomain atau domain pribadi, admin siapkan dalam 24 jam.' },
 ];
 
 export const UndanganCatalogPage: React.FC = () => {
-  const [activePreview, setActivePreview] = useState<InvitationTheme | null>(null);
+  const [cat, setCat] = useState<(typeof THEME_CATEGORIES)[number]>('Semua');
+  const [settings, setSettings] = useState<PaymentSettings>(DEFAULT_PAYMENT_SETTINGS);
+
+  useEffect(() => {
+    getPaymentSettings().then(setSettings).catch(() => undefined);
+  }, []);
+
+  const shown = THEMES.filter((t) => cat === 'Semua' || t.category === cat);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
-      {/* Hero Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7E6EA] text-[#A95570] text-xs font-semibold">
-          <Palette className="w-3.5 h-3.5" />
-          <span>Katalog Tema Undangan Pernikahan Digital</span>
-        </div>
-        <h1 className="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#29252A]">
-          Bagikan Kebahagiaan Menuju Hari Akad & Walimah
-        </h1>
-        <p className="text-xs sm:text-sm text-[#777078] leading-relaxed">
-          Pilihan template responsif ramah smartphone dengan hitung mundur (countdown), navigasi Google Maps, doa tamu & konfirmasi kehadiran (RSVP), serta amplop digital amanah.
-        </p>
-
-        <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-          <Link
-            to="/undangan/alif-dan-nisa"
-            className="px-4 py-2.5 rounded-xl bg-[#A95570] text-white text-xs font-semibold hover:bg-[#92435b] transition flex items-center gap-1.5 shadow-sm shadow-[#A95570]/30"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>Lihat Contoh Undangan Full Live</span>
-          </Link>
-          <Link
-            to="/undangan-builder"
-            className="px-4 py-2.5 rounded-xl border border-[#F0E7E9] bg-white text-xs font-semibold text-[#29252A] hover:bg-[#FFF5F7] transition flex items-center gap-1.5"
-          >
-            <Smartphone className="w-4 h-4 text-[#A95570]" />
-            <span>Buka Editor Undangan (CMS)</span>
-          </Link>
-        </div>
-      </div>
-
-      {/* Grid of Templates */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {THEMES.map((theme) => (
-          <div
-            key={theme.id}
-            className="bg-white rounded-2xl border border-[#F0E7E9] overflow-hidden hover:border-[#F7E6EA] hover:shadow-lg transition flex flex-col justify-between"
-          >
-            {/* Visual Phone Mockup Card */}
-            <div className={`h-56 bg-gradient-to-br ${theme.imageAccent} p-4 flex flex-col items-center justify-center relative group`}>
-              <div className="w-32 h-44 bg-white rounded-2xl shadow-md border border-white/80 p-3 flex flex-col items-center justify-between text-center transform group-hover:scale-105 transition">
-                <span className="text-[9px] text-[#A95570] font-bold uppercase tracking-widest">
-                  Walimatul Ursy
-                </span>
-                <div className="font-serif-editorial text-xs font-bold text-[#29252A] leading-tight">
-                  Aisyah & Rizky
-                </div>
-                <div className="text-[8px] text-[#777078]">
-                  Ahad, 25 Oktober 2026
-                </div>
-                <div className="w-full h-1 bg-[#F7E6EA] rounded-full" />
-              </div>
-
-              <button
-                onClick={() => setActivePreview(theme)}
-                className="absolute inset-0 bg-[#A95570]/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center gap-1.5 text-white text-xs font-semibold backdrop-blur-xs"
-              >
-                <Eye className="w-4 h-4" />
-                <span>Lihat Preview Tema</span>
-              </button>
-            </div>
-
-            {/* Content Details */}
-            <div className="p-4 space-y-2 flex-1 flex flex-col justify-between">
-              <div>
-                <span className="text-[10px] font-semibold text-[#A95570] uppercase">
-                  {theme.category}
-                </span>
-                <h3 className="font-bold text-sm text-[#29252A] mt-0.5">{theme.name}</h3>
-                <p className="text-xs text-[#777078] mt-1 line-clamp-2 leading-relaxed">
-                  {theme.description}
-                </p>
-              </div>
-
-              <div className="pt-3 border-t border-[#F0E7E9] flex items-center justify-between">
-                <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
-                  Tersedia di Paket 6 & 12 Bulan
-                </span>
-              </div>
-            </div>
+    <div className="space-y-20 pb-20">
+      {/* HERO */}
+      <section className="bg-gradient-to-b from-[#FFF5F7] to-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-10 text-center space-y-5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7E6EA] text-[#A95570] text-xs font-semibold">
+            <Sparkles className="w-3.5 h-3.5" /> Undangan Digital Builder
           </div>
-        ))}
-      </div>
+          <h1 className="font-serif-editorial text-4xl sm:text-5xl font-bold text-[#29252A] leading-tight">
+            Undangan Pernikahan Digital
+            <br />
+            <span className="text-[#A95570]">yang Benar-Benar Kamu Banget</span>
+          </h1>
+          <p className="text-sm sm:text-base text-[#777078] max-w-2xl mx-auto leading-relaxed">
+            Desain sendiri dari {THEMES.length} tema kekinian, pilih fitur sesukamu, biarkan AI menulis kisah cinta kalian, lalu bagikan ke semua tamu. <b>Hanya sekali bayar.</b>
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <Link to="/undangan-builder" className="px-6 py-3 rounded-xl bg-[#A95570] text-white text-sm font-bold hover:bg-[#92435b] shadow-lg shadow-[#A95570]/25">
+              Mulai Buat Gratis
+            </Link>
+            <a href="#tema" className="px-6 py-3 rounded-xl bg-white border border-[#F0E7E9] text-sm font-bold text-[#29252A] hover:bg-[#FFF5F7]">
+              Lihat Tema
+            </a>
+          </div>
+          <p className="text-[11px] text-[#777078]">Buat & pratinjau gratis · Bayar saat ingin menerbitkan</p>
+        </div>
+      </section>
 
-      {/* Feature Highlights */}
-      <div className="bg-[#FFF5F7] rounded-3xl p-6 sm:p-8 border border-[#F7E6EA] grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-        <div className="space-y-2">
-          <Smartphone className="w-6 h-6 text-[#A95570] mx-auto" />
-          <h4 className="font-bold text-xs text-[#29252A]">100% Mobile Friendly</h4>
-          <p className="text-[11px] text-[#777078]">Tampilan optimal di layar ponsel tamu undangan.</p>
+      {/* THEMES */}
+      <section id="tema" className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 scroll-mt-24">
+        <div className="text-center space-y-2">
+          <h2 className="font-serif-editorial text-3xl font-bold text-[#29252A]">Pilih Tema Favoritmu</h2>
+          <p className="text-sm text-[#777078]">Klik “Lihat Contoh” untuk mencoba undangan langsung di layar.</p>
         </div>
-        <div className="space-y-2">
-          <Calendar className="w-6 h-6 text-[#A95570] mx-auto" />
-          <h4 className="font-bold text-xs text-[#29252A]">Countdown Akad</h4>
-          <p className="text-[11px] text-[#777078]">Penghitung waktu mundur otomatis sampai hari H.</p>
-        </div>
-        <div className="space-y-2">
-          <MapPin className="w-6 h-6 text-[#A95570] mx-auto" />
-          <h4 className="font-bold text-xs text-[#29252A]">Google Maps Venue</h4>
-          <p className="text-[11px] text-[#777078]">Petunjuk arah langsung ke lokasi masjid / gedung.</p>
-        </div>
-        <div className="space-y-2">
-          <Gift className="w-6 h-6 text-[#A95570] mx-auto" />
-          <h4 className="font-bold text-xs text-[#29252A]">Amplop Digital</h4>
-          <p className="text-[11px] text-[#777078]">Salin nomor rekening & QRIS hadiah tanpa potongan.</p>
-        </div>
-      </div>
-
-      {/* Preview Modal */}
-      {activePreview && (
-        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 relative shadow-2xl">
+        <div className="flex justify-center gap-2 flex-wrap">
+          {THEME_CATEGORIES.map((k) => (
             <button
-              onClick={() => setActivePreview(null)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-700"
+              key={k}
+              onClick={() => setCat(k)}
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition ${cat === k ? 'bg-[#29252A] text-white' : 'bg-neutral-100 text-[#777078] hover:bg-neutral-200'}`}
             >
-              ✕
+              {k}
             </button>
-
-            <div className="text-center space-y-1">
-              <span className="text-[10px] font-bold text-[#A95570] uppercase">
-                Demo Tema
-              </span>
-              <h3 className="font-serif-editorial text-xl font-bold text-[#29252A]">
-                {activePreview.name}
-              </h3>
-              <p className="text-xs text-[#777078]">{activePreview.description}</p>
-            </div>
-
-            {/* Mock phone preview */}
-            <div className="border-4 border-neutral-800 rounded-2xl p-4 bg-gradient-to-b from-[#FFF5F7] to-white text-center space-y-3">
-              <p className="text-[10px] font-medium text-[#777078]">Maha Suci Allah yang telah menciptakan pasangan-pasangan...</p>
-              <h4 className="font-serif-editorial text-lg font-bold text-[#A95570]">Fulan & Fulanah</h4>
-              <p className="text-xs text-[#29252A]">Ahad, 25 Oktober 2026</p>
-              <div className="bg-white p-2 rounded-xl border border-[#F0E7E9] text-[10px] text-[#777078]">
-                Masjid Agung Jawa Barat, Bandung
+          ))}
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          {shown.map((t) => (
+            <div key={t.id} className="rounded-3xl overflow-hidden border border-[#F0E7E9] bg-white hover:shadow-xl transition group">
+              <div className="aspect-[3/4] relative flex flex-col items-center justify-center text-center p-4 text-white" style={{ background: `linear-gradient(160deg, ${t.colors.coverFrom}, ${t.colors.coverTo})` }}>
+                <span className="text-4xl mb-3 group-hover:scale-110 transition">{t.emoji}</span>
+                <p className="text-[9px] uppercase tracking-[0.3em] opacity-80">The Wedding of</p>
+                <p className="text-2xl" style={{ fontFamily: t.font === 'script' ? "'Great Vibes', cursive" : t.font === 'display' ? "'Bebas Neue', sans-serif" : t.font === 'playful' ? "'Fredoka', sans-serif" : t.font === 'mono' ? "'Courier Prime', monospace" : "'Cormorant Garamond', serif" }}>
+                  Alif & Nisa
+                </p>
+                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/20 backdrop-blur text-[9px] font-semibold">{t.category}</span>
+              </div>
+              <div className="p-3.5 space-y-2">
+                <p className="text-sm font-bold text-[#29252A]">{t.name}</p>
+                <p className="text-[11px] text-[#777078] line-clamp-2 min-h-[2.5em]">{t.desc}</p>
+                <Link
+                  to={`/undangan/contoh/${t.id}`}
+                  target="_blank"
+                  className="w-full py-2 rounded-xl border border-[#F0E7E9] text-[11px] font-semibold text-[#A95570] hover:bg-[#FFF5F7] flex items-center justify-center gap-1"
+                >
+                  <Eye className="w-3.5 h-3.5" /> Lihat Contoh
+                </Link>
               </div>
             </div>
+          ))}
+        </div>
+      </section>
 
-            <div className="pt-2 flex gap-3">
-              <Link
-                to="/register"
-                onClick={() => setActivePreview(null)}
-                className="flex-1 py-2.5 rounded-xl bg-[#A95570] text-white text-xs font-semibold text-center hover:bg-[#92435b]"
-              >
-                Gunakan Tema Ini (Daftar)
-              </Link>
-              <button
-                onClick={() => setActivePreview(null)}
-                className="px-4 py-2.5 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#777078]"
-              >
-                Tutup
-              </button>
+      {/* FEATURES */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <div className="text-center space-y-2">
+          <h2 className="font-serif-editorial text-3xl font-bold text-[#29252A]">Semua yang Kamu Butuhkan</h2>
+          <p className="text-sm text-[#777078]">Fitur lengkap, kamu bebas pilih mana yang ditampilkan.</p>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {FEATURES.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="p-5 rounded-2xl border border-[#F0E7E9] bg-white flex gap-3">
+              <div className="w-10 h-10 shrink-0 rounded-xl bg-[#FFF5F7] text-[#A95570] flex items-center justify-center">
+                <Icon className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-sm font-bold text-[#29252A]">{title}</p>
+                <p className="text-xs text-[#777078] leading-relaxed mt-0.5">{text}</p>
+              </div>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* PRICING */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
+        <div className="text-center space-y-2">
+          <h2 className="font-serif-editorial text-3xl font-bold text-[#29252A]">Harga Transparan</h2>
+          <p className="text-sm text-[#777078]">Tanpa langganan. Bayar sekali, undangan aktif selamanya.</p>
+        </div>
+        <div className="grid md:grid-cols-2 gap-5">
+          <div className="p-7 rounded-3xl border-2 border-[#A95570] bg-white space-y-4 relative">
+            <span className="absolute -top-3 left-7 px-3 py-0.5 rounded-full bg-[#A95570] text-white text-[10px] font-bold">Paling Populer</span>
+            <p className="text-sm font-bold text-[#29252A]">Undangan Digital</p>
+            <p className="text-4xl font-bold text-[#A95570]">{formatRupiah(settings.invitation_price)}</p>
+            <p className="text-xs text-[#777078]">sekali bayar · 1 undangan</p>
+            <ul className="space-y-2 text-xs text-[#29252A]">
+              {['Semua tema & fitur', 'Link bertemujodoh.my.id/undangan/nama atau subdomain', 'RSVP & ucapan tanpa batas', 'AI penulis kisah', 'Download video teaser', 'Disetujui & aktif maks. 24 jam'].map((x) => (
+                <li key={x} className="flex gap-2">
+                  <BadgeCheck className="w-4 h-4 text-[#A95570] shrink-0" /> {x}
+                </li>
+              ))}
+              <li className="flex gap-2 text-[#777078]">
+                <Globe className="w-4 h-4 shrink-0" /> Domain sendiri (.com/.id) +{formatRupiah(settings.custom_domain_price)}
+              </li>
+            </ul>
+            <Link to="/undangan-builder" className="block text-center py-3 rounded-xl bg-[#A95570] text-white text-sm font-bold hover:bg-[#92435b]">
+              Buat Undangan
+            </Link>
+          </div>
+          <div className="p-7 rounded-3xl border border-[#F0E7E9] bg-[#29252A] text-white space-y-4">
+            <p className="text-sm font-bold">Undangan Builder (Reseller)</p>
+            <p className="text-4xl font-bold">
+              {formatRupiah(settings.reseller_price)}
+              <span className="text-sm font-normal opacity-70">/bulan</span>
+            </p>
+            <p className="text-xs opacity-70">buat & jual undangan sepuasnya</p>
+            <ul className="space-y-2 text-xs">
+              {['Undangan tanpa batas untuk klien', 'Brand kamu sendiri di setiap undangan', 'Jual berkali-kali, harga kamu yang tentukan', 'Semua tema & fitur premium', 'Request domain klien ke admin'].map((x) => (
+                <li key={x} className="flex gap-2">
+                  <BadgeCheck className="w-4 h-4 text-[#F7C6D3] shrink-0" /> {x}
+                </li>
+              ))}
+            </ul>
+            <Link to="/reseller" className="block text-center py-3 rounded-xl bg-white text-[#29252A] text-sm font-bold hover:bg-[#FFF5F7]">
+              Pelajari Paket Reseller
+            </Link>
           </div>
         </div>
-      )}
+        <p className="text-center text-xs text-[#777078]">
+          Ingin desain custom sesuai request? <Link to="/reseller#kontak" className="font-semibold text-[#A95570] underline">Hubungi admin</Link>.
+        </p>
+      </section>
+
+      {/* RESELLER AD */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="rounded-[2rem] p-8 sm:p-12 bg-gradient-to-br from-[#A95570] via-[#8E3F5B] to-[#29252A] text-white grid md:grid-cols-5 gap-8 items-center">
+          <div className="md:col-span-3 space-y-4">
+            <p className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
+              <Store className="w-3.5 h-3.5" /> Peluang Usaha
+            </p>
+            <h2 className="font-serif-editorial text-3xl sm:text-4xl font-bold leading-tight">Masih jual undangan digital secara affiliate?</h2>
+            <p className="text-sm opacity-90 leading-relaxed">
+              Sekarang dengan <b>Undangan Builder</b>, kamu bisa punya <b>brand sendiri</b> dan <b>jual berkali-kali</b>. Cukup bayar{' '}
+              <b>{formatRupiah(settings.reseller_price)} per bulan</b>, pakai untuk jualan undangan digital sepuasnya, dan raih potensi keuntungan hingga puluhan juta
+              setiap bulan.
+            </p>
+            <Link to="/reseller" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-[#29252A] text-sm font-bold">
+              <Repeat className="w-4 h-4" /> Mulai Jualan Sekarang
+            </Link>
+          </div>
+          <div className="md:col-span-2 grid grid-cols-2 gap-3 text-center">
+            {[
+              [`${THEMES.length}+`, 'Tema siap jual'],
+              ['∞', 'Undangan / bulan'],
+              ['100%', 'Brand milikmu'],
+              ['24 jam', 'Domain siap'],
+            ].map(([a, b]) => (
+              <div key={b} className="p-4 rounded-2xl bg-white/10 border border-white/15">
+                <p className="text-2xl font-bold">{a}</p>
+                <p className="text-[11px] opacity-80">{b}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

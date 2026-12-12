@@ -1,32 +1,69 @@
-# React + TypeScript + Vite
+# BertemuJodoh.my.id
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Platform taaruf islami dan **Undangan Digital Builder**: React 19, Vite, Tailwind 4, Supabase (Auth, Postgres, Storage, Edge Functions), di-hosting di Cloudflare Pages.
 
-Currently, two official plugins are available:
+## Fitur undangan digital
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 23 tema: Estetik, Wedding Dream, Gen Z, Seoul Romance (Korea), Anime, Negeri Dongeng, Bioskop, Streaming Night, Pantai, Gunung, Forest, Flora, Sakura, Water, Jawa, Mekah, Madinah, Masjid, Palestina, Sport, Kutu Buku, Kampus, Royal Emerald.
+- Cover foto layar penuh dengan nama tamu personal (`?to=Nama`) dan tombol **Buka Undangan**. Di desktop, foto tampil di panel kiri.
+- Desain sendiri: warna aksen, font judul, gelap-terang overlay, dan 12 fitur yang bisa dinyalakan atau dimatikan.
+- AI penulis kisah (Edge Function `generate-story`, Claude). Kalau AI tidak tersedia, dipakai template.
+- RSVP dan ucapan tamu (real-time di database), amplop digital, musik latar, live streaming, galeri dengan lightbox, countdown, dan tombol Google Calendar.
+- Bagikan: salin link, WhatsApp, Web Share, dan link + pesan WA personal per tamu.
+- Download versi video teaser 9:16 (direkam di browser, MP4 atau WebM).
+- Terbit lewat persetujuan admin: transfer bank atau QRIS, bukti transfer opsional, pilihan link standar / subdomain / domain sendiri. Hasilnya dikirim ke email dalam 24 jam.
+- Paket Reseller (Undangan Builder) Rp 50.000/bulan: undangan tanpa batas dan brand sendiri di footer.
+- Harga, rekening, QRIS, dan kontak admin diatur dari **Admin → Pesanan Undangan**.
 
-## React Compiler
+## Menjalankan lokal
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cp .env.example .env   # isi URL & publishable key Supabase
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Setup Supabase (sekali)
+
+Proyek: `webjodoh` (`ngxsbpywcaxuexdunwvi`, region Singapura).
+
+1. **Database**: buka Supabase → SQL Editor, lalu jalankan berurutan:
+   - `supabase/migrations/001_base_schema.sql`
+   - `supabase/migrations/002_invitations.sql`
+2. **Auth**: Authentication → URL Configuration. Isi Site URL `https://bertemujodoh.my.id` dan tambahkan Redirect URL yang sama.
+3. **Admin pertama**: daftar akun lewat situs, lalu jalankan di SQL Editor:
+   ```sql
+   update public.profiles set role = 'admin' where email = 'EMAIL_ANDA';
+   ```
+4. **AI kisah** (opsional):
+   ```bash
+   supabase functions deploy generate-story --project-ref ngxsbpywcaxuexdunwvi
+   supabase secrets set ANTHROPIC_API_KEY=... --project-ref ngxsbpywcaxuexdunwvi
+   ```
+5. Masuk sebagai admin → **Admin → Pesanan Undangan**. Isi rekening, unggah QRIS, isi WhatsApp/email admin, dan atur harga.
+
+## Deploy ke Cloudflare Pages
+
+- Build command: `npm run build`, output: `dist` (`public/_redirects` sudah mengatur routing SPA).
+- Environment variables (Production): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_MAIN_HOSTS=bertemujodoh.my.id,www.bertemujodoh.my.id`, `VITE_SITE_URL=https://bertemujodoh.my.id`.
+- Custom domains: tambahkan `bertemujodoh.my.id` dan `www.bertemujodoh.my.id`.
+
+Atau lewat CLI:
+
+```bash
+npm run build
+npx wrangler pages deploy dist --project-name webjodoh
+```
+
+## Alur persetujuan & domain (admin)
+
+1. Pelanggan menekan **Terbitkan**. Pesanan masuk ke **Admin → Pesanan Undangan** dan undangan berstatus *Menunggu*.
+2. Cek pembayaran (bukti transfer atau mutasi rekening).
+3. Subdomain (`nama.bertemujodoh.my.id`) atau domain sendiri: tambahkan host tersebut sebagai **Custom domain** di proyek Cloudflare Pages yang sama (dan DNS-nya). Aplikasi otomatis mengenali host itu dan menampilkan undangan yang `custom_domain`-nya cocok.
+4. Klik **Setujui & Terbitkan** (URL hasil dan host domain sudah terisi otomatis), lalu **Email hasil ke pelanggan**.
+
+Status undangan tidak bisa diubah sendiri oleh member. Hanya fungsi `admin_review_order` yang bisa menerbitkannya (dijaga trigger di database).
+
+## Catatan
+
+Fitur taaruf, CV, planner, surat cinta, belajar, dan statistik admin lama masih menyimpan data di `localStorage` browser (lihat `src/services/*Service.ts`). Undangan, pesanan, reseller, dan auth sudah memakai Supabase.

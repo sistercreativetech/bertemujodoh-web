@@ -24,122 +24,9 @@ interface AuthContextType {
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
-  demoLoginAs: (role: 'free' | 'premium' | 'admin') => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-// Demo profile fixtures for immediate visual preview when Supabase credentials are pending
-const DEMO_PROFILES: Record<'free' | 'premium' | 'admin', { profile: Profile; membership: Membership; user: Partial<User> }> = {
-  free: {
-    user: { id: 'usr-free-1', email: 'aisyah@bertemujodoh.my.id' },
-    profile: {
-      id: 'usr-free-1',
-      email: 'aisyah@bertemujodoh.my.id',
-      full_name: 'Aisyah Nurul Fadhilah',
-      display_name: 'Aisyah',
-      gender: 'female',
-      birth_year: 1999,
-      city: 'Bandung',
-      province: 'Jawa Barat',
-      occupation: 'Guru Bahasa Arab & Tahfidz',
-      education: 'S1 Pendidikan Bahasa Arab',
-      bio: 'Muslimah yang berusaha istiqomah di atas manhaj salaf. Hobi membaca, mengajar anak-anak, dan baking pastry.',
-      avatar_url: null,
-      is_verified: true,
-      role: 'member',
-      privacy_level: 'public',
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-    membership: {
-      id: 'mem-free-1',
-      user_id: 'usr-free-1',
-      tier: 'free_trial',
-      status: 'active',
-      price: 0,
-      starts_at: new Date().toISOString(),
-      expires_at: new Date(Date.now() + 7 * 86400000).toISOString(),
-      can_create_cv: true,
-      can_send_taaruf: false,
-      can_access_premium: false,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-  },
-  premium: {
-    user: { id: 'usr-premium-1', email: 'rizky.pratama@bertemujodoh.my.id' },
-    profile: {
-      id: 'usr-premium-1',
-      email: 'rizky.pratama@bertemujodoh.my.id',
-      full_name: 'Muhammad Rizky Pratama',
-      display_name: 'Rizky',
-      gender: 'male',
-      birth_year: 1996,
-      city: 'Jakarta Selatan',
-      province: 'DKI Jakarta',
-      occupation: 'Software Engineer',
-      education: 'S1 Teknik Informatika',
-      bio: 'Pribadi yang tenang, gemar kajian ilmiah fiqih keluarga, dan siap menafkahi lahir batin menuju baiti jannati.',
-      avatar_url: null,
-      is_verified: true,
-      role: 'member',
-      privacy_level: 'public',
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-    membership: {
-      id: 'mem-premium-1',
-      user_id: 'usr-premium-1',
-      tier: '6_months',
-      status: 'active',
-      price: 89000,
-      starts_at: new Date().toISOString(),
-      expires_at: new Date(Date.now() + 180 * 86400000).toISOString(),
-      can_create_cv: true,
-      can_send_taaruf: true,
-      can_access_premium: true,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-  },
-  admin: {
-    user: { id: 'usr-admin-1', email: 'admin@bertemujodoh.my.id' },
-    profile: {
-      id: 'usr-admin-1',
-      email: 'admin@bertemujodoh.my.id',
-      full_name: 'Ustaz Farhan (Admin Ekosistem)',
-      display_name: 'Admin Bertemu Jodoh',
-      gender: 'male',
-      birth_year: 1988,
-      city: 'Jakarta Pusat',
-      province: 'DKI Jakarta',
-      occupation: 'Pembina & Admin Sistem',
-      education: 'S2 Syariah Islamiyah',
-      bio: 'Pengawas sistem taaruf dan moderasi adab syar’i bertemujodoh.my.id',
-      avatar_url: null,
-      is_verified: true,
-      role: 'admin',
-      privacy_level: 'public',
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-    membership: {
-      id: 'mem-admin-1',
-      user_id: 'usr-admin-1',
-      tier: '12_months',
-      status: 'active',
-      price: 149000,
-      starts_at: new Date().toISOString(),
-      expires_at: new Date(Date.now() + 365 * 86400000).toISOString(),
-      can_create_cv: true,
-      can_send_taaruf: true,
-      can_access_premium: true,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString(),
-    },
-  },
-};
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
@@ -206,61 +93,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return () => {
         subscription.unsubscribe();
       };
-    } else {
-      // Check if user selected demo mode in localStorage
-      const savedDemo = localStorage.getItem('bertemujodoh_demo_role') as 'free' | 'premium' | 'admin' | null;
-      if (savedDemo && DEMO_PROFILES[savedDemo]) {
-        const item = DEMO_PROFILES[savedDemo];
-        setUser(item.user as User);
-        setProfile(item.profile);
-        setMembership(item.membership);
-      }
-      setLoading(false);
     }
+    setLoading(false);
   }, [isConfigured]);
 
   const signUp = async (data: SignUpData): Promise<{ error: string | null }> => {
-    if (!isConfigured) {
-      // Fallback in demo mode
-      const demoProfile: Profile = {
-        id: `usr-${Date.now()}`,
-        email: data.email,
-        full_name: data.fullName,
-        display_name: data.fullName.split(' ')[0],
-        gender: data.gender,
-        birth_year: data.birthYear,
-        city: data.city,
-        province: data.province,
-        occupation: data.occupation || null,
-        education: null,
-        bio: null,
-        avatar_url: null,
-        is_verified: false,
-        role: 'member',
-        privacy_level: 'public',
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      };
-      const demoMem: Membership = {
-        id: `mem-${Date.now()}`,
-        user_id: demoProfile.id,
-        tier: 'free_trial',
-        status: 'active',
-        price: 0,
-        starts_at: new Date().toISOString(),
-        expires_at: new Date(Date.now() + 7 * 86400000).toISOString(),
-        can_create_cv: true,
-        can_send_taaruf: false,
-        can_access_premium: false,
-        created_at: new Date().toISOString(),
-        updated_at: new Date().toISOString(),
-      };
-      setUser({ id: demoProfile.id, email: data.email } as User);
-      setProfile(demoProfile);
-      setMembership(demoMem);
-      localStorage.setItem('bertemujodoh_demo_role', 'free');
-      return { error: null };
-    }
+    if (!isConfigured) return { error: 'Layanan akun belum dikonfigurasi. Hubungi admin.' };
 
     try {
       const { data: authData, error } = await supabase.auth.signUp({
@@ -290,17 +128,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const signIn = async (email: string, password: string): Promise<{ error: string | null }> => {
-    if (!isConfigured) {
-      // Demo authentication match
-      if (email.includes('admin')) {
-        demoLoginAs('admin');
-      } else if (email.includes('rizky') || email.includes('premium')) {
-        demoLoginAs('premium');
-      } else {
-        demoLoginAs('free');
-      }
-      return { error: null };
-    }
+    if (!isConfigured) return { error: 'Layanan akun belum dikonfigurasi. Hubungi admin.' };
 
     try {
       const { data: authData, error } = await supabase.auth.signInWithPassword({
@@ -323,7 +151,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (isConfigured) {
       await supabase.auth.signOut();
     }
-    localStorage.removeItem('bertemujodoh_demo_role');
     startTransition(() => {
       setUser(null);
       setProfile(null);
@@ -335,14 +162,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (user && isConfigured) {
       await fetchUserData(user.id);
     }
-  };
-
-  const demoLoginAs = (role: 'free' | 'premium' | 'admin') => {
-    const item = DEMO_PROFILES[role];
-    setUser(item.user as User);
-    setProfile(item.profile);
-    setMembership(item.membership);
-    localStorage.setItem('bertemujodoh_demo_role', role);
   };
 
   return (
@@ -357,7 +176,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         signIn,
         signOut,
         refreshProfile,
-        demoLoginAs,
       }}
     >
       {children}

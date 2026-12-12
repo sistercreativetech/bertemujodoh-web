@@ -9,7 +9,8 @@ import { PublicOnlyRoute } from './components/auth/PublicOnlyRoute';
 import { LandingPage } from './pages/public/LandingPage';
 import { MemberDirectoryPage } from './pages/public/MemberDirectoryPage';
 import { UndanganCatalogPage } from './pages/public/UndanganCatalogPage';
-import { WeddingInvitationViewPage } from './pages/public/WeddingInvitationViewPage';
+import { WeddingInvitationViewPage, DomainInvitationPage, ThemeSamplePage } from './pages/public/WeddingInvitationViewPage';
+import { ResellerPage } from './pages/public/ResellerPage';
 import { TokoPage } from './pages/public/TokoPage';
 import { BlogPage } from './pages/public/BlogPage';
 
@@ -31,12 +32,37 @@ import { SettingsPage } from './pages/member/SettingsPage';
 // Admin Page
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 
+const MAIN_HOSTS = String(import.meta.env.VITE_MAIN_HOSTS || '')
+  .split(',')
+  .map((h) => h.trim().toLowerCase())
+  .filter(Boolean);
+
+/** A host that is not the main site (nor local/preview) is treated as an invitation's custom domain. */
+function customDomainHost(): string | null {
+  const host = window.location.hostname.toLowerCase();
+  if (!host || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.pages.dev') || /^\d+\.\d+\.\d+\.\d+$/.test(host)) return null;
+  if (MAIN_HOSTS.length === 0 || MAIN_HOSTS.includes(host)) return null;
+  return host;
+}
+
 export function App() {
+  const domainHost = customDomainHost();
+  if (domainHost) {
+    return (
+      <BrowserRouter>
+        <Routes>
+          <Route path="*" element={<DomainInvitationPage host={domainHost} />} />
+        </Routes>
+      </BrowserRouter>
+    );
+  }
+
   return (
     <BrowserRouter>
       <AuthProvider>
         <Routes>
           {/* Standalone Full-Screen Wedding Invitation Route */}
+          <Route path="/undangan/contoh/:themeId" element={<ThemeSamplePage />} />
           <Route path="/undangan/:slug" element={<WeddingInvitationViewPage />} />
 
           <Route element={<AppLayout />}>
@@ -44,6 +70,7 @@ export function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/daftar-member" element={<MemberDirectoryPage />} />
             <Route path="/undangan" element={<UndanganCatalogPage />} />
+            <Route path="/reseller" element={<ResellerPage />} />
             <Route path="/toko" element={<TokoPage />} />
             <Route path="/blog" element={<BlogPage />} />
 

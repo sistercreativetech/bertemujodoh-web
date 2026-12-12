@@ -22,15 +22,16 @@ import {
   UserCheck,
   RefreshCw,
 } from 'lucide-react';
+import { AdminInvitationOrders } from '@/components/admin/AdminInvitationOrders';
 import { adminService, type AdminUserRecord, type AdminTransaction } from '@/services/adminService';
 import { fetchPosts, deletePost } from '@/services/postService';
 import { getStoredRequests } from '@/services/taarufService';
 import type { Post, TaarufRequest } from '@/types/database';
 
 export const AdminDashboardPage: React.FC = () => {
-  const { profile, demoLoginAs } = useAuth();
+  const { profile } = useAuth();
 
-  const [activeTab, setActiveTab] = useState<'users' | 'moderation' | 'taaruf' | 'finance'>('users');
+  const [activeTab, setActiveTab] = useState<'undangan' | 'users' | 'moderation' | 'taaruf' | 'finance'>('undangan');
   const [users, setUsers] = useState<AdminUserRecord[]>([]);
   const [posts, setPosts] = useState<Post[]>([]);
   const [taarufRequests, setTaarufRequests] = useState<TaarufRequest[]>([]);
@@ -113,19 +114,6 @@ export const AdminDashboardPage: React.FC = () => {
           </p>
         </div>
 
-        {/* 1-Click Persona Switcher for easy evaluation */}
-        <div className="p-6 bg-[#FFF5F7] rounded-3xl border border-[#F7E6EA] max-w-md mx-auto space-y-4">
-          <p className="text-xs text-[#29252A] font-semibold">
-            Ingin menguji fitur Administrator & Pengawas Syar'i?
-          </p>
-          <button
-            onClick={() => demoLoginAs('admin')}
-            className="w-full py-3 rounded-xl bg-[#A95570] text-white text-xs font-bold hover:bg-[#92435b] transition shadow-md flex items-center justify-center gap-2"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>Ganti Persona ke Admin (Ustadz Fauzan Haidar)</span>
-          </button>
-        </div>
       </div>
     );
   }
@@ -231,6 +219,16 @@ export const AdminDashboardPage: React.FC = () => {
       {/* TABS NAVIGATION */}
       <div className="flex items-center gap-2 border-b border-[#F0E7E9] overflow-x-auto pb-2 text-xs font-semibold">
         <button
+          onClick={() => setActiveTab('undangan')}
+          className={`px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition whitespace-nowrap ${
+            activeTab === 'undangan' ? 'bg-[#A95570] text-white shadow-xs' : 'text-[#777078] hover:bg-[#FFF5F7]'
+          }`}
+        >
+          <CreditCard className="w-4 h-4" />
+          <span>Pesanan Undangan</span>
+        </button>
+
+        <button
           onClick={() => setActiveTab('users')}
           className={`px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition whitespace-nowrap ${
             activeTab === 'users' ? 'bg-[#A95570] text-white shadow-xs' : 'text-[#777078] hover:bg-[#FFF5F7]'
@@ -270,6 +268,8 @@ export const AdminDashboardPage: React.FC = () => {
           <span>Transaksi Membership ({transactions.length})</span>
         </button>
       </div>
+
+      {activeTab === 'undangan' && <AdminInvitationOrders />}
 
       {/* TAB 1: USER MANAGEMENT */}
       {activeTab === 'users' && (

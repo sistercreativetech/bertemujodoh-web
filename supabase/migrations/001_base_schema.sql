@@ -12,7 +12,7 @@
 -- ==============================================================================
 
 -- Enable UUID extension if not already enabled
-CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA extensions;
 
 -- ------------------------------------------------------------------------------
 -- 1. PROFILES TABLE
@@ -50,7 +50,7 @@ CREATE INDEX IF NOT EXISTS idx_profiles_role ON public.profiles(role);
 -- 6 Months: Rp 89.000 (strike Rp 114.000)
 -- 12 Months: Rp 149.000 (strike Rp 228.000)
 CREATE TABLE IF NOT EXISTS public.memberships (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT extensions.uuid_generate_v4(),
     user_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
     tier TEXT NOT NULL CHECK (tier IN ('free_trial', '1_month', '6_months', '12_months')),
     status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'expired', 'cancelled', 'pending')),
@@ -73,7 +73,7 @@ CREATE INDEX IF NOT EXISTS idx_memberships_status ON public.memberships(status);
 -- 3. POSTS TABLE (Timeline/Feed - Twitter/Tumblr Style)
 -- ------------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.posts (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT extensions.uuid_generate_v4(),
     author_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
     content TEXT NOT NULL,
     media_urls TEXT[] DEFAULT '{}',
@@ -110,7 +110,7 @@ CREATE TABLE IF NOT EXISTS public.follows (
 -- 5. TAARUF REQUESTS TABLE (Strict Logic & Workflow)
 -- ------------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS public.taaruf_requests (
-    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    id UUID PRIMARY KEY DEFAULT extensions.uuid_generate_v4(),
     sender_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
     receiver_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
     status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'accepted', 'rejected', 'cancelled')),
@@ -146,7 +146,7 @@ BEGIN
 
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 DROP TRIGGER IF EXISTS trigger_validate_taaruf_gender ON public.taaruf_requests;
 CREATE TRIGGER trigger_validate_taaruf_gender
@@ -228,7 +228,7 @@ BEGIN
 
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created
@@ -257,7 +257,7 @@ BEGIN
         WHERE id = auth.uid() AND role = 'admin'
     );
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 -- PROFILES POLICIES
 -- Anyone (including public/guests) can view basic profile info for directory
@@ -347,3 +347,21 @@ WITH CHECK (
 CREATE POLICY "Participants can update taaruf requests"
 ON public.taaruf_requests FOR UPDATE
 USING (auth.uid() = receiver_id OR auth.uid() = sender_id OR public.is_admin());
+
+-- ------------------------------------------------------------------------------
+-- 8. Cegah member menaikkan role / verifikasi dirinya sendiri
+-- ------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.protect_profile_privileges()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF coalesce(auth.role(), '') IN ('authenticated', 'anon') AND NOT public.is_admin() THEN
+        NEW.role := OLD.role;
+        NEW.is_verified := OLD.is_verified;
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
+
+DROP TRIGGER IF EXISTS trigger_protect_profile_privileges ON public.profiles;
+CREATE TRIGGER trigger_protect_profile_privileges BEFORE UPDATE ON public.profiles
+FOR EACH ROW EXECUTE FUNCTION public.protect_profile_privileges();

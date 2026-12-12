@@ -44,7 +44,7 @@ Proyek: `webjodoh` (`ngxsbpywcaxuexdunwvi`, region Singapura).
 
 ## Deploy ke Cloudflare Pages
 
-- Build command: `npm run build`, output: `dist` (`public/_redirects` sudah mengatur routing SPA).
+- Build command: `npm run build`, deploy command: `npx wrangler deploy` (`wrangler.jsonc` sudah mengatur routing SPA).
 - Environment variables (Production): `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_MAIN_HOSTS=bertemujodoh.my.id,www.bertemujodoh.my.id`, `VITE_SITE_URL=https://bertemujodoh.my.id`.
 - Custom domains: tambahkan `bertemujodoh.my.id` dan `www.bertemujodoh.my.id`.
 

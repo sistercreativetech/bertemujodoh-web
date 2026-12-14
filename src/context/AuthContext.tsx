@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, useTransition } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+import { translateAuthError } from '@/lib/authErrors';
 import type { Profile, Membership, Gender } from '@/types/database';
 
 interface SignUpData {
@@ -20,8 +21,9 @@ interface AuthContextType {
   membership: Membership | null;
   loading: boolean;
   isConfigured: boolean;
-  signUp: (data: SignUpData) => Promise<{ error: string | null }>;
+  signUp: (data: SignUpData) => Promise<{ error: string | null; needsConfirmation?: boolean }>;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
+  signInWithGoogle: () => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -97,7 +99,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLoading(false);
   }, [isConfigured]);
 
-  const signUp = async (data: SignUpData): Promise<{ error: string | null }> => {
+  const signUp = async (
+    data: SignUpData
+  ): Promise<{ error: string | null; needsConfirmation?: boolean }> => {
     if (!isConfigured) return { error: 'Layanan akun belum dikonfigurasi. Hubungi admin.' };
 
     try {
@@ -105,6 +109,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         email: data.email,
         password: data.password,
         options: {
+          emailRedirectTo: `${window.location.origin}/dashboard`,
           data: {
             full_name: data.fullName,
             gender: data.gender,
@@ -116,14 +121,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         },
       });
 
-      if (error) return { error: error.message };
-      if (authData.user) {
-        setUser(authData.user);
-        await fetchUserData(authData.user.id);
+      if (error) return { error: translateAuthError(error) };
+
+      // Saat konfirmasi email aktif, Supabase tidak memberi error untuk email yang sudah
+      // terdaftar, tetapi mengembalikan user tanpa identities.
+      if (authData.user && authData.user.identities?.length === 0) {
+        return { error: translateAuthError({ message: 'User already registered', code: 'user_already_exists' }) };
       }
+
+      // Konfirmasi email aktif: belum ada sesi sampai pengguna klik tautan di email.
+      if (!authData.session) {
+        return { error: null, needsConfirmation: true };
+      }
+
+      setUser(authData.session.user);
+      await fetchUserData(authData.session.user.id);
       return { error: null };
     } catch (err: unknown) {
-      return { error: err instanceof Error ? err.message : 'Gagal mendaftar akun' };
+      return { error: err instanceof Error ? translateAuthError(err) : 'Gagal mendaftar akun' };
     }
   };
 
@@ -136,15 +151,30 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         password,
       });
 
-      if (error) return { error: error.message };
+      if (error) return { error: translateAuthError(error) };
       if (authData.user) {
         setUser(authData.user);
         await fetchUserData(authData.user.id);
       }
       return { error: null };
     } catch (err: unknown) {
-      return { error: err instanceof Error ? err.message : 'Gagal masuk akun' };
+      return { error: err instanceof Error ? translateAuthError(err) : 'Gagal masuk akun' };
     }
+  };
+
+  const signInWithGoogle = async (): Promise<{ error: string | null }> => {
+    if (!isConfigured) return { error: 'Layanan akun belum dikonfigurasi. Hubungi admin.' };
+
+    // Browser akan diarahkan ke Google lalu kembali ke /dashboard dengan sesi aktif.
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: `${window.location.origin}/dashboard`,
+        queryParams: { prompt: 'select_account' },
+      },
+    });
+    if (error) return { error: translateAuthError(error) };
+    return { error: null };
   };
 
   const signOut = async () => {
@@ -174,6 +204,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isConfigured,
         signUp,
         signIn,
+        signInWithGoogle,
         signOut,
         refreshProfile,
       }}

@@ -24,6 +24,8 @@ export interface Profile {
   is_verified: boolean;
   role: Role;
   privacy_level: PrivacyLevel;
+  /** false untuk akun Google yang belum mengisi gender/tahun lahir/domisili. */
+  profile_completed?: boolean;
   created_at: string;
   updated_at: string;
 }

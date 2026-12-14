@@ -161,7 +161,7 @@ export const fetchPosts = async (
           visibility,
           created_at,
           updated_at,
-          author:profiles(*)
+          author:profiles!posts_author_id_fkey(*)
         `)
         .order('created_at', { ascending: false });
 
@@ -247,7 +247,7 @@ export const createNewPost = async (
           visibility,
           created_at,
           updated_at,
-          author:profiles(*)
+          author:profiles!posts_author_id_fkey(*)
         `)
         .single();
 

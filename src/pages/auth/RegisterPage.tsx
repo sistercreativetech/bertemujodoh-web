@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
+import { GoogleSignInButton, AuthDivider } from '@/components/auth/GoogleSignInButton';
 import type { Gender } from '@/types/database';
 import {
   Heart,
@@ -14,6 +15,7 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
+  MailCheck,
 } from 'lucide-react';
 
 export const RegisterPage: React.FC = () => {
@@ -27,6 +29,7 @@ export const RegisterPage: React.FC = () => {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [confirmationEmail, setConfirmationEmail] = useState<string | null>(null);
 
   const { signUp } = useAuth();
   const navigate = useNavigate();
@@ -55,6 +58,8 @@ export const RegisterPage: React.FC = () => {
 
       if (res.error) {
         setErrorMessage(res.error);
+      } else if (res.needsConfirmation) {
+        setConfirmationEmail(email);
       } else {
         navigate('/dashboard', { replace: true });
       }
@@ -64,6 +69,35 @@ export const RegisterPage: React.FC = () => {
       setLoading(false);
     }
   };
+
+  if (confirmationEmail) {
+    return (
+      <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FFF5F7] to-white">
+        <div className="max-w-md w-full space-y-5 bg-white p-8 sm:p-10 rounded-3xl border border-[#F0E7E9] shadow-xl shadow-[#F7E6EA]/40 text-center">
+          <div className="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 mx-auto">
+            <MailCheck className="w-7 h-7" />
+          </div>
+          <h2 className="font-serif-editorial text-2xl font-bold text-[#29252A]">Cek Email Anda</h2>
+          <p className="text-xs text-[#777078] leading-relaxed">
+            Pendaftaran berhasil! Kami telah mengirim tautan konfirmasi ke{' '}
+            <span className="font-bold text-[#29252A] break-all">{confirmationEmail}</span>. Klik tautan tersebut
+            untuk mengaktifkan akun dan Free Trial 7 Hari Anda.
+          </p>
+          <p className="text-[11px] text-[#777078] bg-[#FFF5F7] border border-[#F7E6EA] rounded-xl p-3">
+            Tidak menemukan email? Periksa folder <b>Spam</b> atau <b>Promosi</b>. Email dikirim dari
+            noreply@mail.app.supabase.io.
+          </p>
+          <Link
+            to="/login"
+            className="w-full py-3 rounded-xl bg-[#A95570] text-white font-semibold text-xs hover:bg-[#92435b] transition flex items-center justify-center gap-2"
+          >
+            <span>Sudah Konfirmasi? Masuk ke Akun</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FFF5F7] to-white">
@@ -101,6 +135,11 @@ export const RegisterPage: React.FC = () => {
             <span>{errorMessage}</span>
           </div>
         )}
+
+        <div className="space-y-4">
+          <GoogleSignInButton label="Daftar dengan Google" onError={setErrorMessage} />
+          <AuthDivider />
+        </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">

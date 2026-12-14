@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { GoogleSignInButton, AuthDivider } from '@/components/auth/GoogleSignInButton';
 import { Heart, Lock, Mail, ArrowRight, AlertCircle, Sparkles, ShieldCheck } from 'lucide-react';
 
 export const LoginPage: React.FC = () => {
@@ -58,11 +57,6 @@ export const LoginPage: React.FC = () => {
             <span>{errorMessage}</span>
           </div>
         )}
-
-        <div className="space-y-4">
-          <GoogleSignInButton label="Masuk dengan Google" onError={setErrorMessage} />
-          <AuthDivider />
-        </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">

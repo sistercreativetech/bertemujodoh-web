@@ -17,7 +17,6 @@ import { BlogPage } from './pages/public/BlogPage';
 // Auth Pages
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
-import { CompleteProfilePage } from './pages/auth/CompleteProfilePage';
 
 // Member Pages (Protected)
 import { DashboardPage } from './pages/member/DashboardPage';
@@ -85,7 +84,6 @@ export function App() {
 
             {/* Authenticated Member Routes */}
             <Route element={<ProtectedRoute />}>
-              <Route path="/lengkapi-profil" element={<CompleteProfilePage />} />
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/profil/:id" element={<ProfilePage />} />
               <Route path="/profil" element={<ProfilePage />} />

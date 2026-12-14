@@ -23,7 +23,6 @@ interface AuthContextType {
   isConfigured: boolean;
   signUp: (data: SignUpData) => Promise<{ error: string | null; needsConfirmation?: boolean }>;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
-  signInWithGoogle: () => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -162,21 +161,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
-  const signInWithGoogle = async (): Promise<{ error: string | null }> => {
-    if (!isConfigured) return { error: 'Layanan akun belum dikonfigurasi. Hubungi admin.' };
-
-    // Browser akan diarahkan ke Google lalu kembali ke /dashboard dengan sesi aktif.
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {
-        redirectTo: `${window.location.origin}/dashboard`,
-        queryParams: { prompt: 'select_account' },
-      },
-    });
-    if (error) return { error: translateAuthError(error) };
-    return { error: null };
-  };
-
   const signOut = async () => {
     if (isConfigured) {
       await supabase.auth.signOut();
@@ -204,7 +188,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isConfigured,
         signUp,
         signIn,
-        signInWithGoogle,
         signOut,
         refreshProfile,
       }}

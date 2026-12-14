@@ -8,7 +8,7 @@ interface ProtectedRouteProps {
 }
 
 export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const { user, profile, loading } = useAuth();
+  const { user, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
@@ -27,11 +27,6 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
 
   if (!user) {
     return <Navigate to="/login" state={{ from: location }} replace />;
-  }
-
-  // Akun Google wajib melengkapi gender/tahun lahir/domisili sebelum memakai fitur member.
-  if (profile?.profile_completed === false && location.pathname !== '/lengkapi-profil') {
-    return <Navigate to="/lengkapi-profil" replace />;
   }
 
   return children ? <>{children}</> : <Outlet />;

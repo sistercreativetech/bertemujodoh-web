@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
-import { GoogleSignInButton, AuthDivider } from '@/components/auth/GoogleSignInButton';
 import type { Gender } from '@/types/database';
 import {
   Heart,
@@ -135,11 +134,6 @@ export const RegisterPage: React.FC = () => {
             <span>{errorMessage}</span>
           </div>
         )}
-
-        <div className="space-y-4">
-          <GoogleSignInButton label="Daftar dengan Google" onError={setErrorMessage} />
-          <AuthDivider />
-        </div>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">

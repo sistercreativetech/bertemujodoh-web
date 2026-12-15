@@ -21,7 +21,7 @@ interface AuthContextType {
   membership: Membership | null;
   loading: boolean;
   isConfigured: boolean;
-  signUp: (data: SignUpData) => Promise<{ error: string | null; needsConfirmation?: boolean }>;
+  signUp: (data: SignUpData) => Promise<{ error: string | null }>;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
@@ -100,7 +100,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const signUp = async (
     data: SignUpData
-  ): Promise<{ error: string | null; needsConfirmation?: boolean }> => {
+  ): Promise<{ error: string | null }> => {
     if (!isConfigured) return { error: 'Layanan akun belum dikonfigurasi. Hubungi admin.' };
 
     try {
@@ -122,19 +122,26 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (error) return { error: translateAuthError(error) };
 
-      // Saat konfirmasi email aktif, Supabase tidak memberi error untuk email yang sudah
-      // terdaftar, tetapi mengembalikan user tanpa identities.
+      // Email yang sudah terdaftar dikembalikan sebagai user tanpa identities.
       if (authData.user && authData.user.identities?.length === 0) {
         return { error: translateAuthError({ message: 'User already registered', code: 'user_already_exists' }) };
       }
 
-      // Konfirmasi email aktif: belum ada sesi sampai pengguna klik tautan di email.
-      if (!authData.session) {
-        return { error: null, needsConfirmation: true };
+      // Tanpa verifikasi email: akun langsung aktif (trigger auto_confirm_email di database).
+      // Jika Supabase belum memberi sesi, langsung masuk dengan kata sandi yang sama.
+      let session = authData.session;
+      if (!session) {
+        const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
+          email: data.email,
+          password: data.password,
+        });
+        if (signInError) return { error: translateAuthError(signInError) };
+        session = signInData.session;
       }
+      if (!session) return { error: 'Akun dibuat, tetapi gagal masuk otomatis. Silakan masuk manual.' };
 
-      setUser(authData.session.user);
-      await fetchUserData(authData.session.user.id);
+      setUser(session.user);
+      await fetchUserData(session.user.id);
       return { error: null };
     } catch (err: unknown) {
       return { error: err instanceof Error ? translateAuthError(err) : 'Gagal mendaftar akun' };

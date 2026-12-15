@@ -28,6 +28,7 @@ import { PlannerPage } from './pages/member/PlannerPage';
 import { SuratCintaPage } from './pages/member/SuratCintaPage';
 import { WeddingInvitationBuilderPage } from './pages/member/WeddingInvitationBuilderPage';
 import { SettingsPage } from './pages/member/SettingsPage';
+import { MyInvitationsPage } from './pages/member/MyInvitationsPage';
 
 // Admin Page
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
@@ -73,6 +74,8 @@ export function App() {
             <Route path="/reseller" element={<ResellerPage />} />
             <Route path="/toko" element={<TokoPage />} />
             <Route path="/blog" element={<BlogPage />} />
+            {/* Builder bisa dicoba tanpa akun (mode demo) */}
+            <Route path="/undangan-builder" element={<WeddingInvitationBuilderPage />} />
 
             {/* Guest / Public-Only Auth Routes */}
             <Route element={<PublicOnlyRoute />}>
@@ -92,7 +95,7 @@ export function App() {
               <Route path="/belajar" element={<BelajarPage />} />
               <Route path="/planner" element={<PlannerPage />} />
               <Route path="/surat-cinta" element={<SuratCintaPage />} />
-              <Route path="/undangan-builder" element={<WeddingInvitationBuilderPage />} />
+              <Route path="/undangan-saya" element={<MyInvitationsPage />} />
               <Route path="/admin" element={<AdminDashboardPage />} />
               <Route path="/pengaturan" element={<SettingsPage />} />
             </Route>

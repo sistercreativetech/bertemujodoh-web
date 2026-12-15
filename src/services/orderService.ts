@@ -8,8 +8,11 @@ export interface PaymentSettings {
   admin_whatsapp: string;
   admin_email: string;
   invitation_price: number;
+  subdomain_price: number;
   custom_domain_price: number;
   reseller_price: number;
+  reseller_free_quota: number;
+  reseller_invitation_price: number;
 }
 
 export const DEFAULT_PAYMENT_SETTINGS: PaymentSettings = {
@@ -19,9 +22,12 @@ export const DEFAULT_PAYMENT_SETTINGS: PaymentSettings = {
   qris_image_url: '',
   admin_whatsapp: '',
   admin_email: '',
-  invitation_price: 99000,
-  custom_domain_price: 150000,
-  reseller_price: 50000,
+  invitation_price: 45000,
+  subdomain_price: 50000,
+  custom_domain_price: 250000,
+  reseller_price: 99000,
+  reseller_free_quota: 3,
+  reseller_invitation_price: 35000,
 };
 
 export type DomainType = 'path' | 'subdomain' | 'custom';
@@ -42,6 +48,7 @@ export interface InvitationOrder {
   contact_whatsapp: string | null;
   notes: string | null;
   status: OrderStatus;
+  uses_free_quota?: boolean;
   admin_note: string | null;
   result_url: string | null;
   reviewed_at: string | null;
@@ -74,6 +81,30 @@ export const SITE_HOST = (() => {
 
 export function isResellerActive(brand: ResellerBrand | null): boolean {
   return Boolean(brand?.active_until && new Date(brand.active_until).getTime() > Date.now());
+}
+
+/** Tambahan biaya alamat undangan (link standar gratis). */
+export function domainPrice(settings: PaymentSettings, domainType: DomainType): number {
+  if (domainType === 'subdomain') return settings.subdomain_price;
+  if (domainType === 'custom') return settings.custom_domain_price;
+  return 0;
+}
+
+/** Kuota undangan gratis reseller yang sudah terpakai (pesanan yang tidak ditolak). */
+export function resellerFreeUsed(orders: InvitationOrder[]): number {
+  return orders.filter((o) => o.order_type === 'invitation' && o.uses_free_quota && o.status !== 'rejected').length;
+}
+
+/** Harga satu undangan, sama dengan perhitungan server (handle_new_order). */
+export function invitationPrice(
+  settings: PaymentSettings,
+  domainType: DomainType,
+  reseller: { active: boolean; freeLeft: number }
+): { base: number; domain: number; total: number; free: boolean } {
+  const free = reseller.active && reseller.freeLeft > 0;
+  const base = reseller.active ? (free ? 0 : settings.reseller_invitation_price) : settings.invitation_price;
+  const domain = domainPrice(settings, domainType);
+  return { base, domain, total: base + domain, free };
 }
 
 // ------------------------------------------------------------------------------

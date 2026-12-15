@@ -12,7 +12,11 @@ Platform taaruf islami dan **Undangan Digital Builder**: React 19, Vite, Tailwin
 - Bagikan: salin link, WhatsApp, Web Share, dan link + pesan WA personal per tamu.
 - Download versi video teaser 9:16 (direkam di browser, MP4 atau WebM).
 - Terbit lewat persetujuan admin: transfer bank atau QRIS, bukti transfer opsional, pilihan link standar / subdomain / domain sendiri. Hasilnya dikirim ke email dalam 24 jam.
-- Paket Reseller (Undangan Builder) Rp 50.000/bulan: undangan tanpa batas dan brand sendiri di footer.
+- Demo gratis tanpa akun di `/undangan-builder`: pilih tema dan isi data, tersimpan di browser, otomatis pindah ke akun setelah daftar.
+- Harga: undangan sendiri Rp 45.000 sekali bayar (bisa diedit & dipakai ulang). Subdomain +Rp 50.000, domain sendiri +Rp 250.000.
+- Paket Reseller Rp 99.000 sekali bayar: 3 undangan pertama gratis (link standar), berikutnya Rp 35.000 per undangan, brand sendiri di footer.
+- Dashboard customer `/undangan-saya`: daftar undangan, status, RSVP & ucapan, riwayat pesanan, kirim undangan ke nomor WA tamu.
+- Daftar akun tanpa verifikasi email (migration 005 + matikan "Confirm email" di Supabase Auth).
 - Harga, rekening, QRIS, dan kontak admin diatur dari **Admin → Pesanan Undangan**.
 
 ## Menjalankan lokal
@@ -30,7 +34,8 @@ Proyek: `webjodoh` (`ngxsbpywcaxuexdunwvi`, region Singapura).
 1. **Database**: buka Supabase → SQL Editor, lalu jalankan berurutan:
    - `supabase/migrations/001_base_schema.sql`
    - `supabase/migrations/002_invitations.sql`
-2. **Auth**: Authentication → URL Configuration. Isi Site URL `https://bertemujodoh.my.id` dan tambahkan Redirect URL yang sama.
+   - `supabase/migrations/003_google_oauth.sql`, `004_admin_console.sql`, `005_pricing_reseller_quota.sql`
+2. **Auth**: Authentication → Sign In / Providers → Email: matikan **Confirm email**. Lalu Authentication → URL Configuration. Isi Site URL `https://bertemujodoh.my.id` dan tambahkan Redirect URL yang sama.
 3. **Admin pertama**: daftar akun lewat situs, lalu jalankan di SQL Editor:
    ```sql
    update public.profiles set role = 'admin' where email = 'EMAIL_ANDA';

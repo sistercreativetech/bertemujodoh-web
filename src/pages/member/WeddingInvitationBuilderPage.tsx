@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   BookOpen,
   Calendar,
@@ -14,6 +14,7 @@ import {
   Heart,
   Image as ImageIcon,
   Loader2,
+  LogIn,
   Palette,
   Plus,
   Save,
@@ -49,6 +50,7 @@ import {
   getPaymentSettings,
   isResellerActive,
   listMyOrders,
+  resellerFreeUsed,
   SITE_HOST,
   SITE_URL,
   DEFAULT_PAYMENT_SETTINGS,
@@ -58,7 +60,31 @@ import {
 } from '@/services/orderService';
 import { InvitationRenderer } from '@/components/invitation/InvitationRenderer';
 import { PublishModal } from '@/components/invitation/PublishModal';
+import { parseGuests } from '@/lib/whatsapp';
+import { clearDemoDraft, hasTouchedDemoDraft, loadDemoDraft, saveDemoDraft, stripTemporaryMedia } from '@/lib/demoDraft';
 import { canExportVideo, exportInvitationVideo } from '@/lib/videoExport';
+
+const DEMO_ID = 'demo';
+const REGISTER_STATE = { from: { pathname: '/undangan-builder' } };
+
+function demoInvitation(): Invitation {
+  const d = loadDemoDraft();
+  return {
+    id: DEMO_ID,
+    userId: '',
+    brandId: null,
+    slug: 'demo',
+    theme: d.theme,
+    content: d.content,
+    status: 'draft',
+    customDomain: null,
+    publishedUrl: null,
+    publishedAt: null,
+    updatedAt: new Date().toISOString(),
+  };
+}
+
+const TAB_IDS = ['theme', 'design', 'couple', 'events', 'story', 'gallery', 'gifts', 'publish'] as const;
 
 type Tab = 'theme' | 'design' | 'couple' | 'events' | 'story' | 'gallery' | 'gifts' | 'publish';
 
@@ -99,6 +125,8 @@ const STATUS_BADGE: Record<Invitation['status'], { text: string; cls: string }> 
   published: { text: 'Terbit', cls: 'bg-emerald-100 text-emerald-800' },
   rejected: { text: 'Ditolak', cls: 'bg-rose-100 text-rose-700' },
 };
+
+const formatRp = (n: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
 
 // ------------------------------------------------------------------------------
 // Small UI pieces
@@ -150,7 +178,8 @@ const MediaUpload: React.FC<{
                 setBusy(true);
                 setErr(null);
                 try {
-                  onChange(await uploadInvitationMedia(userId, file, folder));
+                  // Mode demo (tanpa akun): pratinjau saja, file tidak diunggah.
+                  onChange(userId ? await uploadInvitationMedia(userId, file, folder) : URL.createObjectURL(file));
                 } catch (ex) {
                   setErr(ex instanceof Error ? ex.message : 'Gagal mengunggah');
                 } finally {
@@ -179,6 +208,8 @@ const MediaUpload: React.FC<{
 export const WeddingInvitationBuilderPage: React.FC = () => {
   const { user, profile } = useAuth();
   const userId = user?.id || '';
+  const demo = !user;
+  const [searchParams] = useSearchParams();
 
   const [list, setList] = useState<Invitation[]>([]);
   const [inv, setInv] = useState<Invitation | null>(null);
@@ -186,7 +217,10 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
-  const [tab, setTab] = useState<Tab>('theme');
+  const [tab, setTab] = useState<Tab>(() => {
+    const t = searchParams.get('tab');
+    return (TAB_IDS as readonly string[]).includes(t || '') ? (t as Tab) : 'theme';
+  });
   const [previewCover, setPreviewCover] = useState(true);
   const [mobilePreview, setMobilePreview] = useState(false);
 
@@ -215,13 +249,42 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
   }, [userId]);
 
   useEffect(() => {
-    if (!userId) return;
+    if (!userId) {
+      // Mode demo: tanpa akun, undangan disimpan di browser.
+      const d = demoInvitation();
+      setList([d]);
+      setInv(d);
+      setDirty(false);
+      getPaymentSettings().then(setSettings).catch(() => undefined);
+      setLoading(false);
+      return;
+    }
     (async () => {
       setLoading(true);
       try {
-        const [items, s, b] = await Promise.all([invitationService.listMine(userId), getPaymentSettings(), getMyBrand(userId)]);
+        const [loaded, s, b] = await Promise.all([invitationService.listMine(userId), getPaymentSettings(), getMyBrand(userId)]);
+        let items = loaded;
+        let imported: Invitation | null = null;
+        // Draft dari mode demo dipindah ke akun setelah daftar/masuk.
+        if (hasTouchedDemoDraft()) {
+          const d = loadDemoDraft();
+          try {
+            const created = await invitationService.create(
+              userId,
+              `${d.content.groom.nickname || 'undangan'}-${d.content.bride.nickname || 'kita'}`,
+              d.theme
+            );
+            imported = await invitationService.save({ ...created, content: stripTemporaryMedia(d.content) });
+            items = [...loaded, imported];
+            clearDemoDraft();
+            flash('ok', 'Undangan demo Anda sudah tersimpan ke akun. Unggah ulang foto bila ada yang hilang.');
+          } catch {
+            /* biarkan draft tetap di browser, coba lagi lain kali */
+          }
+        }
         setList(items);
-        setInv(items[0] || null);
+        const wanted = searchParams.get('id');
+        setInv(imported || items.find((x) => x.id === wanted) || items[0] || null);
         setSettings(s);
         setBrand(b);
         await refreshOrders();
@@ -231,7 +294,17 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
         setLoading(false);
       }
     })();
+    // searchParams hanya dibaca saat pertama dimuat
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userId, refreshOrders]);
+
+  // Mode demo: simpan otomatis ke browser setiap ada perubahan.
+  useEffect(() => {
+    if (demo && inv && dirty) {
+      saveDemoDraft({ theme: inv.theme, content: inv.content, touched: true });
+      setDirty(false);
+    }
+  }, [demo, inv, dirty]);
 
   // warn on unsaved changes
   useEffect(() => {
@@ -243,6 +316,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
   }, [dirty]);
 
   const resellerActive = isResellerActive(brand);
+  const resellerFreeLeft = Math.max(0, settings.reseller_free_quota - resellerFreeUsed(orders));
 
   // ------------------------------- mutators -------------------------------
   const patch = (fn: (prev: Invitation) => Invitation) => {
@@ -387,6 +461,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7E6EA] text-[#A95570] text-xs font-semibold">
             <Sparkles className="w-3.5 h-3.5" /> Undangan Builder
             {resellerActive && <span className="ml-1 px-1.5 rounded bg-[#A95570] text-white">Reseller</span>}
+            {demo && <span className="ml-1 px-1.5 rounded bg-[#29252A] text-white">Demo Gratis</span>}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <select
@@ -411,6 +486,16 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
           >
             <Eye className="w-4 h-4 text-[#A95570]" /> Pratinjau
           </button>
+          {demo ? (
+            <Link
+              to="/register"
+              state={REGISTER_STATE}
+              className="px-4 py-2.5 rounded-xl bg-[#A95570] text-white text-xs font-semibold hover:bg-[#92435b] transition flex items-center gap-1.5"
+            >
+              <Save className="w-4 h-4" /> Simpan & Terbitkan
+            </Link>
+          ) : (
+          <>
           <a
             href={`/undangan/${inv.slug}`}
             target="_blank"
@@ -437,8 +522,27 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
               <Globe className="w-4 h-4" /> Terbitkan
             </button>
           )}
+          </>
+          )}
         </div>
       </div>
+
+      {demo && (
+        <div className="p-4 rounded-2xl bg-[#29252A] text-white text-xs flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+          <p className="leading-relaxed">
+            <b>Mode demo gratis.</b> Pilih tema dan isi datanya sepuasnya, perubahan tersimpan otomatis di browser ini. Daftar akun (gratis, tanpa verifikasi email)
+            untuk menyimpan permanen, mengunggah foto, dan menerbitkan undangan seharga <b>{formatRp(settings.invitation_price)}</b>.
+          </p>
+          <div className="flex gap-2 shrink-0">
+            <Link to="/register" state={REGISTER_STATE} className="px-4 py-2 rounded-xl bg-white text-[#29252A] font-bold">
+              Daftar Gratis
+            </Link>
+            <Link to="/login" state={REGISTER_STATE} className="px-4 py-2 rounded-xl border border-white/30 font-semibold flex items-center gap-1">
+              <LogIn className="w-3.5 h-3.5" /> Masuk
+            </Link>
+          </div>
+        </div>
+      )}
 
       {notice && (
         <div className={`p-3 text-xs rounded-xl flex items-center gap-2 ${notice.type === 'ok' ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-rose-50 border border-rose-200 text-rose-700'}`}>
@@ -774,7 +878,20 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
             </div>
           )}
 
-          {tab === 'publish' && (
+          {tab === 'publish' && demo && (
+            <div className={panel}>
+              <h3 className="font-bold text-sm text-[#29252A]">Terbitkan & Kirim ke Tamu</h3>
+              <p className="text-xs text-[#777078] leading-relaxed">
+                Suka dengan hasilnya? Daftar akun gratis, undangan demo ini otomatis pindah ke akun Anda. Setelah itu Anda bisa menerbitkan undangan (
+                {formatRp(settings.invitation_price)} sekali bayar, bisa diedit dan dipakai ulang untuk acara lain), lalu kirim ke tamu lewat WhatsApp dari dashboard.
+              </p>
+              <Link to="/register" state={REGISTER_STATE} className="inline-flex px-4 py-2.5 rounded-xl bg-[#A95570] text-white text-xs font-bold items-center gap-1.5">
+                <Save className="w-4 h-4" /> Daftar & Simpan Undangan
+              </Link>
+            </div>
+          )}
+
+          {tab === 'publish' && !demo && (
             <PublishTab
               inv={inv}
               publicUrl={publicUrl}
@@ -790,7 +907,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
             />
           )}
 
-          {canCreateMore && (
+          {!demo && canCreateMore && (
             <details className={panel}>
               <summary className="text-xs font-bold text-[#A95570] cursor-pointer flex items-center gap-1.5">
                 <Plus className="w-4 h-4" /> Buat undangan baru
@@ -798,9 +915,9 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
               <div className="pt-3">{createForm}</div>
             </details>
           )}
-          {!canCreateMore && (
+          {!demo && !canCreateMore && (
             <p className="text-[11px] text-[#777078]">
-              Ingin membuat undangan untuk klien? <Link to="/reseller" className="font-semibold text-[#A95570] underline">Aktifkan paket Reseller</Link> dan buat undangan sepuasnya.
+              Ingin membuat undangan untuk klien? <Link to="/reseller" className="font-semibold text-[#A95570] underline">Aktifkan paket Reseller</Link>: 3 undangan gratis, selanjutnya {formatRp(settings.reseller_invitation_price)} per undangan.
             </p>
           )}
         </div>
@@ -843,6 +960,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
         slug={inv.slug}
         settings={settings}
         resellerActive={resellerActive}
+        resellerFreeLeft={resellerFreeLeft}
         onSubmitted={async () => {
           setPublishOpen(false);
           const items = await invitationService.listMine(userId);
@@ -1018,7 +1136,9 @@ const GalleryAdd: React.FC<{ userId: string; onAdd: (urls: string[]) => void }> 
           if (!files.length) return;
           setBusy(true);
           try {
-            const urls = await Promise.all(files.map((f) => uploadInvitationMedia(userId, f, 'gallery')));
+            const urls = userId
+              ? await Promise.all(files.map((f) => uploadInvitationMedia(userId, f, 'gallery')))
+              : files.map((f) => URL.createObjectURL(f));
             onAdd(urls);
           } finally {
             setBusy(false);
@@ -1060,15 +1180,7 @@ const PublishTab: React.FC<{
   const waText = (name: string) =>
     `Assalamu’alaikum Warahmatullahi Wabarakatuh.\n\nKepada Yth.\n*${name}*\n\nTanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami:\n\n*${couple}*\n\nInfo lengkap acara, lokasi & RSVP:\n${guestLink(name)}\n\nMerupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.\n\nWassalamu’alaikum Warahmatullahi Wabarakatuh.`;
 
-  const guestList = useMemo(
-    () =>
-      guests
-        .split('\n')
-        .map((g) => g.trim())
-        .filter(Boolean)
-        .slice(0, 300),
-    [guests]
-  );
+  const guestList = useMemo(() => parseGuests(guests), [guests]);
 
   const shareNative = async () => {
     const data = { title: `Undangan ${couple}`, text: `Undangan pernikahan ${couple}`, url: publicUrl };
@@ -1109,7 +1221,8 @@ const PublishTab: React.FC<{
           <div className="space-y-3">
             <p className="text-xs text-[#777078]">
               Undangan masih <b>draft</b> dan hanya bisa dilihat oleh Anda. Terbitkan agar tamu bisa membuka undangan. Bayar sekali{' '}
-              <b>{new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(settings.invitation_price)}</b>, admin menyetujui & menyiapkan domain dalam 24 jam.
+              <b>{formatRp(settings.invitation_price)}</b> (link standar gratis, subdomain +{formatRp(settings.subdomain_price)}, domain sendiri +
+              {formatRp(settings.custom_domain_price)}). Setelah terbit, undangan tetap bisa diedit dan dipakai ulang untuk acara lain.
             </p>
             <button onClick={onOpenPublish} className="px-4 py-2.5 rounded-xl bg-[#29252A] text-white text-xs font-bold flex items-center gap-1.5">
               <Globe className="w-4 h-4" /> Terbitkan Sekarang
@@ -1192,17 +1305,34 @@ const PublishTab: React.FC<{
         </div>
 
         <div className="pt-3 border-t border-[#F0E7E9] space-y-2">
-          <label className={label}>Link personal per tamu (satu nama per baris)</label>
-          <textarea rows={4} value={guests} onChange={(e) => setGuests(e.target.value)} placeholder={'Ustadz Ahmad\nKeluarga Bpk. Budi\nRina & Partner'} className={input} />
+          <label className={label}>Kirim undangan ke tamu lewat WhatsApp</label>
+          <p className="text-[10px] text-[#777078] -mt-1">
+            Satu tamu per baris. Tambahkan nomor WA setelah koma agar langsung terbuka di chat tamu, contoh: <i>Ustadz Ahmad, 0812 3456 7890</i>
+          </p>
+          <textarea
+            rows={4}
+            value={guests}
+            onChange={(e) => setGuests(e.target.value)}
+            placeholder={'Ustadz Ahmad, 081234567890\nKeluarga Bpk. Budi, 0857xxxxxxx\nRina & Partner'}
+            className={input}
+          />
           {guestList.length > 0 && (
             <div className="max-h-72 overflow-y-auto space-y-1.5">
               {guestList.map((g) => (
-                <div key={g} className="flex items-center gap-2 p-2 rounded-lg bg-neutral-50 text-xs">
-                  <span className="flex-1 truncate font-medium">{g}</span>
-                  <button onClick={() => copy(`g-${g}`, guestLink(g))} className="px-2 py-1 rounded-md border border-[#F0E7E9] bg-white text-[10px] font-semibold">
-                    {copied === `g-${g}` ? 'Tersalin' : 'Link'}
+                <div key={g.key} className="flex items-center gap-2 p-2 rounded-lg bg-neutral-50 text-xs">
+                  <span className="flex-1 min-w-0 truncate font-medium">
+                    {g.name}
+                    {g.phone && <span className="ml-1.5 text-[10px] text-[#777078] font-mono">+{g.phone}</span>}
+                  </span>
+                  <button onClick={() => copy(`g-${g.key}`, guestLink(g.name))} className="px-2 py-1 rounded-md border border-[#F0E7E9] bg-white text-[10px] font-semibold">
+                    {copied === `g-${g.key}` ? 'Tersalin' : 'Link'}
                   </button>
-                  <a href={`https://wa.me/?text=${encodeURIComponent(waText(g))}`} target="_blank" rel="noreferrer" className="px-2 py-1 rounded-md bg-emerald-600 text-white text-[10px] font-semibold">
+                  <a
+                    href={`https://wa.me/${g.phone}?text=${encodeURIComponent(waText(g.name))}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-1 rounded-md bg-emerald-600 text-white text-[10px] font-semibold"
+                  >
                     Kirim WA
                   </a>
                 </div>

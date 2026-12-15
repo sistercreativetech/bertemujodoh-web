@@ -60,8 +60,8 @@ const OrderRow: React.FC<{ order: InvitationOrder; onDone: () => void }> = ({ or
     const subject = o.status === 'approved' ? 'Undangan digital Anda sudah aktif' : 'Status pesanan undangan digital';
     const body =
       o.order_type === 'reseller'
-        ? `Assalamu'alaikum ${o.profiles?.full_name || ''},\n\nPaket Reseller Undangan Builder Anda sudah ${o.status === 'approved' ? 'AKTIF selama 30 hari' : 'ditinjau'}.\n${o.admin_note ? `\nCatatan: ${o.admin_note}\n` : ''}\nSilakan masuk ke ${SITE_URL}/undangan-builder untuk mulai membuat undangan klien.\n\nTerima kasih,\nAdmin BertemuJodoh.my.id`
-        : `Assalamu'alaikum ${o.profiles?.full_name || ''},\n\n${o.status === 'approved' ? `Alhamdulillah, undangan digital Anda sudah TERBIT dan bisa dibagikan:\n${o.result_url}\n` : 'Mohon maaf, pengajuan undangan Anda belum dapat kami setujui.'}\n${o.admin_note ? `\nCatatan admin: ${o.admin_note}\n` : ''}\nKelola undangan & bagikan ke tamu di ${SITE_URL}/undangan-builder\n\nTerima kasih,\nAdmin BertemuJodoh.my.id`;
+        ? `Assalamu'alaikum ${o.profiles?.full_name || ''},\n\nPaket Reseller Undangan Builder Anda sudah ${o.status === 'approved' ? 'AKTIF (selamanya)' : 'ditinjau'}.\n${o.admin_note ? `\nCatatan: ${o.admin_note}\n` : ''}\nSilakan masuk ke ${SITE_URL}/undangan-saya untuk mulai membuat undangan klien.\n\nTerima kasih,\nAdmin BertemuJodoh.my.id`
+        : `Assalamu'alaikum ${o.profiles?.full_name || ''},\n\n${o.status === 'approved' ? `Alhamdulillah, undangan digital Anda sudah TERBIT dan bisa dibagikan:\n${o.result_url}\n` : 'Mohon maaf, pengajuan undangan Anda belum dapat kami setujui.'}\n${o.admin_note ? `\nCatatan admin: ${o.admin_note}\n` : ''}\nKelola undangan, pantau RSVP & kirim ke WhatsApp tamu di ${SITE_URL}/undangan-saya\n\nTerima kasih,\nAdmin BertemuJodoh.my.id`;
     window.location.href = `mailto:${o.contact_email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
@@ -72,7 +72,7 @@ const OrderRow: React.FC<{ order: InvitationOrder; onDone: () => void }> = ({ or
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <p className="text-sm font-bold text-[#29252A]">
-            {o.order_type === 'reseller' ? 'Langganan Reseller' : `Undangan /${o.invitations?.slug || '—'}`}
+            {o.order_type === 'reseller' ? 'Paket Reseller' : `Undangan /${o.invitations?.slug || '—'}`}
             <span className="ml-2 text-xs font-semibold text-[#A95570]">{o.amount === 0 ? 'Kuota reseller' : formatRupiah(o.amount)}</span>
           </p>
           <p className="text-[11px] text-[#777078]">
@@ -198,8 +198,11 @@ const SettingsForm: React.FC = () => {
         {field('account_number', 'Nomor rekening')}
         {field('account_holder', 'Atas nama')}
         {field('invitation_price', 'Harga undangan (Rp, sekali bayar)', 'number')}
+        {field('subdomain_price', 'Tambahan subdomain (Rp)', 'number')}
         {field('custom_domain_price', 'Tambahan domain sendiri (Rp)', 'number')}
-        {field('reseller_price', 'Reseller per bulan (Rp)', 'number')}
+        {field('reseller_price', 'Paket reseller (Rp, sekali bayar)', 'number')}
+        {field('reseller_free_quota', 'Kuota undangan gratis reseller', 'number')}
+        {field('reseller_invitation_price', 'Harga undangan reseller setelah kuota habis (Rp)', 'number')}
         {field('admin_whatsapp', 'WhatsApp admin (62...)')}
         {field('admin_email', 'Email admin', 'email')}
       </div>

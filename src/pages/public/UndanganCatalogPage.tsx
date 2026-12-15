@@ -13,13 +13,14 @@ import {
   Music,
   Palette,
   Repeat,
+  Send,
   Share2,
   Sparkles,
   Store,
   Wand2,
 } from 'lucide-react';
 import { THEMES, THEME_CATEGORIES } from '@/lib/themes';
-import { DEFAULT_PAYMENT_SETTINGS, formatRupiah, getPaymentSettings, type PaymentSettings } from '@/services/orderService';
+import { DEFAULT_PAYMENT_SETTINGS, formatRupiah, getPaymentSettings, SITE_HOST, type PaymentSettings } from '@/services/orderService';
 
 const FEATURES = [
   { icon: Palette, title: `${THEMES.length} Tema Kekinian`, text: 'Estetik, Korea, Anime, Gen Z, Pantai, Gunung, Jawa, Mekah, Madinah, dan banyak lagi.' },
@@ -34,6 +35,9 @@ const FEATURES = [
   { icon: Share2, title: 'Bagikan per Tamu', text: 'Link personal & pesan WhatsApp otomatis untuk setiap nama tamu.' },
   { icon: Download, title: 'Download Video', text: 'Teaser video vertikal untuk Story & Status WhatsApp.' },
   { icon: Globe, title: 'Domain Sendiri', text: 'Request subdomain atau domain pribadi, admin siapkan dalam 24 jam.' },
+  { icon: Repeat, title: 'Pakai Berkali-kali', text: 'Setelah terbit tetap bisa diedit, pakai ulang untuk acara lain: aqiqah, khitanan, syukuran.' },
+  { icon: Send, title: 'Dashboard & Kirim WA', text: 'Atur undangan, pantau RSVP, dan kirim link personal ke nomor WhatsApp tamu.' },
+  { icon: Wand2, title: 'Bebas Custom', text: 'Ganti tema, warna, font, foto, dan teks kapan saja, sesuai seleramu.' },
 ];
 
 export const UndanganCatalogPage: React.FC = () => {
@@ -60,17 +64,18 @@ export const UndanganCatalogPage: React.FC = () => {
             <span className="text-[#A95570]">yang Benar-Benar Kamu Banget</span>
           </h1>
           <p className="text-sm sm:text-base text-[#777078] max-w-2xl mx-auto leading-relaxed">
-            Desain sendiri dari {THEMES.length} tema kekinian, pilih fitur sesukamu, biarkan AI menulis kisah cinta kalian, lalu bagikan ke semua tamu. <b>Hanya sekali bayar.</b>
+            Coba demo gratis tanpa daftar: pilih tema dan isi datamu sendiri. Buat undangan digital sendiri cukup{' '}
+            <b>{formatRupiah(settings.invitation_price)}</b>, bebas custom, dan bisa dipakai berkali-kali untuk berbagai acara.
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link to="/undangan-builder" className="px-6 py-3 rounded-xl bg-[#A95570] text-white text-sm font-bold hover:bg-[#92435b] shadow-lg shadow-[#A95570]/25">
-              Mulai Buat Gratis
+              Coba Demo Gratis
             </Link>
             <a href="#tema" className="px-6 py-3 rounded-xl bg-white border border-[#F0E7E9] text-sm font-bold text-[#29252A] hover:bg-[#FFF5F7]">
               Lihat Tema
             </a>
           </div>
-          <p className="text-[11px] text-[#777078]">Buat & pratinjau gratis · Bayar saat ingin menerbitkan</p>
+          <p className="text-[11px] text-[#777078]">Demo gratis tanpa akun · Bayar hanya saat ingin menerbitkan</p>
         </div>
       </section>
 
@@ -143,37 +148,51 @@ export const UndanganCatalogPage: React.FC = () => {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="text-center space-y-2">
           <h2 className="font-serif-editorial text-3xl font-bold text-[#29252A]">Harga Transparan</h2>
-          <p className="text-sm text-[#777078]">Tanpa langganan. Bayar sekali, undangan aktif selamanya.</p>
+          <p className="text-sm text-[#777078]">Tanpa langganan. Bayar sekali, undangan aktif selamanya dan bisa dipakai ulang.</p>
         </div>
         <div className="grid md:grid-cols-2 gap-5">
           <div className="p-7 rounded-3xl border-2 border-[#A95570] bg-white space-y-4 relative">
             <span className="absolute -top-3 left-7 px-3 py-0.5 rounded-full bg-[#A95570] text-white text-[10px] font-bold">Paling Populer</span>
-            <p className="text-sm font-bold text-[#29252A]">Undangan Digital</p>
+            <p className="text-sm font-bold text-[#29252A]">Buat Undangan Sendiri</p>
             <p className="text-4xl font-bold text-[#A95570]">{formatRupiah(settings.invitation_price)}</p>
-            <p className="text-xs text-[#777078]">sekali bayar · 1 undangan</p>
+            <p className="text-xs text-[#777078]">sekali bayar · bebas custom · bisa dipakai berkali-kali</p>
             <ul className="space-y-2 text-xs text-[#29252A]">
-              {['Semua tema & fitur', 'Link bertemujodoh.my.id/undangan/nama atau subdomain', 'RSVP & ucapan tanpa batas', 'AI penulis kisah', 'Download video teaser', 'Disetujui & aktif maks. 24 jam'].map((x) => (
+              {[
+                'Semua tema & fitur, bebas custom',
+                `Link ${SITE_HOST}/undangan/nama`,
+                'Edit & pakai ulang untuk berbagai acara',
+                'Dashboard: atur undangan, RSVP, kirim ke WA tamu',
+                'AI penulis kisah & download video teaser',
+                'Disetujui & aktif maks. 24 jam',
+              ].map((x) => (
                 <li key={x} className="flex gap-2">
                   <BadgeCheck className="w-4 h-4 text-[#A95570] shrink-0" /> {x}
                 </li>
               ))}
               <li className="flex gap-2 text-[#777078]">
-                <Globe className="w-4 h-4 shrink-0" /> Domain sendiri (.com/.id) +{formatRupiah(settings.custom_domain_price)}
+                <Globe className="w-4 h-4 shrink-0" /> Subdomain +{formatRupiah(settings.subdomain_price)} · domain sendiri (.com/.id) +
+                {formatRupiah(settings.custom_domain_price)}
               </li>
             </ul>
             <Link to="/undangan-builder" className="block text-center py-3 rounded-xl bg-[#A95570] text-white text-sm font-bold hover:bg-[#92435b]">
-              Buat Undangan
+              Coba Demo Gratis
             </Link>
           </div>
           <div className="p-7 rounded-3xl border border-[#F0E7E9] bg-[#29252A] text-white space-y-4">
-            <p className="text-sm font-bold">Undangan Builder (Reseller)</p>
+            <p className="text-sm font-bold">Paket Reseller</p>
             <p className="text-4xl font-bold">
               {formatRupiah(settings.reseller_price)}
-              <span className="text-sm font-normal opacity-70">/bulan</span>
+              <span className="text-sm font-normal opacity-70"> sekali bayar</span>
             </p>
-            <p className="text-xs opacity-70">buat & jual undangan sepuasnya</p>
+            <p className="text-xs opacity-70">jual undangan dengan brand sendiri, keuntungan berkali lipat</p>
             <ul className="space-y-2 text-xs">
-              {['Undangan tanpa batas untuk klien', 'Brand kamu sendiri di setiap undangan', 'Jual berkali-kali, harga kamu yang tentukan', 'Semua tema & fitur premium', 'Request domain klien ke admin'].map((x) => (
+              {[
+                `${settings.reseller_free_quota} undangan pertama gratis (domain dari web)`,
+                `Selanjutnya ${formatRupiah(settings.reseller_invitation_price)} per undangan`,
+                `Subdomain ${formatRupiah(settings.subdomain_price)} · domain sendiri ${formatRupiah(settings.custom_domain_price)}`,
+                'Brand kamu sendiri di setiap undangan',
+                'Dashboard undangan & kirim ke WA tamu',
+              ].map((x) => (
                 <li key={x} className="flex gap-2">
                   <BadgeCheck className="w-4 h-4 text-[#F7C6D3] shrink-0" /> {x}
                 </li>
@@ -198,9 +217,9 @@ export const UndanganCatalogPage: React.FC = () => {
             </p>
             <h2 className="font-serif-editorial text-3xl sm:text-4xl font-bold leading-tight">Masih jual undangan digital secara affiliate?</h2>
             <p className="text-sm opacity-90 leading-relaxed">
-              Sekarang dengan <b>Undangan Builder</b>, kamu bisa punya <b>brand sendiri</b> dan <b>jual berkali-kali</b>. Cukup bayar{' '}
-              <b>{formatRupiah(settings.reseller_price)} per bulan</b>, pakai untuk jualan undangan digital sepuasnya, dan raih potensi keuntungan hingga puluhan juta
-              setiap bulan.
+              Dengan <b>Paket Reseller</b>, kamu punya <b>brand sendiri</b> dan <b>jual berkali-kali</b>. Bayar sekali{' '}
+              <b>{formatRupiah(settings.reseller_price)}</b>, dapat {settings.reseller_free_quota} undangan gratis, berikutnya cuma{' '}
+              <b>{formatRupiah(settings.reseller_invitation_price)}</b> per undangan. Kamu yang tentukan harga jual.
             </p>
             <Link to="/reseller" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-[#29252A] text-sm font-bold">
               <Repeat className="w-4 h-4" /> Mulai Jualan Sekarang
@@ -209,7 +228,7 @@ export const UndanganCatalogPage: React.FC = () => {
           <div className="md:col-span-2 grid grid-cols-2 gap-3 text-center">
             {[
               [`${THEMES.length}+`, 'Tema siap jual'],
-              ['∞', 'Undangan / bulan'],
+              [`${settings.reseller_free_quota}x`, 'Undangan gratis'],
               ['100%', 'Brand milikmu'],
               ['24 jam', 'Domain siap'],
             ].map(([a, b]) => (

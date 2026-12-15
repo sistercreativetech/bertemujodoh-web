@@ -161,9 +161,9 @@ export const Navbar: React.FC = () => {
                 Surat Cinta
               </Link>
               <Link
-                to="/undangan-builder"
+                to="/undangan-saya"
                 className={`px-3 py-2 rounded-lg text-sm font-medium transition ${
-                  isActive('/undangan-builder') ? 'text-[#A95570] bg-[#FFF5F7]' : 'text-[#29252A] hover:text-[#A95570]'
+                  isActive('/undangan-saya') || isActive('/undangan-builder') ? 'text-[#A95570] bg-[#FFF5F7]' : 'text-[#29252A] hover:text-[#A95570]'
                 }`}
               >
                 Undangan
@@ -245,6 +245,14 @@ export const Navbar: React.FC = () => {
                   >
                     <UserIcon className="w-4 h-4 text-[#777078]" />
                     Lihat Profil Saya
+                  </Link>
+                  <Link
+                    to="/undangan-saya"
+                    onClick={() => setProfileDropdownOpen(false)}
+                    className="flex items-center gap-2.5 px-4 py-2 text-sm text-[#29252A] hover:bg-[#FFF5F7]"
+                  >
+                    <Sparkles className="w-4 h-4 text-[#A95570]" />
+                    Undangan Saya
                   </Link>
                   <Link
                     to="/undangan-builder"
@@ -410,6 +418,13 @@ export const Navbar: React.FC = () => {
                 className="block px-3 py-2 rounded-lg text-base font-medium text-[#29252A] hover:bg-[#FFF5F7]"
               >
                 Surat Cinta untuk Jodoh
+              </Link>
+              <Link
+                to="/undangan-saya"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2 rounded-lg text-base font-medium text-[#29252A] hover:bg-[#FFF5F7]"
+              >
+                Undangan Saya
               </Link>
               <Link
                 to="/undangan-builder"

@@ -3,6 +3,7 @@ import { Building2, Check, Copy, Globe, Loader2, QrCode, Upload, X } from 'lucid
 import {
   createOrder,
   formatRupiah,
+  invitationPrice,
   SITE_HOST,
   type DomainType,
   type InvitationOrder,
@@ -19,6 +20,8 @@ interface Props {
   slug: string;
   settings: PaymentSettings;
   resellerActive: boolean;
+  /** Sisa kuota undangan gratis reseller. */
+  resellerFreeLeft: number;
   onSubmitted: (order: InvitationOrder) => void;
 }
 
@@ -33,6 +36,7 @@ export const PublishModal: React.FC<Props> = ({
   slug,
   settings,
   resellerActive,
+  resellerFreeLeft,
   onSubmitted,
 }) => {
   const [domainType, setDomainType] = useState<DomainType>('path');
@@ -48,9 +52,9 @@ export const PublishModal: React.FC<Props> = ({
 
   if (!open) return null;
 
-  const price = resellerActive
-    ? 0
-    : settings.invitation_price + (domainType === 'custom' ? settings.custom_domain_price : 0);
+  const quote = invitationPrice(settings, domainType, { active: resellerActive, freeLeft: resellerFreeLeft });
+  const price = quote.total;
+  const needsPayment = price > 0;
 
   const requested =
     domainType === 'path'
@@ -78,8 +82,8 @@ export const PublishModal: React.FC<Props> = ({
         invitationId,
         domainType,
         requestedDomain: requested,
-        paymentMethod: resellerActive ? 'reseller_quota' : method,
-        proofFile: resellerActive ? null : proof,
+        paymentMethod: needsPayment ? method : 'reseller_quota',
+        proofFile: needsPayment ? proof : null,
         contactEmail: email,
         contactWhatsapp: wa,
         notes,
@@ -105,7 +109,7 @@ export const PublishModal: React.FC<Props> = ({
           <div>
             <h2 className="font-serif-editorial text-2xl font-bold text-[#29252A]">Terbitkan Undangan</h2>
             <p className="text-xs text-[#777078] mt-1">
-              Admin meninjau pembayaran dan menyiapkan domain Anda. Hasilnya dikirim ke email dalam <b>maks. 24 jam</b>.
+              Admin meninjau pembayaran dan menyiapkan alamat undangan Anda. Hasilnya dikirim ke email dalam <b>maks. 24 jam</b>.
             </p>
           </div>
           <button type="button" onClick={onClose} className="p-2 rounded-full hover:bg-neutral-100" aria-label="Tutup">
@@ -119,9 +123,9 @@ export const PublishModal: React.FC<Props> = ({
           <div className="grid sm:grid-cols-3 gap-3">
             {(
               [
-                ['path', 'Link Standar', `${SITE_HOST}/undangan/${slug}`, 'Termasuk paket'],
-                ['subdomain', 'Subdomain', `${slug}.${SITE_HOST}`, 'Termasuk paket'],
-                ['custom', 'Domain Sendiri', 'namakalian.com', resellerActive ? 'Termasuk paket reseller' : `+${formatRupiah(settings.custom_domain_price)}`],
+                ['path', 'Link Standar', `${SITE_HOST}/undangan/${slug}`, 'Gratis'],
+                ['subdomain', 'Subdomain', `${slug}.${SITE_HOST}`, `+${formatRupiah(settings.subdomain_price)}`],
+                ['custom', 'Domain Sendiri', 'namakalian.com', `+${formatRupiah(settings.custom_domain_price)}`],
               ] as const
             ).map(([v, label, example, priceNote]) => (
               <button
@@ -158,12 +162,30 @@ export const PublishModal: React.FC<Props> = ({
         {/* 2. Payment */}
         <section className="space-y-3">
           <h3 className="text-sm font-bold text-[#29252A]">2. Pembayaran (sekali bayar)</h3>
-          <div className="p-4 rounded-2xl bg-[#FFF5F7] border border-[#F7E6EA] flex items-center justify-between">
-            <span className="text-xs text-[#777078]">Total</span>
-            <span className="text-xl font-bold text-[#A95570]">{price === 0 ? 'Gratis (kuota reseller)' : formatRupiah(price)}</span>
+          <div className="p-4 rounded-2xl bg-[#FFF5F7] border border-[#F7E6EA] space-y-1.5 text-xs text-[#777078]">
+            <div className="flex justify-between">
+              <span>
+                {resellerActive
+                  ? quote.free
+                    ? `Undangan reseller (kuota gratis, sisa ${resellerFreeLeft})`
+                    : 'Undangan reseller (kuota gratis habis)'
+                  : 'Undangan digital'}
+              </span>
+              <span>{quote.base === 0 ? 'Gratis' : formatRupiah(quote.base)}</span>
+            </div>
+            {quote.domain > 0 && (
+              <div className="flex justify-between">
+                <span>{domainType === 'subdomain' ? 'Subdomain' : 'Domain sendiri'}</span>
+                <span>{formatRupiah(quote.domain)}</span>
+              </div>
+            )}
+            <div className="flex items-center justify-between pt-1.5 border-t border-[#F7E6EA]">
+              <span className="font-semibold text-[#29252A]">Total</span>
+              <span className="text-xl font-bold text-[#A95570]">{price === 0 ? 'Gratis' : formatRupiah(price)}</span>
+            </div>
           </div>
 
-          {!resellerActive && (
+          {needsPayment && (
             <>
               <div className="grid grid-cols-2 gap-3">
                 {(

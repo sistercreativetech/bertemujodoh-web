@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navigate, Outlet } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 
 interface PublicOnlyRouteProps {
@@ -8,6 +8,7 @@ interface PublicOnlyRouteProps {
 
 export const PublicOnlyRoute: React.FC<PublicOnlyRouteProps> = ({ children }) => {
   const { user, loading } = useAuth();
+  const location = useLocation();
 
   if (loading) {
     return (
@@ -18,7 +19,8 @@ export const PublicOnlyRoute: React.FC<PublicOnlyRouteProps> = ({ children }) =>
   }
 
   if (user) {
-    return <Navigate to="/dashboard" replace />;
+    const from = (location.state as { from?: { pathname: string } } | null)?.from?.pathname;
+    return <Navigate to={from || '/dashboard'} replace />;
   }
 
   return children ? <>{children}</> : <Outlet />;

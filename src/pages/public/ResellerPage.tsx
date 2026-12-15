@@ -11,6 +11,7 @@ import {
   getPaymentSettings,
   isResellerActive,
   listMyOrders,
+  SITE_HOST,
   saveMyBrand,
   type InvitationOrder,
   type PaymentSettings,
@@ -19,9 +20,9 @@ import {
 
 const STEPS = [
   ['Daftar & isi brand', 'Nama brand, WhatsApp, dan website/Instagram jualanmu.'],
-  ['Bayar langganan', 'Transfer atau QRIS, admin aktifkan maks. 24 jam.'],
-  ['Buat undangan klien', 'Pakai semua tema & fitur, tanpa batas jumlah.'],
-  ['Jual dengan hargamu', 'Brand kamu tampil di footer setiap undangan.'],
+  ['Bayar sekali', 'Transfer atau QRIS, admin aktifkan maks. 24 jam. Aktif selamanya.'],
+  ['Buat undangan klien', '3 undangan pertama gratis, selanjutnya bayar per undangan.'],
+  ['Jual dengan hargamu', 'Brand kamu tampil di footer, klien dapat dashboard sendiri.'],
 ];
 
 export const ResellerPage: React.FC = () => {
@@ -54,6 +55,7 @@ export const ResellerPage: React.FC = () => {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
+    if (active || pending) return saveBrandOnly();
     setBusy(true);
     setMsg(null);
     try {
@@ -66,7 +68,7 @@ export const ResellerPage: React.FC = () => {
         proofFile: proof,
         contactEmail: profile?.email || user.email || '',
         contactWhatsapp: form.whatsapp,
-        notes: `Langganan reseller untuk brand ${form.brand_name}`,
+        notes: `Paket reseller untuk brand ${form.brand_name}`,
       });
       setOrders((o) => [order, ...o]);
       setMsg({ ok: true, text: 'Pengajuan terkirim! Admin akan mengaktifkan paket reseller Anda dalam 24 jam.' });
@@ -106,9 +108,9 @@ export const ResellerPage: React.FC = () => {
             secara affiliate?
           </h1>
           <p className="text-sm sm:text-base opacity-85 max-w-2xl mx-auto leading-relaxed">
-            Sekarang dengan Undangan Builder ini kamu bisa <b>punya brand sendiri</b> dan <b>jual berkali-kali</b>. Cukup bayar{' '}
-            <b>{formatRupiah(settings.reseller_price)} per bulan</b>, pakai untuk jualan undangan digital sepuasnya, dan raih potensi keuntungan hingga puluhan juta dalam
-            sebulan.
+            Dengan Undangan Builder kamu bisa <b>punya brand sendiri</b> dan <b>jual berkali-kali</b>. Cukup bayar{' '}
+            <b>{formatRupiah(settings.reseller_price)} sekali</b>, dapat <b>{settings.reseller_free_quota} undangan gratis</b>, setelah itu hanya{' '}
+            <b>{formatRupiah(settings.reseller_invitation_price)} per undangan</b>. Jual dengan hargamu sendiri, keuntungan berkali lipat.
           </p>
           <a href="#aktifkan" className="inline-block px-7 py-3.5 rounded-xl bg-[#A95570] text-white text-sm font-bold hover:bg-[#92435b]">
             Aktifkan Sekarang
@@ -122,11 +124,13 @@ export const ResellerPage: React.FC = () => {
           <ul className="space-y-3 text-sm text-[#29252A]">
             {[
               `${THEMES.length} tema kekinian siap jual: Estetik, Korea, Anime, Gen Z, Jawa, Mekah, Madinah, dll.`,
-              'Undangan tanpa batas: satu harga langganan, klien sebanyak-banyaknya.',
+              `Sekali bayar ${formatRupiah(settings.reseller_price)}, aktif selamanya, tanpa biaya bulanan.`,
+              `${settings.reseller_free_quota} undangan pertama gratis (link ${SITE_HOST}/undangan/nama).`,
+              `Undangan berikutnya cuma ${formatRupiah(settings.reseller_invitation_price)}, kamu jual sesukamu.`,
+              `Subdomain klien (nama.${SITE_HOST}) +${formatRupiah(settings.subdomain_price)}, domain sendiri (.com/.id) +${formatRupiah(settings.custom_domain_price)}.`,
               'Brand kamu tampil di setiap undangan, bukan brand kami.',
-              'Kamu yang menentukan harga jual ke klien.',
+              'Dashboard undangan: atur undangan, pantau RSVP, kirim undangan ke WhatsApp tamu.',
               'Fitur AI kisah cinta, RSVP, amplop digital, musik, download video.',
-              'Request domain klien ke admin, beres maks. 24 jam.',
             ].map((x) => (
               <li key={x} className="flex gap-2.5">
                 <BadgeCheck className="w-5 h-5 text-[#A95570] shrink-0" /> {x}
@@ -134,9 +138,20 @@ export const ResellerPage: React.FC = () => {
             ))}
           </ul>
           <div className="p-5 rounded-2xl bg-[#FFF5F7] border border-[#F7E6EA] text-xs text-[#29252A] space-y-1">
-            <p className="font-bold">Simulasi sederhana</p>
+            <p className="font-bold">Simulasi sederhana (jual Rp 150.000 per undangan)</p>
             <p>
-              Jual 20 undangan × Rp 150.000 = <b>Rp 3.000.000</b>/bulan. Modal langganan hanya {formatRupiah(settings.reseller_price)}.
+              20 undangan × Rp 150.000 = <b>{formatRupiah(20 * 150000)}</b>. Modal: paket {formatRupiah(settings.reseller_price)} +{' '}
+              {Math.max(0, 20 - settings.reseller_free_quota)} × {formatRupiah(settings.reseller_invitation_price)} ={' '}
+              {formatRupiah(settings.reseller_price + Math.max(0, 20 - settings.reseller_free_quota) * settings.reseller_invitation_price)}.
+            </p>
+            <p>
+              Untung bersih{' '}
+              <b>
+                {formatRupiah(
+                  20 * 150000 - settings.reseller_price - Math.max(0, 20 - settings.reseller_free_quota) * settings.reseller_invitation_price
+                )}
+              </b>
+              .
             </p>
             <p className="text-[#777078]">Hasil nyata tergantung harga jual & jumlah klienmu.</p>
           </div>
@@ -177,9 +192,9 @@ export const ResellerPage: React.FC = () => {
                 <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2">
                   <Check className="w-4 h-4 shrink-0" />
                   <span>
-                    Paket reseller <b>aktif</b> sampai {new Date(brand!.active_until!).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}.{' '}
-                    <Link to="/undangan-builder" className="underline font-semibold">
-                      Buka Builder
+                    Paket reseller <b>aktif</b>.{' '}
+                    <Link to="/undangan-saya" className="underline font-semibold">
+                      Buka Dashboard Undangan
                     </Link>
                   </span>
                 </div>
@@ -196,17 +211,17 @@ export const ResellerPage: React.FC = () => {
                   <input value={form.whatsapp} onChange={(e) => setForm({ ...form, whatsapp: e.target.value })} placeholder="WhatsApp jualan" className={input} />
                   <input value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} placeholder="Website / link Instagram" className={input} />
                 </div>
-                {brand && (
+                {(brand || active) && (
                   <button type="button" onClick={saveBrandOnly} disabled={busy} className="text-xs font-semibold text-[#A95570] underline">
                     Simpan brand saja
                   </button>
                 )}
               </div>
 
-              {!pending && (
+              {!pending && !active && (
                 <>
                   <div className="p-4 rounded-2xl bg-[#FFF5F7] flex items-center justify-between">
-                    <span className="text-xs text-[#777078]">{active ? 'Perpanjang 30 hari' : 'Langganan 30 hari'}</span>
+                    <span className="text-xs text-[#777078]">Paket reseller · sekali bayar, aktif selamanya</span>
                     <span className="text-xl font-bold text-[#A95570]">{formatRupiah(settings.reseller_price)}</span>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -253,7 +268,7 @@ export const ResellerPage: React.FC = () => {
                     <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" className="hidden" onChange={(e) => setProof(e.target.files?.[0] || null)} />
                   </label>
                   <button disabled={busy} className="w-full py-3.5 rounded-xl bg-[#A95570] text-white text-sm font-bold flex items-center justify-center gap-2 disabled:opacity-60">
-                    {busy && <Loader2 className="w-4 h-4 animate-spin" />} {active ? 'Perpanjang Paket' : 'Aktifkan Paket Reseller'}
+                    {busy && <Loader2 className="w-4 h-4 animate-spin" />} Aktifkan Paket Reseller
                   </button>
                 </>
               )}

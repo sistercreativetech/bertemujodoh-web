@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   BadgeCheck,
   Calendar,
+  ChevronDown,
   Download,
   Eye,
   Gift,
@@ -214,6 +215,54 @@ export const UndanganCatalogPage: React.FC = () => {
         <p className="text-center text-sm text-[#5B5560]">
           Ingin desain custom sesuai request? <Link to="/reseller#kontak" className="font-semibold text-[#A95570] underline">Hubungi admin</Link>.
         </p>
+      </section>
+
+      {/* FAQ UNDANGAN */}
+      <section className="max-w-3xl mx-auto px-5 sm:px-6">
+        <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
+          <span className="inline-block text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#A95570]">Tanya jawab</span>
+          <h2 className="font-serif-editorial text-[1.75rem] leading-tight sm:text-4xl font-bold text-[#29252A]">Seputar undangan digital</h2>
+        </div>
+        <div className="space-y-3">
+          {[
+            {
+              q: 'Apakah bisa coba tanpa daftar?',
+              a: 'Bisa. Klik "Coba Demo Gratis", pilih tema, lalu isi datamu sendiri. Kamu baru perlu bayar saat ingin menerbitkan undangan.',
+            },
+            {
+              q: 'Berapa harganya, apakah langganan?',
+              a: `Bukan langganan. Cukup ${formatRupiah(settings.invitation_price)} sekali bayar, undangan tetap aktif dan bisa dipakai ulang untuk acara lain seperti aqiqah, khitanan, atau syukuran.`,
+            },
+            {
+              q: 'Bagaimana cara bayarnya dan kapan undangan aktif?',
+              a: 'Pembayaran lewat transfer bank atau QRIS. Setelah dikonfirmasi admin, undangan aktif maksimal 24 jam.',
+            },
+            {
+              q: 'Apakah masih bisa diedit setelah terbit?',
+              a: 'Bisa. Tema, warna, font, foto, dan teks tetap bisa diubah kapan saja dari dashboard undangan.',
+            },
+            {
+              q: 'Bagaimana cara mengirim undangan ke tamu?',
+              a: 'Masukkan daftar nama (dan nomor WA bila ada). Setiap tamu mendapat link dengan namanya sendiri, dan pesan WhatsApp disiapkan otomatis.',
+            },
+            {
+              q: 'Bisa pakai domain sendiri?',
+              a: `Bisa. Subdomain +${formatRupiah(settings.subdomain_price)} atau domain sendiri (.com/.id) +${formatRupiah(settings.custom_domain_price)}, disiapkan admin dalam 24 jam.`,
+            },
+            {
+              q: 'Saya ingin jual undangan digital sendiri, bisa?',
+              a: `Bisa, lewat Paket Reseller ${formatRupiah(settings.reseller_price)} sekali bayar. Kamu dapat ${settings.reseller_free_quota} undangan gratis, berikutnya ${formatRupiah(settings.reseller_invitation_price)} per undangan, dengan brand sendiri.`,
+            },
+          ].map((f) => (
+            <details key={f.q} className="group rounded-2xl bg-white border border-[#F0E7E9] open:border-[#E8C9D2] open:shadow-sm transition">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 text-base sm:text-lg font-bold text-[#29252A] [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <ChevronDown className="w-5 h-5 shrink-0 text-[#A95570] transition group-open:rotate-180" />
+              </summary>
+              <p className="px-5 pb-5 -mt-1 text-base text-[#4A444D] leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
       </section>
 
       {/* RESELLER AD */}

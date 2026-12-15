@@ -6,26 +6,25 @@ import {
   Calendar,
   CheckCircle2,
   ChevronDown,
+  ClipboardList,
   Compass,
-  Eye,
-  Gift,
+  FileText,
   Heart,
   Lock,
-  MapPin,
+  Mail,
   MessageCircle,
-  Music,
-  Send,
+  PenLine,
   ShieldCheck,
   Sparkles,
+  UserPlus,
   Users,
   X,
 } from 'lucide-react';
-import { FONT_FAMILIES, THEMES, type InvitationTheme } from '@/lib/themes';
 import { DEFAULT_PAYMENT_SETTINGS, formatRupiah, getPaymentSettings, type PaymentSettings } from '@/services/orderService';
 import { normalizeWaNumber, waLink } from '@/lib/whatsapp';
-import { SakuraPhoneMockup } from '@/components/invitation/SakuraPhoneMockup';
+import { DashboardMockup } from '@/components/marketing/DashboardMockup';
 
-/* ---------- kecil-kecil yang dipakai berulang ---------- */
+/* ---------- komponen kecil ---------- */
 
 const Eyebrow: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <span className="inline-block text-xs sm:text-sm font-bold uppercase tracking-[0.18em] text-[#A95570]">{children}</span>
@@ -41,72 +40,71 @@ const SectionHead: React.FC<{ eyebrow: string; title: React.ReactNode; sub?: str
 
 const Check: React.FC<{ children: React.ReactNode; off?: boolean }> = ({ children, off }) => (
   <li className={`flex items-start gap-2.5 ${off ? 'text-[#8A8389]' : 'text-[#29252A]'}`}>
-    {off ? (
-      <X className="w-5 h-5 shrink-0 mt-0.5 text-[#B7AFB5]" />
-    ) : (
-      <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-[#A95570]" />
-    )}
+    {off ? <X className="w-5 h-5 shrink-0 mt-0.5 text-[#B7AFB5]" /> : <CheckCircle2 className="w-5 h-5 shrink-0 mt-0.5 text-[#A95570]" />}
     <span>{children}</span>
   </li>
 );
 
-/** Kartu sampul undangan mini, memakai warna & font tema asli. */
-const ThemeCover: React.FC<{ theme: InvitationTheme; className?: string; names?: string }> = ({ theme, className = '', names = 'Alif & Nisa' }) => (
-  <div
-    className={`w-full h-full flex flex-col items-center justify-center text-center text-white overflow-hidden ${className}`}
-    style={{ background: `linear-gradient(160deg, ${theme.colors.coverFrom}, ${theme.colors.coverTo})` }}
-  >
-    <span className="text-4xl mb-3 drop-shadow">{theme.emoji}</span>
-    <p className="text-[10px] uppercase tracking-[0.3em] opacity-90">The Wedding of</p>
-    <p className="text-2xl sm:text-[1.7rem] leading-tight px-3 drop-shadow-sm" style={{ fontFamily: FONT_FAMILIES[theme.font] }}>
-      {names}
-    </p>
-  </div>
-);
+/* ---------- data ---------- */
 
-/* ---------- data halaman ---------- */
-
-const PILLARS = [
+const JOURNEY = [
   {
-    no: '01',
-    icon: Compass,
-    title: 'CV Taaruf Elegan',
-    text: 'Susun profil diri, visi pernikahan, dan kriteria pasangan dengan wizard yang rapi, siap dicetak PDF.',
+    icon: UserPlus,
+    title: 'Daftar & niatkan',
+    text: 'Buat akun dalam 2 menit dan mulai Free Trial 7 hari. Luruskan niat: menikah untuk ibadah.',
+    tag: 'Free Trial 7 hari',
   },
   {
-    no: '02',
+    icon: PenLine,
+    title: 'Kenali diri lewat refleksi',
+    text: 'Tulis refleksi di feed komunitas, temukan visi pernikahan, dan perbaiki diri bersama.',
+    tag: 'Feed Refleksi',
+  },
+  {
+    icon: FileText,
+    title: 'Susun CV Taaruf',
+    text: 'Wizard CV yang rapi: biodata, visi-misi, kriteria pasangan. Bisa dicetak jadi PDF.',
+    tag: 'CV Taaruf PDF',
+  },
+  {
     icon: BookOpen,
-    title: 'Belajar Ilmu Pranikah',
+    title: 'Belajar ilmu pranikah',
     text: 'E-book dan video kajian: fiqih nikah, komunikasi pasutri, hingga keuangan keluarga.',
+    tag: 'Modul Belajar',
   },
   {
-    no: '03',
     icon: Users,
-    title: 'Taaruf Terarah',
-    text: 'Ajukan taaruf dengan aman, tanpa chat bebas, dan selalu melibatkan perantara serta wali.',
+    title: 'Ajukan taaruf',
+    text: 'Pilih member yang sesuai kriteria, kirim pengajuan dengan surat pengantar dan kontak wali. Tanpa chat bebas.',
+    tag: 'Member Taaruf',
   },
   {
-    no: '04',
-    icon: Calendar,
-    title: 'Planner & Undangan',
-    text: 'Checklist KUA, budget planner, dan undangan digital cantik yang bisa kamu buat sendiri.',
+    icon: ShieldCheck,
+    title: 'Nadzor & khitbah bersama wali',
+    text: 'Bila pengajuan diterima, kontak wali dipertukarkan untuk musyawarah keluarga, nadzor, lalu khitbah.',
+    tag: 'Libatkan wali',
+  },
+  {
+    icon: ClipboardList,
+    title: 'Persiapan pernikahan',
+    text: 'Checklist berkas KUA, daftar tugas, dan anggaran pernikahan dalam satu planner.',
+    tag: 'Jodoh Planner',
+  },
+  {
+    icon: Heart,
+    title: 'Akad & walimah',
+    text: 'Sebar undangan digital cantik ke semua tamu, lengkap dengan RSVP dan amplop digital.',
+    tag: 'Undangan Digital',
   },
 ];
 
-const INVITE_FEATURES = [
-  { icon: Heart, label: 'RSVP & ucapan tamu' },
-  { icon: Gift, label: 'Amplop digital' },
-  { icon: MapPin, label: 'Peta lokasi acara' },
-  { icon: Music, label: 'Musik latar' },
-  { icon: Calendar, label: 'Hitung mundur hari H' },
-  { icon: Send, label: 'Kirim per nama tamu via WA' },
-];
-
-const STEPS = [
-  { title: 'Pilih tema', text: 'Lihat contoh langsung di HP-mu, pilih yang paling cocok.' },
-  { title: 'Isi data', text: 'Nama, jadwal akad & resepsi, foto, dan lokasi. Coba gratis tanpa daftar.' },
-  { title: 'Terbitkan', text: 'Bayar sekali saat sudah puas. Aktif maksimal 24 jam.' },
-  { title: 'Sebar ke tamu', text: 'Link personal untuk tiap tamu, langsung terkirim lewat WhatsApp.' },
+const FEATURES = [
+  { icon: FileText, title: 'CV Taaruf Builder', text: 'Wizard langkah demi langkah, hasil PDF siap dikirim ke perantara.' },
+  { icon: BookOpen, title: 'Modul Belajar & Kajian', text: 'Materi pranikah terstruktur, bisa dipelajari kapan saja.' },
+  { icon: PenLine, title: 'Feed Refleksi Komunitas', text: 'Saling menguatkan lewat tulisan refleksi dan tagar.' },
+  { icon: Mail, title: 'Surat Cinta untuk Jodoh', text: 'Tulis surat untuk calon pasangan, dibaca saat waktunya tiba.' },
+  { icon: Calendar, title: 'Jodoh Planner', text: 'Checklist KUA, daftar tugas, dan target persiapan nikah.' },
+  { icon: Compass, title: 'Arah Tujuan Jelas', text: 'Dashboard menunjukkan tahapmu sekarang dan langkah berikutnya.' },
 ];
 
 const PLANS = [
@@ -116,12 +114,7 @@ const PLANS = [
     desc: 'Masa aktif 7 hari untuk mengenal ekosistem.',
     price: 'Rp 0',
     per: '/ 7 hari',
-    items: [
-      { t: 'Buat CV Taaruf rapi' },
-      { t: 'Akses feed komunitas' },
-      { t: 'Belum bisa kirim taaruf', off: true },
-      { t: 'E-book & video terkunci', off: true },
-    ],
+    items: [{ t: 'Buat CV Taaruf rapi' }, { t: 'Akses feed komunitas' }, { t: 'Belum bisa kirim taaruf', off: true }, { t: 'E-book & video terkunci', off: true }],
     cta: 'Daftar Gratis',
   },
   {
@@ -156,30 +149,22 @@ const PLANS = [
   },
 ];
 
-const FAQS = (s: PaymentSettings) => [
+const FAQS = [
   {
-    q: 'Apakah bisa coba undangan digital tanpa daftar?',
-    a: 'Bisa. Buka menu Undangan, pilih tema, lalu isi datamu sendiri. Kamu baru perlu bayar saat ingin menerbitkan undangan.',
+    q: 'Apa bedanya Bertemu Jodoh dengan aplikasi cari jodoh biasa?',
+    a: 'Di sini tidak ada swipe dan chat bebas. Fokusnya mempersiapkan diri: refleksi, CV Taaruf, belajar ilmu pranikah, lalu taaruf yang melibatkan wali.',
   },
   {
-    q: 'Berapa harga undangan digitalnya?',
-    a: `Cukup ${formatRupiah(s.invitation_price)} sekali bayar, tanpa langganan. Undangan tetap bisa diedit dan dipakai ulang untuk acara lain seperti aqiqah atau syukuran.`,
+    q: 'Bagaimana alur taaruf di sini?',
+    a: 'Kamu mengirim pengajuan ke member yang sesuai, lengkap dengan surat pengantar dan kontak wali. Bila diterima, kontak wali dipertukarkan untuk musyawarah keluarga dan nadzor. Bila belum cocok, pihak penerima bisa menolak dengan sopan.',
   },
   {
-    q: 'Bagaimana cara mengirim undangan ke tamu?',
-    a: 'Dari dashboard, masukkan daftar nama (dan nomor WA bila ada). Setiap tamu mendapat link dengan namanya sendiri, dan pesan WhatsApp disiapkan otomatis.',
-  },
-  {
-    q: 'Bagaimana taaruf di sini menjaga adab?',
-    a: 'Foto diburamkan, tidak ada chat bebas, dan setiap pengajuan taaruf melibatkan perantara serta wali.',
+    q: 'Apakah foto dan data saya aman?',
+    a: 'Foto diburamkan di ruang publik, dan data kontak tidak ditampilkan. Biodata lengkap hanya bisa dilihat oleh member yang masuk.',
   },
   {
     q: 'Apa yang saya dapat dari Free Trial 7 hari?',
     a: 'Kamu bisa membuat CV Taaruf dan mengikuti feed komunitas. Untuk mengirim pengajuan taaruf dan membuka materi premium, pilih paket berbayar kapan saja.',
-  },
-  {
-    q: 'Saya ingin jual undangan digital sendiri, bisa?',
-    a: `Bisa, lewat Paket Reseller ${formatRupiah(s.reseller_price)} sekali bayar. Kamu dapat ${s.reseller_free_quota} undangan gratis dan memakai brand sendiri.`,
   },
 ];
 
@@ -192,7 +177,6 @@ export const LandingPage: React.FC = () => {
     getPaymentSettings().then(setSettings).catch(() => undefined);
   }, []);
 
-  const featured = THEMES.slice(0, 4);
   const wa = normalizeWaNumber(settings.admin_whatsapp || '');
 
   return (
@@ -202,38 +186,35 @@ export const LandingPage: React.FC = () => {
         <div className="absolute -top-32 -right-24 w-[420px] h-[420px] rounded-full bg-[#F7E6EA] blur-3xl opacity-70 pointer-events-none" />
         <div className="absolute top-40 -left-32 w-[360px] h-[360px] rounded-full bg-[#FCEEF1] blur-3xl opacity-80 pointer-events-none" />
 
-        <div className="relative max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-16 sm:pt-16 md:pt-20 md:pb-24 grid md:grid-cols-2 gap-12 md:gap-8 items-center">
-          {/* Teks */}
+        <div className="relative max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-14 sm:pt-16 md:pt-20 md:pb-24 grid md:grid-cols-2 gap-14 md:gap-8 items-center">
           <div className="text-center md:text-left space-y-6">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#F0D5DC] text-sm font-semibold text-[#A95570] shadow-sm">
               <Sparkles className="w-4 h-4" />
-              <span>Pendamping ikhtiar menuju pernikahan</span>
+              <span>Taaruf syar'i & persiapan pranikah</span>
             </div>
 
-            <h1 className="font-serif-editorial text-[2.35rem] leading-[1.15] sm:text-5xl lg:text-[3.6rem] font-bold tracking-tight text-[#29252A]">
-              Dari taaruf, persiapan, sampai{' '}
-              <span className="italic text-[#A95570]">undangan</span> dalam satu tempat
+            <h1 className="font-serif-editorial text-[2.35rem] leading-[1.15] sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-[#29252A]">
+              Menata diri, berikhtiar, <span className="italic text-[#A95570]">menjemput jodoh</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-[#4A444D] leading-relaxed max-w-xl mx-auto md:mx-0">
-              Buat CV taaruf, belajar ilmu pranikah, rencanakan hari bahagia, lalu sebar undangan digital yang cantik ke semua tamu.
+              Bukan sekadar aplikasi cari jodoh. Kami mendampingimu dari memperbaiki diri, belajar ilmu pranikah, taaruf bersama wali, sampai hari akad.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-1 justify-center md:justify-start">
               <Link
-                to="/undangan"
+                to="/register"
                 className="px-7 py-4 rounded-2xl bg-[#A95570] text-white font-bold text-base hover:bg-[#92435b] shadow-lg shadow-[#A95570]/30 transition hover:-translate-y-0.5 flex items-center justify-center gap-2"
               >
-                Buat Undangan
+                Mulai Gratis 7 Hari
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link
-                to="/register"
-                className="px-7 py-4 rounded-2xl bg-white border-2 border-[#EBD9DE] text-[#29252A] font-bold text-base hover:border-[#A95570] hover:text-[#A95570] transition flex items-center justify-center gap-2"
+              <a
+                href="#tahapan"
+                className="px-7 py-4 rounded-2xl bg-white border-2 border-[#EBD9DE] text-[#29252A] font-bold text-base hover:border-[#A95570] hover:text-[#A95570] transition text-center"
               >
-                <Heart className="w-5 h-5 text-[#A95570]" />
-                Mulai Taaruf Gratis
-              </Link>
+                Lihat Tahapannya
+              </a>
             </div>
 
             <ul className="flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-2 pt-2 text-sm font-medium text-[#4A444D]">
@@ -241,7 +222,7 @@ export const LandingPage: React.FC = () => {
                 <ShieldCheck className="w-4 h-4 text-[#A95570]" /> Sesuai syariat
               </li>
               <li className="flex items-center gap-1.5">
-                <Lock className="w-4 h-4 text-[#A95570]" /> Privasi terjaga
+                <Lock className="w-4 h-4 text-[#A95570]" /> Foto diburamkan
               </li>
               <li className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-[#A95570]" /> Libatkan wali
@@ -249,171 +230,142 @@ export const LandingPage: React.FC = () => {
             </ul>
           </div>
 
-          {/* Mockup HP: contoh undangan tema Sakura */}
-          <SakuraPhoneMockup />
+          <DashboardMockup />
         </div>
       </section>
 
-      {/* ================= 4 PILAR ================= */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-16 sm:py-24">
+      {/* ================= TAHAPAN ================= */}
+      <section id="tahapan" className="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 py-16 sm:py-24 scroll-mt-24">
         <SectionHead
-          eyebrow="Satu ekosistem"
-          title="Perjalanan lengkap, dari memperbaiki diri hingga pelaminan"
-          sub="Setiap tahap dirancang untuk menjaga kehormatan, keikhlasan, dan kejelasan visi berumah tangga."
+          eyebrow="Dari awal sampai menikah"
+          title="8 tahap yang kami dampingi"
+          sub="Setiap tahap punya fitur sendiri di dashboard, jadi kamu selalu tahu langkah berikutnya."
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {PILLARS.map(({ no, icon: Icon, title, text }) => (
-            <div key={no} className="group p-6 sm:p-7 rounded-3xl bg-white border border-[#F0E7E9] hover:border-[#E8C9D2] hover:shadow-lg hover:shadow-[#A95570]/5 transition">
-              <div className="flex items-center justify-between mb-5">
-                <span className="font-serif-editorial text-4xl font-bold text-[#EBD3DA] group-hover:text-[#C77B91] transition">{no}</span>
-                <span className="w-12 h-12 rounded-2xl bg-[#FFF5F7] text-[#A95570] flex items-center justify-center">
-                  <Icon className="w-6 h-6" />
-                </span>
-              </div>
-              <h3 className="font-bold text-lg sm:text-xl text-[#29252A] mb-2">{title}</h3>
-              <p className="text-base text-[#5B5560] leading-relaxed">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ================= UNDANGAN SHOWCASE ================= */}
-      <section className="bg-[#FFF8F9] border-y border-[#F5E8EC] py-16 sm:py-24">
-        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-          <SectionHead
-            eyebrow="Undangan digital"
-            title={
-              <>
-                {THEMES.length}+ tema undangan, <span className="italic text-[#A95570]">coba langsung</span> di HP
-              </>
-            }
-            sub={`Cukup ${formatRupiah(settings.invitation_price)} sekali bayar. Bebas custom, bisa dipakai berkali-kali.`}
-          />
-
-          <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory -mx-5 px-5 sm:mx-0 sm:px-0 pb-3 inv-scroll">
-            {featured.map((t) => (
-              <div key={t.id} className="snap-start shrink-0 w-[72%] sm:w-auto rounded-3xl overflow-hidden bg-white border border-[#F0E7E9] shadow-sm hover:shadow-xl transition">
-                <div className="aspect-[3/4]">
-                  <ThemeCover theme={t} />
-                </div>
-                <div className="p-4 sm:p-5 space-y-3">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-[#A95570]">{t.category}</p>
-                    <p className="text-lg font-bold text-[#29252A]">{t.name}</p>
-                  </div>
-                  <Link
-                    to={`/undangan/contoh/${t.id}`}
-                    target="_blank"
-                    className="w-full py-3 rounded-xl bg-[#29252A] text-white text-sm font-bold hover:bg-[#A95570] transition flex items-center justify-center gap-2"
-                  >
-                    <Eye className="w-4 h-4" /> Coba Langsung
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 gap-3 max-w-3xl mx-auto">
-            {INVITE_FEATURES.map(({ icon: Icon, label }) => (
-              <div key={label} className="flex items-center gap-3 p-3.5 sm:p-4 rounded-2xl bg-white border border-[#F0E7E9]">
-                <Icon className="w-5 h-5 text-[#A95570] shrink-0" />
-                <span className="text-sm sm:text-base font-semibold text-[#29252A] leading-snug">{label}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              to="/undangan-builder"
-              className="px-7 py-4 rounded-2xl bg-[#A95570] text-white font-bold text-base hover:bg-[#92435b] shadow-lg shadow-[#A95570]/25 transition flex items-center justify-center gap-2"
-            >
-              Coba Demo Gratis <ArrowRight className="w-5 h-5" />
-            </Link>
-            <Link
-              to="/undangan"
-              className="px-7 py-4 rounded-2xl bg-white border-2 border-[#EBD9DE] text-[#29252A] font-bold text-base hover:border-[#A95570] hover:text-[#A95570] transition text-center"
-            >
-              Lihat Semua Tema
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= CARA KERJA ================= */}
-      <section className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-16 sm:py-24">
-        <SectionHead eyebrow="Mudah sekali" title="Undangan jadi dalam 4 langkah" sub="Tanpa perlu jago desain. Semua bisa dikerjakan dari HP." />
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="relative flex sm:block gap-4 p-5 sm:p-7 rounded-3xl bg-white border border-[#F0E7E9]">
-              <span className="shrink-0 w-11 h-11 sm:mb-5 rounded-full bg-[#A95570] text-white font-bold text-lg flex items-center justify-center shadow-md shadow-[#A95570]/30">
-                {i + 1}
+        <ol className="relative">
+          <span className="absolute left-[1.45rem] sm:left-[1.7rem] top-2 bottom-2 w-0.5 bg-gradient-to-b from-[#E8C9D2] via-[#C77B91] to-[#A95570]" aria-hidden />
+          {JOURNEY.map(({ icon: Icon, title, text, tag }, i) => (
+            <li key={title} className="relative flex gap-4 sm:gap-6 pb-6 last:pb-0">
+              <span className="relative z-10 shrink-0 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white border-2 border-[#E8C9D2] text-[#A95570] flex items-center justify-center shadow-sm">
+                <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
               </span>
-              <div>
-                <h3 className="font-bold text-lg text-[#29252A] mb-1">{s.title}</h3>
-                <p className="text-base text-[#5B5560] leading-relaxed">{s.text}</p>
+              <div className="flex-1 min-w-0 p-5 sm:p-6 rounded-3xl bg-white border border-[#F0E7E9] hover:border-[#E8C9D2] hover:shadow-md transition">
+                <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span className="text-sm font-bold text-[#A95570]">Tahap {i + 1}</span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#FFF5F7] text-[#A95570] text-xs font-semibold">{tag}</span>
+                </div>
+                <h3 className="font-bold text-lg sm:text-xl text-[#29252A]">{title}</h3>
+                <p className="mt-1 text-base text-[#5B5560] leading-relaxed">{text}</p>
               </div>
             </li>
           ))}
         </ol>
       </section>
 
-      {/* ================= HARGA MEMBERSHIP ================= */}
+      {/* ================= FITUR DASHBOARD ================= */}
       <section className="bg-[#FFF8F9] border-y border-[#F5E8EC] py-16 sm:py-24">
         <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
-          <SectionHead
-            eyebrow="Paket membership taaruf"
-            title="Harga bersahabat untuk ikhtiar yang serius"
-            sub="Mulai gratis 7 hari tanpa komitmen. Upgrade kapan saja untuk mengirim taaruf dan membuka materi premium."
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-            {PLANS.map((p) => (
-              <div
-                key={p.name}
-                className={`relative rounded-3xl p-6 sm:p-7 flex flex-col bg-white ${
-                  p.popular ? 'border-2 border-[#A95570] shadow-xl shadow-[#A95570]/15 lg:-translate-y-2' : 'border border-[#F0E7E9]'
-                }`}
-              >
-                {p.popular && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#A95570] text-white text-xs font-bold uppercase tracking-wider whitespace-nowrap">
-                    Paling Populer
-                  </span>
-                )}
-                <span className="self-start px-3 py-1 rounded-full text-xs font-bold bg-[#F7E6EA] text-[#A95570]">{p.badge}</span>
-                <h3 className="mt-4 font-bold text-xl text-[#29252A]">{p.name}</h3>
-                <p className="mt-1 text-sm text-[#5B5560]">{p.desc}</p>
-                <div className="mt-4">
-                  {p.strike && <p className="text-sm text-[#8A8389] line-through">{p.strike}</p>}
-                  <span className={`text-3xl font-extrabold ${p.popular ? 'text-[#A95570]' : 'text-[#29252A]'}`}>{p.price}</span>
-                  <span className="text-sm text-[#5B5560]"> {p.per}</span>
+          <SectionHead eyebrow="Di dalam dashboard" title="Semua yang kamu butuhkan untuk berikhtiar" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {FEATURES.map(({ icon: Icon, title, text }) => (
+              <div key={title} className="flex gap-4 p-5 sm:p-6 rounded-3xl bg-white border border-[#F0E7E9]">
+                <span className="w-12 h-12 shrink-0 rounded-2xl bg-[#FFF5F7] text-[#A95570] flex items-center justify-center">
+                  <Icon className="w-6 h-6" />
+                </span>
+                <div>
+                  <h3 className="font-bold text-lg text-[#29252A]">{title}</h3>
+                  <p className="mt-0.5 text-base text-[#5B5560] leading-relaxed">{text}</p>
                 </div>
-                <ul className="mt-5 pt-5 border-t border-[#F0E7E9] space-y-3 text-[15px] flex-1">
-                  {p.items.map((it) => (
-                    <Check key={it.t} off={'off' in it && it.off}>
-                      {it.t}
-                    </Check>
-                  ))}
-                </ul>
-                <Link
-                  to="/register"
-                  className={`mt-6 w-full py-3.5 rounded-xl font-bold text-base text-center transition ${
-                    p.popular
-                      ? 'bg-[#A95570] text-white hover:bg-[#92435b] shadow-md shadow-[#A95570]/25'
-                      : 'border-2 border-[#A95570] text-[#A95570] hover:bg-[#FFF5F7]'
-                  }`}
-                >
-                  {p.cta}
-                </Link>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-10 rounded-[2rem] bg-[#29252A] text-white p-7 sm:p-10 grid md:grid-cols-3 gap-6">
+            {[
+              { icon: Lock, t: 'Foto diburamkan', d: 'Foto asli dan kontak tidak tampil di ruang publik.' },
+              { icon: MessageCircle, t: 'Tanpa chat bebas', d: 'Komunikasi melalui pengajuan resmi, bukan obrolan pribadi.' },
+              { icon: ShieldCheck, t: 'Wali dilibatkan', d: 'Setiap pengajuan menyertakan kontak wali sejak awal.' },
+            ].map(({ icon: Icon, t, d }) => (
+              <div key={t} className="flex gap-4">
+                <Icon className="w-7 h-7 shrink-0 text-[#F7C6D3]" />
+                <div>
+                  <p className="font-bold text-lg">{t}</p>
+                  <p className="text-base text-white/85 leading-relaxed">{d}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
+      {/* ================= HARGA ================= */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <SectionHead
+          eyebrow="Paket membership"
+          title="Harga bersahabat untuk ikhtiar yang serius"
+          sub="Mulai gratis 7 hari tanpa komitmen. Upgrade kapan saja untuk mengirim taaruf dan membuka materi premium."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          {PLANS.map((p) => (
+            <div
+              key={p.name}
+              className={`relative rounded-3xl p-6 sm:p-7 flex flex-col bg-white ${
+                p.popular ? 'border-2 border-[#A95570] shadow-xl shadow-[#A95570]/15 lg:-translate-y-2' : 'border border-[#F0E7E9]'
+              }`}
+            >
+              {p.popular && (
+                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-[#A95570] text-white text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+                  Paling Populer
+                </span>
+              )}
+              <span className="self-start px-3 py-1 rounded-full text-xs font-bold bg-[#F7E6EA] text-[#A95570]">{p.badge}</span>
+              <h3 className="mt-4 font-bold text-xl text-[#29252A]">{p.name}</h3>
+              <p className="mt-1 text-sm text-[#5B5560]">{p.desc}</p>
+              <div className="mt-4">
+                {p.strike && <p className="text-sm text-[#8A8389] line-through">{p.strike}</p>}
+                <span className={`text-3xl font-extrabold ${p.popular ? 'text-[#A95570]' : 'text-[#29252A]'}`}>{p.price}</span>
+                <span className="text-sm text-[#5B5560]"> {p.per}</span>
+              </div>
+              <ul className="mt-5 pt-5 border-t border-[#F0E7E9] space-y-3 text-[15px] flex-1">
+                {p.items.map((it) => (
+                  <Check key={it.t} off={'off' in it && it.off}>
+                    {it.t}
+                  </Check>
+                ))}
+              </ul>
+              <Link
+                to="/register"
+                className={`mt-6 w-full py-3.5 rounded-xl font-bold text-base text-center transition ${
+                  p.popular
+                    ? 'bg-[#A95570] text-white hover:bg-[#92435b] shadow-md shadow-[#A95570]/25'
+                    : 'border-2 border-[#A95570] text-[#A95570] hover:bg-[#FFF5F7]'
+                }`}
+              >
+                {p.cta}
+              </Link>
+            </div>
+          ))}
+        </div>
+
+        <Link
+          to="/undangan"
+          className="mt-10 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 p-6 sm:p-7 rounded-3xl bg-gradient-to-r from-[#FFF5F7] to-white border border-[#F0E7E9] hover:border-[#E8C9D2] hover:shadow-md transition text-center sm:text-left"
+        >
+          <span className="text-4xl">💌</span>
+          <div className="flex-1">
+            <p className="font-bold text-lg text-[#29252A]">Sudah menuju hari H? Buat undangan digitalnya di sini.</p>
+            <p className="text-base text-[#5B5560]">Cukup {formatRupiah(settings.invitation_price)} sekali bayar, bisa coba gratis tanpa daftar.</p>
+          </div>
+          <span className="inline-flex items-center gap-1.5 font-bold text-[#A95570]">
+            Lihat Undangan <ArrowRight className="w-5 h-5" />
+          </span>
+        </Link>
+      </section>
+
       {/* ================= FAQ ================= */}
-      <section className="max-w-3xl mx-auto px-5 sm:px-6 py-16 sm:py-24">
+      <section className="max-w-3xl mx-auto px-5 sm:px-6 pb-16 sm:pb-24">
         <SectionHead eyebrow="Tanya jawab" title="Pertanyaan yang sering masuk" />
         <div className="space-y-3">
-          {FAQS(settings).map((f) => (
+          {FAQS.map((f) => (
             <details key={f.q} className="group rounded-2xl bg-white border border-[#F0E7E9] open:border-[#E8C9D2] open:shadow-sm transition">
               <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 text-base sm:text-lg font-bold text-[#29252A] [&::-webkit-details-marker]:hidden">
                 {f.q}
@@ -425,34 +377,30 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ================= CTA PENUTUP ================= */}
+      {/* ================= CTA ================= */}
       <section className="max-w-5xl mx-auto px-5 sm:px-6 lg:px-8 pb-16">
         <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#A95570] via-[#93445F] to-[#5E2A3C] px-6 py-12 sm:p-14 text-white text-center space-y-6 shadow-xl shadow-[#A95570]/25">
           <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none" />
           <h2 className="relative font-serif-editorial text-3xl sm:text-4xl font-bold max-w-2xl mx-auto leading-tight">
-            Mulai rancang hari bahagiamu hari ini
+            Siap memulai ikhtiar yang bersih dan terhormat?
           </h2>
           <p className="relative max-w-xl mx-auto text-base sm:text-lg text-white/95 leading-relaxed">
             Bergabung bersama ikhwan dan akhwat yang berniat tulus membangun keluarga sakinah, mawaddah, warahmah.
           </p>
           <div className="relative flex flex-col sm:flex-row gap-3 justify-center pt-2">
             <Link
-              to="/undangan"
+              to="/register"
               className="px-7 py-4 rounded-2xl bg-white text-[#A95570] font-bold text-base hover:bg-[#FFF5F7] shadow-md transition flex items-center justify-center gap-2"
             >
-              Buat Undangan <ArrowRight className="w-5 h-5" />
+              Daftar Gratis 7 Hari <ArrowRight className="w-5 h-5" />
             </Link>
-            <Link
-              to="/register"
-              className="px-7 py-4 rounded-2xl border-2 border-white/70 text-white font-bold text-base hover:bg-white/10 transition"
-            >
-              Daftar Gratis 7 Hari
+            <Link to="/daftar-member" className="px-7 py-4 rounded-2xl border-2 border-white/70 text-white font-bold text-base hover:bg-white/10 transition">
+              Lihat Member Taaruf
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Tombol WhatsApp melayang */}
       {wa && (
         <a
           href={waLink(wa, 'Assalamualaikum, saya ingin bertanya tentang Bertemu Jodoh.')}

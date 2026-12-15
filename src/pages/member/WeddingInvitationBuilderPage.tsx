@@ -195,7 +195,7 @@ const MediaUpload: React.FC<{
           )}
         </div>
         {isAudio && value && <audio src={value} controls className="w-full h-8" />}
-        {hint && <p className="text-[10px] text-[#777078]">{hint}</p>}
+        {hint && <p className="text-[10px] text-[#5B5560]">{hint}</p>}
         {err && <p className="text-[10px] text-rose-600">{err}</p>}
       </div>
     </div>
@@ -396,7 +396,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
     return (
       <div className="max-w-7xl mx-auto px-4 py-20 text-center">
         <Heart className="w-10 h-10 text-[#A95570] mx-auto animate-pulse" />
-        <p className="text-xs text-[#777078] mt-2">Memuat Undangan Builder...</p>
+        <p className="text-xs text-[#5B5560] mt-2">Memuat Undangan Builder...</p>
       </div>
     );
   }
@@ -427,7 +427,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5" /> Undangan Builder
           </div>
           <h1 className="font-serif-editorial text-3xl font-bold text-[#29252A]">Buat Undangan Digital Pertama Anda</h1>
-          <p className="text-xs text-[#777078]">
+          <p className="text-xs text-[#5B5560]">
             Pilih dari {THEMES.length} tema kekinian, atur fitur sesuka hati, lalu terbitkan. Bayar sekali saja.
           </p>
         </div>
@@ -558,7 +558,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
               <button
                 key={id}
                 onClick={() => setTab(id)}
-                className={`px-3 py-2 rounded-xl flex items-center gap-1.5 whitespace-nowrap transition ${tab === id ? 'bg-[#A95570] text-white' : 'text-[#777078] hover:bg-[#FFF5F7]'}`}
+                className={`px-3 py-2 rounded-xl flex items-center gap-1.5 whitespace-nowrap transition ${tab === id ? 'bg-[#A95570] text-white' : 'text-[#5B5560] hover:bg-[#FFF5F7]'}`}
               >
                 <Icon className="w-4 h-4" /> {l}
               </button>
@@ -571,7 +571,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
             <div className="space-y-5">
               <div className={panel}>
                 <h3 className="font-bold text-sm text-[#29252A]">Gambar Pembuka (Cover)</h3>
-                <p className="text-xs text-[#777078] -mt-2">Foto layar penuh yang pertama dilihat tamu sebelum menekan “Buka Undangan”.</p>
+                <p className="text-xs text-[#5B5560] -mt-2">Foto layar penuh yang pertama dilihat tamu sebelum menekan “Buka Undangan”.</p>
                 <MediaUpload userId={userId} folder="cover" value={c.coverImageUrl} onChange={(v) => setContent('coverImageUrl', v)} hint="Disarankan foto potret (vertikal), min. 1080px." />
                 <Field label={`Kegelapan overlay cover: ${c.style.coverOverlay}%`}>
                   <input
@@ -622,12 +622,12 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
 
               <div className={panel}>
                 <h3 className="font-bold text-sm text-[#29252A]">Pilih Fitur</h3>
-                <p className="text-xs text-[#777078] -mt-2">Nyalakan hanya bagian yang Anda butuhkan.</p>
+                <p className="text-xs text-[#5B5560] -mt-2">Nyalakan hanya bagian yang Anda butuhkan.</p>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                   {(Object.keys(FEATURE_LABELS) as Array<keyof InvitationFeatures>).map((k) => (
                     <label
                       key={k}
-                      className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs cursor-pointer ${c.features[k] ? 'border-[#A95570] bg-[#FFF5F7] text-[#29252A]' : 'border-[#F0E7E9] text-[#777078]'}`}
+                      className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs cursor-pointer ${c.features[k] ? 'border-[#A95570] bg-[#FFF5F7] text-[#29252A]' : 'border-[#F0E7E9] text-[#5B5560]'}`}
                     >
                       <input
                         type="checkbox"
@@ -813,9 +813,9 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="font-bold text-sm text-[#29252A]">Galeri Foto</h3>
-                  <p className="text-xs text-[#777078]">Maksimal 12 foto. Klik × untuk menghapus.</p>
+                  <p className="text-xs text-[#5B5560]">Maksimal 12 foto. Klik × untuk menghapus.</p>
                 </div>
-                <span className="text-xs text-[#777078]">{c.gallery.length}/12</span>
+                <span className="text-xs text-[#5B5560]">{c.gallery.length}/12</span>
               </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                 {c.gallery.map((src, i) => (
@@ -853,7 +853,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
                   <Plus className="w-3.5 h-3.5" /> Rekening / E-Wallet
                 </button>
               </div>
-              {c.giftAccounts.length === 0 && <p className="text-xs text-[#777078]">Belum ada rekening.</p>}
+              {c.giftAccounts.length === 0 && <p className="text-xs text-[#5B5560]">Belum ada rekening.</p>}
               {c.giftAccounts.map((g) => (
                 <div key={g.id} className="p-4 rounded-xl border border-[#F0E7E9] grid sm:grid-cols-3 gap-3 relative">
                   <Field label="Bank / E-Wallet">
@@ -881,7 +881,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
           {tab === 'publish' && demo && (
             <div className={panel}>
               <h3 className="font-bold text-sm text-[#29252A]">Terbitkan & Kirim ke Tamu</h3>
-              <p className="text-xs text-[#777078] leading-relaxed">
+              <p className="text-xs text-[#5B5560] leading-relaxed">
                 Suka dengan hasilnya? Daftar akun gratis, undangan demo ini otomatis pindah ke akun Anda. Setelah itu Anda bisa menerbitkan undangan (
                 {formatRp(settings.invitation_price)} sekali bayar, bisa diedit dan dipakai ulang untuk acara lain), lalu kirim ke tamu lewat WhatsApp dari dashboard.
               </p>
@@ -916,7 +916,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
             </details>
           )}
           {!demo && !canCreateMore && (
-            <p className="text-[11px] text-[#777078]">
+            <p className="text-[11px] text-[#5B5560]">
               Ingin membuat undangan untuk klien? <Link to="/reseller" className="font-semibold text-[#A95570] underline">Aktifkan paket Reseller</Link>: 3 undangan gratis, selanjutnya {formatRp(settings.reseller_invitation_price)} per undangan.
             </p>
           )}
@@ -930,7 +930,7 @@ export const WeddingInvitationBuilderPage: React.FC = () => {
             </span>
             <button
               onClick={() => setPreviewCover((v) => !v)}
-              className="px-2.5 py-1 rounded-lg bg-white border border-[#F0E7E9] text-[11px] font-medium text-[#777078] hover:text-[#A95570]"
+              className="px-2.5 py-1 rounded-lg bg-white border border-[#F0E7E9] text-[11px] font-medium text-[#5B5560] hover:text-[#A95570]"
             >
               {previewCover ? 'Lihat isi undangan' : 'Lihat cover'}
             </button>
@@ -985,14 +985,14 @@ const ThemeTab: React.FC<{ theme: string; onPick: (id: string) => void }> = ({ t
     <div className={panel}>
       <div>
         <h3 className="font-bold text-sm text-[#29252A]">Pilih Tema ({THEMES.length})</h3>
-        <p className="text-xs text-[#777078]">Semua tema bisa dikustom lagi warna, font, dan fiturnya di tab “Desain & Fitur”.</p>
+        <p className="text-xs text-[#5B5560]">Semua tema bisa dikustom lagi warna, font, dan fiturnya di tab “Desain & Fitur”.</p>
       </div>
       <div className="flex gap-1.5 overflow-x-auto pb-1">
         {THEME_CATEGORIES.map((k) => (
           <button
             key={k}
             onClick={() => setCat(k)}
-            className={`px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap ${cat === k ? 'bg-[#29252A] text-white' : 'bg-neutral-100 text-[#777078]'}`}
+            className={`px-3 py-1 rounded-full text-[11px] font-semibold whitespace-nowrap ${cat === k ? 'bg-[#29252A] text-white' : 'bg-neutral-100 text-[#5B5560]'}`}
           >
             {k}
           </button>
@@ -1061,7 +1061,7 @@ const StoryTab: React.FC<{
         <h3 className="font-bold text-sm text-[#29252A] flex items-center gap-1.5">
           <Wand2 className="w-4 h-4 text-[#A95570]" /> Tulis Kisah dengan AI
         </h3>
-        <p className="text-xs text-[#777078] -mt-1">Ceritakan singkat, AI merangkainya menjadi kisah yang indah.</p>
+        <p className="text-xs text-[#5B5560] -mt-1">Ceritakan singkat, AI merangkainya menjadi kisah yang indah.</p>
         <div className="grid sm:grid-cols-2 gap-3">
           <Field label="Bagaimana kalian bertemu?" className="sm:col-span-2">
             <input value={howMet} onChange={(e) => setHowMet(e.target.value)} placeholder="Contoh: di kajian kampus, dikenalkan sahabat" className={input} />
@@ -1084,7 +1084,7 @@ const StoryTab: React.FC<{
         <button onClick={run} disabled={busy} className="px-4 py-2.5 rounded-xl bg-[#A95570] text-white text-xs font-bold flex items-center gap-1.5 disabled:opacity-60">
           {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />} {busy ? 'Menulis...' : 'Generate Kisah'}
         </button>
-        {info && <p className="text-[11px] text-[#777078]">{info}</p>}
+        {info && <p className="text-[11px] text-[#5B5560]">{info}</p>}
       </div>
 
       <div className={panel}>
@@ -1097,7 +1097,7 @@ const StoryTab: React.FC<{
             <Plus className="w-3.5 h-3.5" /> Tambah
           </button>
         </div>
-        {story.length === 0 && <p className="text-xs text-[#777078]">Belum ada kisah. Gunakan AI di atas atau tambah manual.</p>}
+        {story.length === 0 && <p className="text-xs text-[#5B5560]">Belum ada kisah. Gunakan AI di atas atau tambah manual.</p>}
         {story.map((s, i) => (
           <div key={i} className="p-4 rounded-xl border border-[#F0E7E9] space-y-2 relative">
             <button onClick={() => onReplace(story.filter((_, idx) => idx !== i))} className="absolute top-3 right-3 text-rose-500" aria-label="Hapus babak">
@@ -1219,7 +1219,7 @@ const PublishTab: React.FC<{
         <h3 className="font-bold text-sm text-[#29252A]">Status Penerbitan</h3>
         {inv.status === 'draft' && (
           <div className="space-y-3">
-            <p className="text-xs text-[#777078]">
+            <p className="text-xs text-[#5B5560]">
               Undangan masih <b>draft</b> dan hanya bisa dilihat oleh Anda. Terbitkan agar tamu bisa membuka undangan. Bayar sekali{' '}
               <b>{formatRp(settings.invitation_price)}</b> (link standar gratis, subdomain +{formatRp(settings.subdomain_price)}, domain sendiri +
               {formatRp(settings.custom_domain_price)}). Setelah terbit, undangan tetap bisa diedit dan dipakai ulang untuk acara lain.
@@ -1269,7 +1269,7 @@ const PublishTab: React.FC<{
       <div className={panel}>
         <label className={label}>Alamat link (slug)</label>
         <div className="flex items-center">
-          <span className="px-3 py-2 bg-neutral-100 border border-r-0 border-[#F0E7E9] rounded-l-xl text-[11px] text-[#777078] whitespace-nowrap">{SITE_HOST}/undangan/</span>
+          <span className="px-3 py-2 bg-neutral-100 border border-r-0 border-[#F0E7E9] rounded-l-xl text-[11px] text-[#5B5560] whitespace-nowrap">{SITE_HOST}/undangan/</span>
           <input
             value={inv.slug}
             onChange={(e) => onSlug(e.target.value)}
@@ -1277,7 +1277,7 @@ const PublishTab: React.FC<{
             className="flex-1 min-w-0 px-3 py-2 border border-[#F0E7E9] rounded-r-xl text-xs font-medium focus:outline-none focus:border-[#A95570] disabled:bg-neutral-50"
           />
         </div>
-        {published && <p className="text-[10px] text-[#777078]">Slug terkunci setelah terbit agar link tamu tidak rusak.</p>}
+        {published && <p className="text-[10px] text-[#5B5560]">Slug terkunci setelah terbit agar link tamu tidak rusak.</p>}
         {dirty && <p className="text-[10px] text-amber-700">Simpan dulu agar slug baru berlaku.</p>}
       </div>
 
@@ -1306,7 +1306,7 @@ const PublishTab: React.FC<{
 
         <div className="pt-3 border-t border-[#F0E7E9] space-y-2">
           <label className={label}>Kirim undangan ke tamu lewat WhatsApp</label>
-          <p className="text-[10px] text-[#777078] -mt-1">
+          <p className="text-[10px] text-[#5B5560] -mt-1">
             Satu tamu per baris. Tambahkan nomor WA setelah koma agar langsung terbuka di chat tamu, contoh: <i>Ustadz Ahmad, 0812 3456 7890</i>
           </p>
           <textarea
@@ -1322,7 +1322,7 @@ const PublishTab: React.FC<{
                 <div key={g.key} className="flex items-center gap-2 p-2 rounded-lg bg-neutral-50 text-xs">
                   <span className="flex-1 min-w-0 truncate font-medium">
                     {g.name}
-                    {g.phone && <span className="ml-1.5 text-[10px] text-[#777078] font-mono">+{g.phone}</span>}
+                    {g.phone && <span className="ml-1.5 text-[10px] text-[#5B5560] font-mono">+{g.phone}</span>}
                   </span>
                   <button onClick={() => copy(`g-${g.key}`, guestLink(g.name))} className="px-2 py-1 rounded-md border border-[#F0E7E9] bg-white text-[10px] font-semibold">
                     {copied === `g-${g.key}` ? 'Tersalin' : 'Link'}
@@ -1347,7 +1347,7 @@ const PublishTab: React.FC<{
         <h3 className="font-bold text-sm text-[#29252A] flex items-center gap-1.5">
           <Download className="w-4 h-4 text-[#A95570]" /> Download Versi Video
         </h3>
-        <p className="text-xs text-[#777078] -mt-2">Video teaser vertikal (9:16, ±15 detik) dari cover, kutipan, galeri, dan tanggal: cocok untuk Story/Status WA.</p>
+        <p className="text-xs text-[#5B5560] -mt-2">Video teaser vertikal (9:16, ±15 detik) dari cover, kutipan, galeri, dan tanggal: cocok untuk Story/Status WA.</p>
         {canExportVideo() ? (
           <button onClick={downloadVideo} disabled={videoBusy} className="px-4 py-2.5 rounded-xl bg-[#A95570] text-white text-xs font-bold flex items-center gap-1.5 disabled:opacity-60">
             {videoBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}

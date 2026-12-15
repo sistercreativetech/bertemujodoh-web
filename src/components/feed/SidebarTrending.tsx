@@ -47,7 +47,7 @@ export const SidebarTrending: React.FC<SidebarTrendingProps> = ({ onSelectTag })
                 <span className="font-bold text-[#29252A] group-hover:text-[#A95570] transition">
                   #{item.tag}
                 </span>
-                <span className="text-[10px] text-[#777078] block">Diskusi Komunitas</span>
+                <span className="text-[10px] text-[#5B5560] block">Diskusi Komunitas</span>
               </div>
               <span className="text-[10px] font-semibold text-[#A95570] bg-[#F7E6EA] px-2 py-0.5 rounded-full">
                 {item.count}
@@ -65,7 +65,7 @@ export const SidebarTrending: React.FC<SidebarTrendingProps> = ({ onSelectTag })
           </span>
           <button
             onClick={handleCopyDoa}
-            className="text-[10px] text-[#777078] hover:text-[#A95570] flex items-center gap-1 font-medium bg-white/70 px-2 py-0.5 rounded-md"
+            className="text-[10px] text-[#5B5560] hover:text-[#A95570] flex items-center gap-1 font-medium bg-white/70 px-2 py-0.5 rounded-md"
             title="Salin Doa"
           >
             {copiedDoa ? (
@@ -86,7 +86,7 @@ export const SidebarTrending: React.FC<SidebarTrendingProps> = ({ onSelectTag })
           رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا
         </p>
 
-        <p className="text-[11px] text-[#777078] leading-relaxed italic">
+        <p className="text-[11px] text-[#5B5560] leading-relaxed italic">
           "Ya Tuhan kami, anugerahkanlah kepada kami pasangan dan keturunan kami sebagai penyejuk hati, dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa."
         </p>
         <span className="text-[10px] text-[#A95570] font-semibold block">

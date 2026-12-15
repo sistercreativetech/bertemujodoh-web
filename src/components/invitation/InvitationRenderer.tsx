@@ -266,6 +266,10 @@ export const InvitationRenderer: React.FC<Props> = ({
     ? `url("${c.coverImageUrl}")`
     : `linear-gradient(160deg, ${theme.colors.coverFrom}, ${theme.colors.coverTo})`;
   const heroImg = c.heroImageUrl || c.coverImageUrl;
+  const fx = theme.effect;
+  /** Tema dengan efek video & tanpa foto sampul: sampul terang ala mockup. */
+  const lightCover = !!fx && !c.coverImageUrl;
+  const coverText = lightCover ? theme.colors.text : '#ffffff';
   const overlay = Math.min(90, Math.max(0, c.style.coverOverlay ?? 45)) / 100;
   const heading = () => ({ fontFamily: headingFont });
   const ui = { accent, headingFont };
@@ -288,12 +292,24 @@ export const InvitationRenderer: React.FC<Props> = ({
 
       {/* ---------------- COVER ---------------- */}
       <div className={`inv-cover absolute inset-0 z-40 flex ${isOpen ? 'is-open' : ''}`}>
-        <div className="absolute inset-0 bg-cover bg-center inv-zoom" style={{ backgroundImage: coverBg }} />
-        <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, rgba(0,0,0,${overlay * 0.6}) 0%, rgba(0,0,0,${overlay}) 100%)` }} />
-        <ThemeOrnament theme={theme} accent="#ffffff" variant="cover" />
-        <div className="relative z-10 m-auto w-full max-w-md px-8 py-10 text-center text-white flex flex-col items-center gap-5">
+        {lightCover ? (
+          <div className="absolute inset-0" style={{ background: theme.colors.bg }} />
+        ) : (
+          <>
+            <div className="absolute inset-0 bg-cover bg-center inv-zoom" style={{ backgroundImage: coverBg }} />
+            <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, rgba(0,0,0,${overlay * 0.6}) 0%, rgba(0,0,0,${overlay}) 100%)` }} />
+          </>
+        )}
+        {fx ? <EffectVideo src={fx.video} poster={fx.poster} play={!isOpen} /> : <ThemeOrnament theme={theme} accent="#ffffff" variant="cover" />}
+        {fx?.illustration && (
+          <img src={fx.illustration} alt="" aria-hidden className="absolute z-[5] bottom-1 left-1 w-[30%] max-w-[150px] pointer-events-none select-none" />
+        )}
+        <div className={`relative z-10 m-auto w-full max-w-md px-8 py-10 ${fx?.illustration ? 'pb-32' : ''} text-center flex flex-col items-center gap-5`} style={{ color: coverText }}>
           <p className="text-[11px] uppercase tracking-[0.35em] opacity-90">{c.title || 'The Wedding of'}</p>
-          <h1 className={`${embedded ? 'text-4xl' : 'text-5xl sm:text-6xl'} leading-tight drop-shadow`} style={heading()}>
+          <h1
+            className={`${embedded ? 'text-4xl' : 'text-5xl sm:text-6xl'} leading-tight ${lightCover ? '' : 'drop-shadow'}`}
+            style={{ ...heading(), color: lightCover ? accent : undefined }}
+          >
             {groomNick}
             <span className="block text-3xl my-1 opacity-90">&</span>
             {brideNick}
@@ -301,7 +317,10 @@ export const InvitationRenderer: React.FC<Props> = ({
           {firstEvent?.date && <p className="text-sm tracking-widest opacity-90">{formatDateID(firstEvent.date, { day: '2-digit', month: '2-digit', year: 'numeric' }).replace(/\//g, ' . ')}</p>}
           <div className="mt-4 space-y-1">
             <p className="text-xs opacity-80">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-            <div className="px-6 py-2.5 rounded-2xl bg-white/15 backdrop-blur border border-white/25 min-w-[200px]">
+            <div
+              className={`px-6 py-2.5 rounded-2xl backdrop-blur border min-w-[200px] ${lightCover ? 'bg-white/70 shadow-sm' : 'bg-white/15 border-white/25'}`}
+              style={lightCover ? { borderColor: `${accent}33` } : undefined}
+            >
               <p className="text-base font-semibold">{guestName || 'Tamu Undangan'}</p>
             </div>
             <p className="text-[10px] opacity-70 pt-1">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
@@ -318,10 +337,17 @@ export const InvitationRenderer: React.FC<Props> = ({
 
       {/* ---------------- DESKTOP SIDE PANEL ---------------- */}
       {!embedded && (
-        <div className="hidden lg:flex relative flex-1 items-end">
-          <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: coverBg }} />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-          <div className="relative p-14 text-white space-y-3">
+        <div className="hidden lg:flex relative flex-1 items-end overflow-hidden">
+          {lightCover ? (
+            <div className="absolute inset-0" style={{ background: theme.colors.bg }} />
+          ) : (
+            <>
+              <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: coverBg }} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+            </>
+          )}
+          {fx && <EffectVideo src={fx.video} poster={fx.poster} play={isOpen} />}
+          <div className="relative p-14 space-y-3" style={{ color: coverText }}>
             <p className="text-xs uppercase tracking-[0.4em] opacity-80">{c.title || 'The Wedding of'}</p>
             <h2 className="text-7xl leading-none" style={heading()}>
               {coupleTitle}
@@ -338,12 +364,20 @@ export const InvitationRenderer: React.FC<Props> = ({
 
       {/* ---------------- MAIN COLUMN ---------------- */}
       <div className={`relative ${embedded ? 'w-full' : 'w-full lg:w-[440px] lg:shrink-0'} h-full`} style={{ background: 'var(--inv-bg)' }}>
-        <div ref={scrollRef} className="inv-scroll relative h-full overflow-y-auto overflow-x-hidden">
+        {fx && <EffectVideo src={fx.video} poster={fx.poster} play={isOpen} className="opacity-70" />}
+        <div ref={scrollRef} className="inv-scroll relative z-[1] h-full overflow-y-auto overflow-x-hidden">
           {/* HERO */}
           <section id="inv-home" className="relative min-h-[100%] flex flex-col items-center justify-end text-center overflow-hidden">
-            <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: heroImg ? `url("${heroImg}")` : coverBg }} />
-            <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.05) 30%, ${theme.colors.bg} 96%)` }} />
-            <div className="relative z-10 px-6 pb-12 pt-40 space-y-4 w-full">
+            {!(fx && !heroImg) && (
+              <>
+                <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: heroImg ? `url("${heroImg}")` : coverBg }} />
+                <div className="absolute inset-0" style={{ background: `linear-gradient(180deg, rgba(0,0,0,0.05) 30%, ${theme.colors.bg} 96%)` }} />
+              </>
+            )}
+            <div className={`relative z-10 px-6 pb-12 ${fx && !heroImg ? 'pt-16' : 'pt-40'} space-y-4 w-full`}>
+              {fx?.illustration && !heroImg && (
+                <img src={fx.illustration} alt="" aria-hidden className="mx-auto w-48 inv-reveal pointer-events-none select-none" />
+              )}
               <p className="text-[11px] uppercase tracking-[0.35em] text-[var(--inv-muted)]">{c.title || 'The Wedding of'}</p>
               <h1 className="text-5xl text-[var(--inv-accent)]" style={heading()}>
                 {coupleTitle}
@@ -379,7 +413,7 @@ export const InvitationRenderer: React.FC<Props> = ({
           </section>
 
           <div className="relative">
-            <ThemeOrnament theme={theme} accent={accent} />
+            {!fx && <ThemeOrnament theme={theme} accent={accent} />}
 
             {/* OPENING + QUOTE */}
             <section className="relative px-6 py-14 text-center space-y-5">
@@ -771,5 +805,30 @@ export const InvitationRenderer: React.FC<Props> = ({
         </div>
       )}
     </div>
+  );
+};
+
+/** Video efek berlatar putih; mix-blend-multiply membuat putihnya menyatu dengan latar apa pun. */
+const EffectVideo: React.FC<{ src: string; poster?: string; play: boolean; className?: string }> = ({ src, poster, play, className = '' }) => {
+  const ref = React.useRef<HTMLVideoElement>(null);
+  React.useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    if (play) v.play().catch(() => undefined);
+    else v.pause();
+  }, [play]);
+  return (
+    <video
+      ref={ref}
+      className={`absolute inset-0 w-full h-full object-cover mix-blend-multiply pointer-events-none ${className}`}
+      src={src}
+      poster={poster}
+      muted
+      loop
+      playsInline
+      autoPlay={play}
+      preload="auto"
+      aria-hidden="true"
+    />
   );
 };

@@ -79,7 +79,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
             <h3 className="font-serif-editorial text-2xl font-bold text-[#29252A]">
               Alhamdulillah! Paket Berhasil Diaktifkan
             </h3>
-            <p className="text-xs text-[#777078] max-w-md mx-auto">
+            <p className="text-xs text-[#5B5560] max-w-md mx-auto">
               Akun Anda kini berstatus <span className="font-bold text-[#A95570]">{currentPlan.name}</span>. Seluruh fitur pengajuan taaruf dan materi pranikah telah terbuka.
             </p>
           </div>
@@ -94,7 +94,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
               <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#29252A]">
                 Pilih Paket Membership Anda
               </h2>
-              <p className="text-xs text-[#777078] max-w-lg mx-auto">
+              <p className="text-xs text-[#5B5560] max-w-lg mx-auto">
                 Buka akses pengajuan taaruf ke lawan jenis, kurikulum e-book 15 bab, dan konsultasi asatidz tanpa batasan.
               </p>
             </div>
@@ -135,13 +135,13 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                           Rp {plan.price.toLocaleString('id-ID')}
                         </span>
                       </div>
-                      <p className="text-[10px] text-[#777078] leading-tight pt-1">
+                      <p className="text-[10px] text-[#5B5560] leading-tight pt-1">
                         {plan.description}
                       </p>
                     </div>
 
                     <div className="mt-3 pt-2 border-t border-[#F0E7E9] flex items-center justify-between text-[11px]">
-                      <span className="font-medium text-[#777078]">{plan.durationLabel}</span>
+                      <span className="font-medium text-[#5B5560]">{plan.durationLabel}</span>
                       <div
                         className={`w-4 h-4 rounded-full border flex items-center justify-center ${
                           isSelected ? 'border-[#A95570] bg-[#A95570]' : 'border-gray-300'
@@ -182,7 +182,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                   className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                     paymentMethod === 'qris'
                       ? 'border-[#A95570] bg-[#FFF5F7] text-[#A95570]'
-                      : 'border-[#F0E7E9] text-[#777078] hover:bg-neutral-50'
+                      : 'border-[#F0E7E9] text-[#5B5560] hover:bg-neutral-50'
                   }`}
                 >
                   <QrCode className="w-4 h-4" />
@@ -194,7 +194,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                   className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                     paymentMethod === 'bsi'
                       ? 'border-[#A95570] bg-[#FFF5F7] text-[#A95570]'
-                      : 'border-[#F0E7E9] text-[#777078] hover:bg-neutral-50'
+                      : 'border-[#F0E7E9] text-[#5B5560] hover:bg-neutral-50'
                   }`}
                 >
                   <CreditCard className="w-4 h-4" />
@@ -206,7 +206,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                   className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                     paymentMethod === 'bca'
                       ? 'border-[#A95570] bg-[#FFF5F7] text-[#A95570]'
-                      : 'border-[#F0E7E9] text-[#777078] hover:bg-neutral-50'
+                      : 'border-[#F0E7E9] text-[#5B5560] hover:bg-neutral-50'
                   }`}
                 >
                   <CreditCard className="w-4 h-4" />
@@ -218,7 +218,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                   className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
                     paymentMethod === 'gopay'
                       ? 'border-[#A95570] bg-[#FFF5F7] text-[#A95570]'
-                      : 'border-[#F0E7E9] text-[#777078] hover:bg-neutral-50'
+                      : 'border-[#F0E7E9] text-[#5B5560] hover:bg-neutral-50'
                   }`}
                 >
                   <CreditCard className="w-4 h-4" />
@@ -230,7 +230,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
             {/* Total and Submit Button */}
             <div className="pt-2 border-t border-[#F0E7E9] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <span className="text-[11px] text-[#777078] block">Total Pembayaran:</span>
+                <span className="text-[11px] text-[#5B5560] block">Total Pembayaran:</span>
                 <span className="text-xl font-bold text-[#A95570]">
                   Rp {currentPlan.price.toLocaleString('id-ID')}
                 </span>
@@ -240,7 +240,7 @@ export const UpgradeModal: React.FC<UpgradeModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#777078] hover:bg-neutral-50 transition"
+                  className="px-4 py-2.5 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#5B5560] hover:bg-neutral-50 transition"
                 >
                   Batal
                 </button>

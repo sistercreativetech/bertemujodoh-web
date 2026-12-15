@@ -108,7 +108,7 @@ export const PublishModal: React.FC<Props> = ({
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="font-serif-editorial text-2xl font-bold text-[#29252A]">Terbitkan Undangan</h2>
-            <p className="text-xs text-[#777078] mt-1">
+            <p className="text-xs text-[#5B5560] mt-1">
               Admin meninjau pembayaran dan menyiapkan alamat undangan Anda. Hasilnya dikirim ke email dalam <b>maks. 24 jam</b>.
             </p>
           </div>
@@ -138,7 +138,7 @@ export const PublishModal: React.FC<Props> = ({
                   <span className="text-xs font-bold text-[#29252A]">{label}</span>
                   {domainType === v && <Check className="w-4 h-4 text-[#A95570]" />}
                 </div>
-                <p className="text-[11px] text-[#777078] mt-1 break-all">{example}</p>
+                <p className="text-[11px] text-[#5B5560] mt-1 break-all">{example}</p>
                 <p className="text-[10px] font-semibold text-[#A95570] mt-1.5">{priceNote}</p>
               </button>
             ))}
@@ -152,7 +152,7 @@ export const PublishModal: React.FC<Props> = ({
                 className={input}
                 required
               />
-              <p className="text-[11px] text-[#777078]">
+              <p className="text-[11px] text-[#5B5560]">
                 Admin akan mendaftarkan/menghubungkan domain ini. Jika domain sudah Anda miliki, tulis di catatan agar admin mengirim panduan DNS.
               </p>
             </div>
@@ -162,7 +162,7 @@ export const PublishModal: React.FC<Props> = ({
         {/* 2. Payment */}
         <section className="space-y-3">
           <h3 className="text-sm font-bold text-[#29252A]">2. Pembayaran (sekali bayar)</h3>
-          <div className="p-4 rounded-2xl bg-[#FFF5F7] border border-[#F7E6EA] space-y-1.5 text-xs text-[#777078]">
+          <div className="p-4 rounded-2xl bg-[#FFF5F7] border border-[#F7E6EA] space-y-1.5 text-xs text-[#5B5560]">
             <div className="flex justify-between">
               <span>
                 {resellerActive
@@ -209,7 +209,7 @@ export const PublishModal: React.FC<Props> = ({
                 <div className="p-4 rounded-2xl border border-[#F0E7E9] space-y-1">
                   {settings.account_number ? (
                     <>
-                      <p className="text-xs text-[#777078]">{settings.bank_name}</p>
+                      <p className="text-xs text-[#5B5560]">{settings.bank_name}</p>
                       <div className="flex items-center gap-2">
                         <p className="text-lg font-mono font-bold tracking-wider text-[#29252A]">{settings.account_number}</p>
                         <button
@@ -222,10 +222,10 @@ export const PublishModal: React.FC<Props> = ({
                           className="p-1.5 rounded-lg hover:bg-neutral-100"
                           aria-label="Salin nomor rekening"
                         >
-                          {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-[#777078]" />}
+                          {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4 text-[#5B5560]" />}
                         </button>
                       </div>
-                      <p className="text-xs text-[#777078]">a.n. {settings.account_holder}</p>
+                      <p className="text-xs text-[#5B5560]">a.n. {settings.account_holder}</p>
                     </>
                   ) : (
                     <p className="text-xs text-amber-700">Rekening belum diatur admin. Silakan hubungi admin untuk detail pembayaran.</p>
@@ -246,7 +246,7 @@ export const PublishModal: React.FC<Props> = ({
                 <span className="block text-xs font-semibold text-[#29252A] mt-1">
                   {proof ? proof.name : 'Unggah bukti transfer (opsional)'}
                 </span>
-                <span className="block text-[10px] text-[#777078]">JPG/PNG/PDF, maks. 5 MB. Mempercepat verifikasi.</span>
+                <span className="block text-[10px] text-[#5B5560]">JPG/PNG/PDF, maks. 5 MB. Mempercepat verifikasi.</span>
                 <input
                   type="file"
                   accept="image/jpeg,image/png,image/webp,application/pdf"
@@ -285,7 +285,7 @@ export const PublishModal: React.FC<Props> = ({
           {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Globe className="w-4 h-4" />}
           {busy ? 'Mengirim...' : 'Kirim Pengajuan Terbit'}
         </button>
-        <p className="text-[11px] text-center text-[#777078]">
+        <p className="text-[11px] text-center text-[#5B5560]">
           Butuh desain custom sesuai keinginan?{' '}
           {settings.admin_whatsapp ? (
             <a

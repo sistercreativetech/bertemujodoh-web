@@ -105,14 +105,14 @@ export const TaarufPage: React.FC = () => {
           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#29252A]">
             Manajemen Pengajuan Taaruf
           </h1>
-          <p className="text-xs text-[#777078] max-w-xl">
+          <p className="text-xs text-[#5B5560] max-w-xl">
             Kelola pengajuan minat taaruf yang masuk dan keluar secara bermartabat, terjaga privasi, dan sesuai adab sunnah nabawiyah.
           </p>
         </div>
 
         <button
           onClick={loadRequests}
-          className="p-2.5 rounded-xl border border-[#F0E7E9] text-[#777078] hover:text-[#A95570] hover:bg-[#FFF5F7] transition self-start md:self-center flex items-center gap-1.5 text-xs font-medium"
+          className="p-2.5 rounded-xl border border-[#F0E7E9] text-[#5B5560] hover:text-[#A95570] hover:bg-[#FFF5F7] transition self-start md:self-center flex items-center gap-1.5 text-xs font-medium"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Perbarui Data</span>
@@ -126,7 +126,7 @@ export const TaarufPage: React.FC = () => {
           className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
             activeTab === 'incoming'
               ? 'bg-[#A95570] text-white shadow-xs'
-              : 'text-[#777078] hover:bg-[#FFF5F7]'
+              : 'text-[#5B5560] hover:bg-[#FFF5F7]'
           }`}
         >
           <Inbox className="w-4 h-4" />
@@ -138,7 +138,7 @@ export const TaarufPage: React.FC = () => {
           className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
             activeTab === 'outgoing'
               ? 'bg-[#A95570] text-white shadow-xs'
-              : 'text-[#777078] hover:bg-[#FFF5F7]'
+              : 'text-[#5B5560] hover:bg-[#FFF5F7]'
           }`}
         >
           <Send className="w-4 h-4" />
@@ -150,7 +150,7 @@ export const TaarufPage: React.FC = () => {
       {loading ? (
         <div className="py-20 text-center space-y-3 bg-white rounded-3xl border border-[#F0E7E9]">
           <div className="w-10 h-10 border-3 border-[#F7E6EA] border-t-[#A95570] rounded-full animate-spin mx-auto" />
-          <p className="text-xs text-[#777078]">Memuat daftar pengajuan taaruf...</p>
+          <p className="text-xs text-[#5B5560]">Memuat daftar pengajuan taaruf...</p>
         </div>
       ) : activeTab === 'incoming' ? (
         /* INCOMING TAB */
@@ -162,7 +162,7 @@ export const TaarufPage: React.FC = () => {
             <h3 className="font-serif-editorial text-lg font-bold text-[#29252A]">
               Belum Ada Pengajuan Masuk
             </h3>
-            <p className="text-xs text-[#777078] max-w-md mx-auto">
+            <p className="text-xs text-[#5B5560] max-w-md mx-auto">
               Ketika ada lawan jenis yang mengajukan minat taaruf ke profilmu, surat pengantar dan kontak walinya akan tampil di sini.
             </p>
           </div>
@@ -194,7 +194,7 @@ export const TaarufPage: React.FC = () => {
                             {sender?.gender === 'female' ? 'Akhwat' : 'Ikhwan'}
                           </span>
                         </div>
-                        <p className="text-xs text-[#777078]">
+                        <p className="text-xs text-[#5B5560]">
                           {sender?.occupation || 'Profesional'} • {sender?.city}, {sender?.province}
                         </p>
                       </div>
@@ -231,7 +231,7 @@ export const TaarufPage: React.FC = () => {
                   </div>
 
                   {/* Wali Contact */}
-                  <div className="flex items-center gap-2 text-xs text-[#777078] bg-neutral-50 p-3 rounded-2xl border border-neutral-200">
+                  <div className="flex items-center gap-2 text-xs text-[#5B5560] bg-neutral-50 p-3 rounded-2xl border border-neutral-200">
                     <Phone className="w-4 h-4 text-[#A95570]" />
                     <span>
                       Kontak WhatsApp Wali Pengirim: <strong className="text-[#29252A]">{req.wali_phone}</strong>
@@ -284,7 +284,7 @@ export const TaarufPage: React.FC = () => {
             <h3 className="font-serif-editorial text-lg font-bold text-[#29252A]">
               Belum Ada Pengajuan Terkirim
             </h3>
-            <p className="text-xs text-[#777078] max-w-md mx-auto">
+            <p className="text-xs text-[#5B5560] max-w-md mx-auto">
               Jelajahi feed atau direktori untuk menemukan calon pasangan yang sevisi dan kirim pengajuan taaruf pertamamu.
             </p>
             <Link
@@ -321,7 +321,7 @@ export const TaarufPage: React.FC = () => {
                             {receiver?.gender === 'female' ? 'Akhwat' : 'Ikhwan'}
                           </span>
                         </div>
-                        <p className="text-xs text-[#777078]">
+                        <p className="text-xs text-[#5B5560]">
                           {receiver?.city}, {receiver?.province}
                         </p>
                       </div>
@@ -347,7 +347,7 @@ export const TaarufPage: React.FC = () => {
                   </div>
 
                   <div className="space-y-1 text-xs">
-                    <span className="font-bold text-[#777078] text-[10px] uppercase">
+                    <span className="font-bold text-[#5B5560] text-[10px] uppercase">
                       Surat Pengantar yang Anda Kirim:
                     </span>
                     <p className="p-3 bg-neutral-50 rounded-xl text-[#29252A] leading-relaxed">
@@ -388,7 +388,7 @@ export const TaarufPage: React.FC = () => {
             <h3 className="font-serif-editorial text-xl font-bold text-[#29252A]">
               Tolak Pengajuan dengan Adab Syar'i
             </h3>
-            <p className="text-xs text-[#777078] leading-relaxed">
+            <p className="text-xs text-[#5B5560] leading-relaxed">
               Tuliskan pesan penolakan yang santun dan mendoakan kebaikan, agar silaturahmi tetap terjaga dan tidak melukai hati sesama muslim.
             </p>
 
@@ -404,7 +404,7 @@ export const TaarufPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setRejectModalReqId(null)}
-                className="px-4 py-2 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#777078]"
+                className="px-4 py-2 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#5B5560]"
               >
                 Batal
               </button>

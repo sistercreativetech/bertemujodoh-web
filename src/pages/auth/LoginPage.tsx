@@ -45,7 +45,7 @@ export const LoginPage: React.FC = () => {
           <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#29252A]">
             Selamat Datang Kembali
           </h2>
-          <p className="text-xs text-[#777078]">
+          <p className="text-xs text-[#5B5560]">
             Masuk untuk melanjutkan ikhtiar taaruf dan persiapan pernikahanmu
           </p>
         </div>
@@ -65,7 +65,7 @@ export const LoginPage: React.FC = () => {
               Alamat Email
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#777078] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-[#5B5560] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
                 required
@@ -82,7 +82,7 @@ export const LoginPage: React.FC = () => {
               Kata Sandi
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#777078] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[#5B5560] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="password"
                 required
@@ -111,7 +111,7 @@ export const LoginPage: React.FC = () => {
         </form>
 
         {/* Footer Redirect */}
-        <div className="text-center pt-2 text-xs text-[#777078]">
+        <div className="text-center pt-2 text-xs text-[#5B5560]">
           Belum memiliki akun?{' '}
           <Link to="/register" className="font-bold text-[#A95570] hover:underline">
             Daftar Akun Baru (Free 7 Hari)

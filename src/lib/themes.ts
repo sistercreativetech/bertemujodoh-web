@@ -27,6 +27,11 @@ export interface InvitationTheme {
   ornament: ThemeOrnament;
   /** Falling particle characters (optional) */
   particles?: string[];
+  /**
+   * Efek video latar (berlatar putih, dicampur dengan mix-blend-multiply) + ilustrasi kecil di pojok bawah.
+   * Bila ada, menggantikan partikel emoji & ornamen SVG tema.
+   */
+  effect?: { video: string; poster?: string; illustration?: string };
   dark: boolean;
   colors: {
     bg: string;
@@ -207,6 +212,11 @@ export const THEMES: InvitationTheme[] = [
     font: 'serif',
     ornament: 'sakura',
     particles: ['🌸'],
+    effect: {
+      video: '/media/sakura-effect.mp4',
+      poster: '/media/sakura-effect-poster.jpg',
+      illustration: '/media/ilustrasi-pengantin.webp',
+    },
     dark: false,
     colors: { bg: '#FFF5F7', surface: '#FFFFFF', text: '#3B2A30', muted: '#9C7F88', accent: '#C2577A', accentText: '#FFFFFF', coverFrom: '#5E2A3D', coverTo: '#E8A3B8' },
   },

@@ -130,38 +130,38 @@ const ManageUserModal: React.FC<{
         <div className="flex items-start justify-between gap-3">
           <div>
             <h3 className="font-bold text-base text-[#29252A]">{user.full_name}</h3>
-            <p className="text-xs text-[#777078] break-all">{user.email}</p>
+            <p className="text-xs text-[#5B5560] break-all">{user.email}</p>
           </div>
-          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-neutral-100 text-[#777078]">
+          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-neutral-100 text-[#5B5560]">
             <X className="w-4 h-4" />
           </button>
         </div>
 
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs bg-[#FFF9FA] border border-[#F7E6EA] rounded-xl p-4">
-          <dt className="text-[#777078]">Gender</dt>
+          <dt className="text-[#5B5560]">Gender</dt>
           <dd className="font-semibold text-[#29252A]">{user.gender === 'male' ? 'Ikhwan' : 'Akhwat'}</dd>
-          <dt className="text-[#777078]">Usia</dt>
+          <dt className="text-[#5B5560]">Usia</dt>
           <dd className="font-semibold text-[#29252A]">{age} tahun ({user.birth_year})</dd>
-          <dt className="text-[#777078]">Domisili</dt>
+          <dt className="text-[#5B5560]">Domisili</dt>
           <dd className="font-semibold text-[#29252A]">{user.city}, {user.province}</dd>
-          <dt className="text-[#777078]">Pekerjaan</dt>
+          <dt className="text-[#5B5560]">Pekerjaan</dt>
           <dd className="font-semibold text-[#29252A]">{user.occupation || '—'}</dd>
-          <dt className="text-[#777078]">Mendaftar</dt>
+          <dt className="text-[#5B5560]">Mendaftar</dt>
           <dd className="font-semibold text-[#29252A]">{fmtDate(user.created_at, true)}</dd>
-          <dt className="text-[#777078]">Email</dt>
+          <dt className="text-[#5B5560]">Email</dt>
           <dd className={`font-semibold ${user.email_confirmed_at ? 'text-emerald-700' : 'text-amber-700'}`}>
             {user.email_confirmed_at ? 'Sudah dikonfirmasi' : 'Belum dikonfirmasi'}
           </dd>
-          <dt className="text-[#777078]">Terakhir login</dt>
+          <dt className="text-[#5B5560]">Terakhir login</dt>
           <dd className="font-semibold text-[#29252A]">{fmtRelative(user.last_sign_in_at)}</dd>
-          <dt className="text-[#777078]">Paket</dt>
+          <dt className="text-[#5B5560]">Paket</dt>
           <dd className="font-semibold text-[#29252A]">
             {user.membership_tier ? TIER_SHORT[user.membership_tier] : '—'}{' '}
             <span className={active ? 'text-emerald-700' : 'text-rose-600'}>
               ({active ? `s/d ${fmtDate(user.membership_expires_at)}` : 'tidak aktif'})
             </span>
           </dd>
-          <dt className="text-[#777078]">Undangan dibuat</dt>
+          <dt className="text-[#5B5560]">Undangan dibuat</dt>
           <dd className="font-semibold text-[#29252A]">{user.invitation_count}</dd>
         </dl>
 
@@ -175,7 +175,7 @@ const ManageUserModal: React.FC<{
         {/* Aktivasi paket */}
         <div className="space-y-2">
           <h4 className="text-xs font-bold text-[#29252A]">Aktifkan Paket Membership</h4>
-          <p className="text-[11px] text-[#777078]">
+          <p className="text-[11px] text-[#5B5560]">
             Gunakan setelah pembayaran dicek. Paket aktif sebelumnya akan diganti dan masa berlaku dihitung mulai hari ini.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -185,7 +185,7 @@ const ManageUserModal: React.FC<{
                 type="button"
                 onClick={() => setTier(t)}
                 className={`p-2 rounded-xl border text-[11px] font-semibold text-center transition ${
-                  tier === t ? 'border-[#A95570] bg-[#FFF0F3] text-[#A95570]' : 'border-[#F0E7E9] text-[#777078] hover:bg-[#FFF5F7]'
+                  tier === t ? 'border-[#A95570] bg-[#FFF0F3] text-[#A95570]' : 'border-[#F0E7E9] text-[#5B5560] hover:bg-[#FFF5F7]'
                 }`}
               >
                 {TIER_SHORT[t]}
@@ -219,7 +219,7 @@ const ManageUserModal: React.FC<{
         {!isSelf && (
           <div className="pt-4 border-t border-[#F0E7E9] space-y-2">
             <h4 className="text-xs font-bold text-[#29252A]">{user.is_banned ? 'Akun Dibekukan' : 'Bekukan Akun'}</h4>
-            <p className="text-[11px] text-[#777078]">
+            <p className="text-[11px] text-[#5B5560]">
               {user.is_banned
                 ? 'Pengguna ini tidak bisa masuk. Buka pembekuan untuk mengizinkan login kembali.'
                 : 'Pengguna akan langsung dikeluarkan dan tidak bisa masuk sampai pembekuan dibuka.'}
@@ -236,7 +236,7 @@ const ManageUserModal: React.FC<{
               <div className="flex gap-2">
                 <button
                   onClick={() => setConfirmBan(false)}
-                  className="flex-1 py-2.5 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#777078]"
+                  className="flex-1 py-2.5 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#5B5560]"
                 >
                   Batal
                 </button>
@@ -374,7 +374,7 @@ export const AdminDashboardPage: React.FC = () => {
           <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#29252A]">
             Akses Khusus Administrator
           </h2>
-          <p className="text-xs sm:text-sm text-[#777078] max-w-lg mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#5B5560] max-w-lg mx-auto leading-relaxed">
             Halaman ini hanya untuk admin. Anda masuk dengan role{' '}
             <span className="font-semibold text-[#A95570] uppercase">{profile?.role || 'Tamu'}</span>.
           </p>
@@ -400,7 +400,7 @@ export const AdminDashboardPage: React.FC = () => {
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 uppercase tracking-wider">
               Admin
             </span>
-            <span className="text-xs text-[#777078]">
+            <span className="text-xs text-[#5B5560]">
               Masuk sebagai: <strong className="text-[#29252A]">{profile.full_name}</strong>
             </span>
           </div>
@@ -409,7 +409,7 @@ export const AdminDashboardPage: React.FC = () => {
         <button
           onClick={refreshData}
           disabled={loading}
-          className="px-3.5 py-2 rounded-xl border border-[#F0E7E9] bg-white text-xs font-semibold text-[#777078] hover:bg-[#FFF5F7] transition flex items-center gap-1.5 self-start sm:self-auto disabled:opacity-50"
+          className="px-3.5 py-2 rounded-xl border border-[#F0E7E9] bg-white text-xs font-semibold text-[#5B5560] hover:bg-[#FFF5F7] transition flex items-center gap-1.5 self-start sm:self-auto disabled:opacity-50"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>{loading ? 'Memuat...' : 'Refresh Data'}</span>
@@ -438,11 +438,11 @@ export const AdminDashboardPage: React.FC = () => {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div className="bg-white p-5 rounded-2xl border border-[#F0E7E9] space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-[#777078] uppercase">Total Pengguna</span>
+            <span className="text-[11px] font-semibold text-[#5B5560] uppercase">Total Pengguna</span>
             <Users className="w-4 h-4 text-[#A95570]" />
           </div>
           <p className="text-2xl font-bold text-[#29252A] font-serif-editorial">{stats.totalUsers}</p>
-          <div className="flex items-center gap-2 text-[10px] text-[#777078] pt-1">
+          <div className="flex items-center gap-2 text-[10px] text-[#5B5560] pt-1">
             <span className="text-blue-600 font-semibold">{stats.totalIkhwan} Ikhwan</span>
             <span>•</span>
             <span className="text-pink-600 font-semibold">{stats.totalAkhwat} Akhwat</span>
@@ -451,27 +451,27 @@ export const AdminDashboardPage: React.FC = () => {
 
         <div className="bg-white p-5 rounded-2xl border border-[#F0E7E9] space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-[#777078] uppercase">Pendaftar Baru</span>
+            <span className="text-[11px] font-semibold text-[#5B5560] uppercase">Pendaftar Baru</span>
             <UserPlus className="w-4 h-4 text-sky-600" />
           </div>
           <p className="text-2xl font-bold text-[#29252A] font-serif-editorial">{stats.newUsers7d}</p>
-          <p className="text-[10px] text-[#777078] pt-1">
+          <p className="text-[10px] text-[#5B5560] pt-1">
             7 hari terakhir • <span className="text-amber-700 font-semibold">{stats.unconfirmedEmail} belum konfirmasi email</span>
           </p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-[#F0E7E9] space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-[#777078] uppercase">Member Premium Aktif</span>
+            <span className="text-[11px] font-semibold text-[#5B5560] uppercase">Member Premium Aktif</span>
             <Sparkles className="w-4 h-4 text-amber-500" />
           </div>
           <p className="text-2xl font-bold text-[#29252A] font-serif-editorial">{stats.premiumActive}</p>
-          <p className="text-[10px] text-[#777078] pt-1">{stats.freeTrialActive} dalam masa Free Trial</p>
+          <p className="text-[10px] text-[#5B5560] pt-1">{stats.freeTrialActive} dalam masa Free Trial</p>
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-[#F0E7E9] space-y-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold text-[#777078] uppercase">Total Pendapatan</span>
+            <span className="text-[11px] font-semibold text-[#5B5560] uppercase">Total Pendapatan</span>
             <TrendingUp className="w-4 h-4 text-emerald-600" />
           </div>
           <p className="text-2xl font-bold text-emerald-700 font-serif-editorial">{rupiah(stats.totalRevenue)}</p>
@@ -486,7 +486,7 @@ export const AdminDashboardPage: React.FC = () => {
             key={id}
             onClick={() => setActiveTab(id)}
             className={`px-4 py-2.5 rounded-xl flex items-center gap-1.5 transition whitespace-nowrap ${
-              activeTab === id ? 'bg-[#A95570] text-white' : 'text-[#777078] hover:bg-[#FFF5F7]'
+              activeTab === id ? 'bg-[#A95570] text-white' : 'text-[#5B5560] hover:bg-[#FFF5F7]'
             }`}
           >
             <Icon className="w-4 h-4" />
@@ -502,7 +502,7 @@ export const AdminDashboardPage: React.FC = () => {
         <div className="bg-white rounded-2xl border border-[#F0E7E9] p-4 sm:p-6 space-y-4">
           <div className="flex flex-col lg:flex-row gap-3 lg:items-center justify-between">
             <div className="relative w-full lg:w-72">
-              <Search className="w-4 h-4 text-[#777078] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#5B5560] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Cari nama, email, kota, pekerjaan..."
@@ -534,20 +534,20 @@ export const AdminDashboardPage: React.FC = () => {
               <button
                 onClick={() => downloadUsersCsv(filteredUsers)}
                 disabled={filteredUsers.length === 0}
-                className="px-3 py-2 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#777078] hover:bg-[#FFF5F7] flex items-center gap-1.5 disabled:opacity-50"
+                className="px-3 py-2 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#5B5560] hover:bg-[#FFF5F7] flex items-center gap-1.5 disabled:opacity-50"
               >
                 <Download className="w-3.5 h-3.5" /> Unduh CSV
               </button>
             </div>
           </div>
 
-          <p className="text-[11px] text-[#777078]">
+          <p className="text-[11px] text-[#5B5560]">
             Menampilkan {filteredUsers.length} dari {users.length} pengguna, terbaru di atas.
           </p>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#FFF5F7] text-[#777078] uppercase text-[10px] tracking-wider border-y border-[#F7E6EA]">
+              <thead className="bg-[#FFF5F7] text-[#5B5560] uppercase text-[10px] tracking-wider border-y border-[#F7E6EA]">
                 <tr>
                   <th className="py-3 px-4">Pengguna</th>
                   <th className="py-3 px-3">Profil</th>
@@ -561,12 +561,12 @@ export const AdminDashboardPage: React.FC = () => {
               <tbody className="divide-y divide-[#F0E7E9]">
                 {loading && users.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="py-10 text-center text-[#777078]">Memuat data pengguna...</td>
+                    <td colSpan={7} className="py-10 text-center text-[#5B5560]">Memuat data pengguna...</td>
                   </tr>
                 )}
                 {!loading && filteredUsers.length === 0 && (
                   <tr>
-                    <td colSpan={7} className="py-10 text-center text-[#777078] italic">Tidak ada pengguna yang cocok.</td>
+                    <td colSpan={7} className="py-10 text-center text-[#5B5560] italic">Tidak ada pengguna yang cocok.</td>
                   </tr>
                 )}
                 {filteredUsers.map((u) => {
@@ -582,8 +582,8 @@ export const AdminDashboardPage: React.FC = () => {
                             <span className="px-1.5 py-0.5 rounded text-[9px] bg-rose-100 text-rose-700 font-bold">Dibekukan</span>
                           )}
                         </div>
-                        <span className="text-[11px] text-[#777078] break-all">{u.email}</span>
-                        <span className="block text-[10px] text-[#A39BA2]">Daftar {fmtDate(u.created_at, true)}</span>
+                        <span className="text-[11px] text-[#5B5560] break-all">{u.email}</span>
+                        <span className="block text-[10px] text-[#7A7279]">Daftar {fmtDate(u.created_at, true)}</span>
                       </td>
 
                       <td className="py-3 px-3">
@@ -594,8 +594,8 @@ export const AdminDashboardPage: React.FC = () => {
                         >
                           {u.gender === 'male' ? 'Ikhwan' : 'Akhwat'} • {new Date().getFullYear() - u.birth_year} th
                         </span>
-                        <span className="block text-[10px] text-[#777078] mt-0.5">{u.city}, {u.province}</span>
-                        {u.occupation && <span className="block text-[10px] text-[#A39BA2]">{u.occupation}</span>}
+                        <span className="block text-[10px] text-[#5B5560] mt-0.5">{u.city}, {u.province}</span>
+                        {u.occupation && <span className="block text-[10px] text-[#7A7279]">{u.occupation}</span>}
                       </td>
 
                       <td className="py-3 px-3">
@@ -608,7 +608,7 @@ export const AdminDashboardPage: React.FC = () => {
                             <MailWarning className="w-3 h-3" /> Belum konfirmasi
                           </span>
                         )}
-                        <span className="block text-[10px] text-[#777078] mt-0.5">Login: {fmtRelative(u.last_sign_in_at)}</span>
+                        <span className="block text-[10px] text-[#5B5560] mt-0.5">Login: {fmtRelative(u.last_sign_in_at)}</span>
                       </td>
 
                       <td className="py-3 px-3">
@@ -640,7 +640,7 @@ export const AdminDashboardPage: React.FC = () => {
                           className={`px-2.5 py-1 rounded-lg text-[10px] font-semibold flex items-center gap-1 transition ${
                             u.is_verified
                               ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                              : 'bg-neutral-100 text-[#777078] hover:bg-neutral-200'
+                              : 'bg-neutral-100 text-[#5B5560] hover:bg-neutral-200'
                           }`}
                         >
                           {u.is_verified ? (
@@ -678,7 +678,7 @@ export const AdminDashboardPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 className="font-bold text-sm text-[#29252A]">Riwayat Transaksi</h3>
-              <p className="text-xs text-[#777078]">
+              <p className="text-xs text-[#5B5560]">
                 Paket membership berbayar dan pesanan undangan/reseller. Status pesanan undangan dikelola di tab Pesanan Undangan.
               </p>
             </div>
@@ -687,7 +687,7 @@ export const AdminDashboardPage: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#FFF5F7] text-[#777078] uppercase text-[10px] tracking-wider border-y border-[#F7E6EA]">
+              <thead className="bg-[#FFF5F7] text-[#5B5560] uppercase text-[10px] tracking-wider border-y border-[#F7E6EA]">
                 <tr>
                   <th className="py-3 px-4">Waktu</th>
                   <th className="py-3 px-3">Anggota</th>
@@ -700,23 +700,23 @@ export const AdminDashboardPage: React.FC = () => {
               <tbody className="divide-y divide-[#F0E7E9]">
                 {transactions.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="py-10 text-center text-[#777078] italic">
+                    <td colSpan={6} className="py-10 text-center text-[#5B5560] italic">
                       {loading ? 'Memuat...' : 'Belum ada transaksi.'}
                     </td>
                   </tr>
                 )}
                 {transactions.map((trx) => (
                   <tr key={`${trx.kind}-${trx.id}`} className="hover:bg-neutral-50/60 transition">
-                    <td className="py-3 px-4 text-[11px] text-[#777078] whitespace-nowrap">{fmtDate(trx.createdAt, true)}</td>
+                    <td className="py-3 px-4 text-[11px] text-[#5B5560] whitespace-nowrap">{fmtDate(trx.createdAt, true)}</td>
                     <td className="py-3 px-3">
                       <div className="font-semibold text-[#29252A]">{trx.userName}</div>
-                      <div className="text-[10px] text-[#777078]">{trx.userEmail}</div>
+                      <div className="text-[10px] text-[#5B5560]">{trx.userEmail}</div>
                     </td>
                     <td className="py-3 px-3 font-medium text-[#29252A]">
                       {trx.description}
-                      {trx.reference && <span className="block text-[10px] font-normal text-[#777078]">{trx.reference}</span>}
+                      {trx.reference && <span className="block text-[10px] font-normal text-[#5B5560]">{trx.reference}</span>}
                     </td>
-                    <td className="py-3 px-3 text-[11px] text-[#777078]">{trx.paymentMethod}</td>
+                    <td className="py-3 px-3 text-[11px] text-[#5B5560]">{trx.paymentMethod}</td>
                     <td className="py-3 px-3 font-bold text-emerald-700">{rupiah(trx.amount)}</td>
                     <td className="py-3 px-3">
                       <span
@@ -744,11 +744,11 @@ export const AdminDashboardPage: React.FC = () => {
         <div className="bg-white rounded-2xl border border-[#F0E7E9] p-4 sm:p-6 space-y-4">
           <div>
             <h3 className="font-bold text-sm text-[#29252A]">Moderasi Postingan Komunitas</h3>
-            <p className="text-xs text-[#777078]">Hapus postingan yang melanggar adab, spam, atau tidak syar’i.</p>
+            <p className="text-xs text-[#5B5560]">Hapus postingan yang melanggar adab, spam, atau tidak syar’i.</p>
           </div>
           <div className="space-y-3">
             {posts.length === 0 && (
-              <p className="text-xs text-[#777078] italic text-center py-6">{loading ? 'Memuat...' : 'Belum ada postingan.'}</p>
+              <p className="text-xs text-[#5B5560] italic text-center py-6">{loading ? 'Memuat...' : 'Belum ada postingan.'}</p>
             )}
             {posts.map((post) => (
               <div
@@ -758,7 +758,7 @@ export const AdminDashboardPage: React.FC = () => {
                 <div className="space-y-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-xs text-[#29252A]">{post.author?.full_name || 'Member'}</span>
-                    <span className="text-[10px] text-[#777078]">{fmtDate(post.created_at, true)}</span>
+                    <span className="text-[10px] text-[#5B5560]">{fmtDate(post.created_at, true)}</span>
                     <span className="text-[10px] px-2 py-0.5 rounded bg-neutral-100 text-neutral-600 font-semibold">
                       {post.likes_count} suka
                     </span>
@@ -782,11 +782,11 @@ export const AdminDashboardPage: React.FC = () => {
         <div className="bg-white rounded-2xl border border-[#F0E7E9] p-4 sm:p-6 space-y-4">
           <div>
             <h3 className="font-bold text-sm text-[#29252A]">Pengawasan Taaruf</h3>
-            <p className="text-xs text-[#777078]">Semua pengajuan taaruf antar anggota beserta kontak wali.</p>
+            <p className="text-xs text-[#5B5560]">Semua pengajuan taaruf antar anggota beserta kontak wali.</p>
           </div>
           <div className="space-y-3">
             {taarufRequests.length === 0 && (
-              <p className="text-xs text-[#777078] italic text-center py-6">
+              <p className="text-xs text-[#5B5560] italic text-center py-6">
                 {loading ? 'Memuat...' : 'Belum ada pengajuan taaruf.'}
               </p>
             )}
@@ -795,9 +795,9 @@ export const AdminDashboardPage: React.FC = () => {
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="font-bold text-xs text-[#29252A]">{req.sender?.full_name || 'Pengirim'}</span>
-                    <span className="text-[10px] text-[#777078]">mengajukan taaruf ke</span>
+                    <span className="text-[10px] text-[#5B5560]">mengajukan taaruf ke</span>
                     <span className="font-bold text-xs text-[#A95570]">{req.receiver?.full_name || 'Penerima'}</span>
-                    <span className="text-[10px] text-[#A39BA2]">{fmtDate(req.created_at, true)}</span>
+                    <span className="text-[10px] text-[#7A7279]">{fmtDate(req.created_at, true)}</span>
                   </div>
                   <span
                     className={`text-[10px] px-2 py-0.5 rounded font-bold uppercase ${
@@ -813,7 +813,7 @@ export const AdminDashboardPage: React.FC = () => {
                   </span>
                 </div>
                 {req.introduction_note && <p className="text-xs text-[#29252A] line-clamp-2">{req.introduction_note}</p>}
-                <div className="p-2.5 bg-neutral-50 rounded-lg text-xs text-[#777078]">
+                <div className="p-2.5 bg-neutral-50 rounded-lg text-xs text-[#5B5560]">
                   <span className="font-semibold text-[#29252A]">Kontak wali: </span>
                   {req.wali_phone || '—'}
                 </div>

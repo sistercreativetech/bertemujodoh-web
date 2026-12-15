@@ -103,7 +103,7 @@ export const SendTaarufModal: React.FC<SendTaarufModalProps> = ({
             <h3 className="font-serif-editorial text-2xl font-bold text-[#29252A]">
               Pengajuan Taaruf Berhasil Dikirim!
             </h3>
-            <p className="text-xs text-[#777078] max-w-md mx-auto">
+            <p className="text-xs text-[#5B5560] max-w-md mx-auto">
               Permintaan taaruf resmi telah diteruskan ke akun {targetProfile.full_name}. Anda dapat memantau status respon di menu "Pengajuan Taaruf".
             </p>
           </div>
@@ -118,7 +118,7 @@ export const SendTaarufModal: React.FC<SendTaarufModalProps> = ({
               <h2 className="font-serif-editorial text-2xl font-bold text-[#29252A]">
                 Ajukan Taaruf Resmi
               </h2>
-              <p className="text-xs text-[#777078]">
+              <p className="text-xs text-[#5B5560]">
                 Mengajukan perkenalan terarah kepada calon pasangan dengan melibatkan wali.
               </p>
             </div>
@@ -139,7 +139,7 @@ export const SendTaarufModal: React.FC<SendTaarufModalProps> = ({
                     {targetProfile.gender === 'female' ? 'Akhwat' : 'Ikhwan'}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#777078]">
+                <p className="text-[11px] text-[#5B5560]">
                   {targetProfile.occupation || 'Profesional'} • {targetProfile.city}, {targetProfile.province}
                 </p>
               </div>
@@ -201,7 +201,7 @@ export const SendTaarufModal: React.FC<SendTaarufModalProps> = ({
                     Nama Wali Nasab
                   </label>
                   <div className="relative">
-                    <User className="w-3.5 h-3.5 text-[#777078] absolute left-3 top-1/2 -translate-y-1/2" />
+                    <User className="w-3.5 h-3.5 text-[#5B5560] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       required
@@ -219,7 +219,7 @@ export const SendTaarufModal: React.FC<SendTaarufModalProps> = ({
                     No. WhatsApp Wali Nasab
                   </label>
                   <div className="relative">
-                    <Phone className="w-3.5 h-3.5 text-[#777078] absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Phone className="w-3.5 h-3.5 text-[#5B5560] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="tel"
                       required
@@ -242,7 +242,7 @@ export const SendTaarufModal: React.FC<SendTaarufModalProps> = ({
                   className="mt-0.5 text-[#A95570] rounded"
                   disabled={isSameGender || isFreeTrial}
                 />
-                <span className="text-[11px] text-[#777078] leading-tight">
+                <span className="text-[11px] text-[#5B5560] leading-tight">
                   Saya berniat tulus untuk menikah, bersedia melibatkan wali nasab sejak awal, dan menjunjung tinggi adab Islam tanpa pacaran/chat bebas.
                 </span>
               </label>
@@ -252,7 +252,7 @@ export const SendTaarufModal: React.FC<SendTaarufModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#777078] hover:bg-neutral-50"
+                  className="px-4 py-2.5 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#5B5560] hover:bg-neutral-50"
                 >
                   Batal
                 </button>

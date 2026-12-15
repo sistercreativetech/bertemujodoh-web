@@ -4,7 +4,7 @@ import { Heart, ShieldCheck, Lock, BookOpen } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-white border-t border-[#F0E7E9] text-[#777078] pt-12 pb-8">
+    <footer className="bg-white border-t border-[#F0E7E9] text-[#5B5560] pt-12 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           {/* Brand Info */}
@@ -17,10 +17,10 @@ export const Footer: React.FC = () => {
                 Bertemu<span className="text-[#A95570]">Jodoh</span>
               </span>
             </div>
-            <p className="text-xs leading-relaxed">
+            <p className="text-sm leading-relaxed">
               Platform pendamping ikhtiar pernikahan Islami terpadu: perbaikan diri, edukasi pranikah, CV taaruf syar’i, dan persiapan rumah tangga samara.
             </p>
-            <div className="flex items-center gap-2 text-[11px] text-[#A95570] font-medium bg-[#FFF5F7] px-2.5 py-1.5 rounded-lg border border-[#F7E6EA] w-fit">
+            <div className="flex items-center gap-2 text-sm text-[#A95570] font-medium bg-[#FFF5F7] px-2.5 py-1.5 rounded-lg border border-[#F7E6EA] w-fit">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Privasi Terjaga & Sesuai Adab Syar'i</span>
             </div>
@@ -31,10 +31,10 @@ export const Footer: React.FC = () => {
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#29252A] mb-3">
               Jelajahi Platform
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-sm">
               <li>
                 <Link to="/daftar-member" className="hover:text-[#A95570] transition">
-                  Daftar Anggota Taaruf
+                  Member Taaruf
                 </Link>
               </li>
               <li>
@@ -60,7 +60,7 @@ export const Footer: React.FC = () => {
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#29252A] mb-3">
               Fitur Anggota
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-sm">
               <li>
                 <Link to="/dashboard" className="hover:text-[#A95570] transition">
                   Timeline Feed Komunitas
@@ -94,7 +94,7 @@ export const Footer: React.FC = () => {
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#29252A] mb-3">
               Prinsip & Keamanan
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-sm">
               <li className="flex items-center gap-1.5">
                 <Lock className="w-3.5 h-3.5 text-[#A95570]" />
                 <span>Foto diburamkan secara syar'i</span>
@@ -111,7 +111,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="border-t border-[#F0E7E9] pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#777078]">
+        <div className="border-t border-[#F0E7E9] pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#5B5560]">
           <p>© {new Date().getFullYear()} bertemujodoh.my.id. Hak cipta dilindungi undang-undang.</p>
           <div className="flex gap-4 mt-2 sm:mt-0">
             <span>Kebijakan Privasi</span>

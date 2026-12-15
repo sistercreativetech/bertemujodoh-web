@@ -83,7 +83,7 @@ export const PlannerPage: React.FC = () => {
             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#29252A]">
               Checklist Persiapan Menuju Pernikahan
             </h1>
-            <p className="text-xs text-[#777078]">
+            <p className="text-xs text-[#5B5560]">
               Pantau progres persiapan spiritual, kesepakatan keluarga, administrasi KUA, dan walimah secara teratur.
             </p>
           </div>
@@ -115,7 +115,7 @@ export const PlannerPage: React.FC = () => {
             />
           </div>
 
-          <p className="text-[11px] text-[#777078]">
+          <p className="text-[11px] text-[#5B5560]">
             {progressPercent === 100
               ? '🎉 Ma syaa Allah! Seluruh persiapan telah rampung. Semoga Allah memberkahi akad dan walimah Anda.'
               : progressPercent >= 50
@@ -156,7 +156,7 @@ export const PlannerPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowAddForm(false)}
-                className="px-3 py-1.5 rounded-xl border border-neutral-300 text-xs font-semibold text-[#777078]"
+                className="px-3 py-1.5 rounded-xl border border-neutral-300 text-xs font-semibold text-[#5B5560]"
               >
                 Batal
               </button>
@@ -182,7 +182,7 @@ export const PlannerPage: React.FC = () => {
               className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition ${
                 isSelected
                   ? 'bg-[#A95570] text-white shadow-xs'
-                  : 'bg-white border border-[#F0E7E9] text-[#777078] hover:bg-[#FFF5F7]'
+                  : 'bg-white border border-[#F0E7E9] text-[#5B5560] hover:bg-[#FFF5F7]'
               }`}
             >
               {cat === 'all' ? 'Semua Checklist' : cat}

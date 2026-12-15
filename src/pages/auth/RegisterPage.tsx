@@ -78,7 +78,7 @@ export const RegisterPage: React.FC = () => {
           <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#29252A]">
             Daftar Anggota Bertemu Jodoh
           </h2>
-          <p className="text-xs text-[#777078]">
+          <p className="text-xs text-[#5B5560]">
             Dapatkan akses <span className="font-bold text-[#A95570]">Free Trial 7 Hari</span> langsung aktif setelah pendaftaran!
           </p>
         </div>
@@ -112,7 +112,7 @@ export const RegisterPage: React.FC = () => {
               Nama Lengkap Sesuai KTP
             </label>
             <div className="relative">
-              <User className="w-4 h-4 text-[#777078] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <User className="w-4 h-4 text-[#5B5560] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 required
@@ -137,7 +137,7 @@ export const RegisterPage: React.FC = () => {
                   className={`py-2 px-3 rounded-xl text-xs font-semibold border transition ${
                     gender === 'female'
                       ? 'bg-[#FFF0F3] border-[#A95570] text-[#A95570]'
-                      : 'border-[#F0E7E9] text-[#777078] hover:bg-[#FFF5F7]'
+                      : 'border-[#F0E7E9] text-[#5B5560] hover:bg-[#FFF5F7]'
                   }`}
                 >
                   Akhwat (Wanita)
@@ -148,7 +148,7 @@ export const RegisterPage: React.FC = () => {
                   className={`py-2 px-3 rounded-xl text-xs font-semibold border transition ${
                     gender === 'male'
                       ? 'bg-blue-50 border-blue-600 text-blue-700'
-                      : 'border-[#F0E7E9] text-[#777078] hover:bg-[#FFF5F7]'
+                      : 'border-[#F0E7E9] text-[#5B5560] hover:bg-[#FFF5F7]'
                   }`}
                 >
                   Ikhwan (Pria)
@@ -161,7 +161,7 @@ export const RegisterPage: React.FC = () => {
                 Tahun Kelahiran
               </label>
               <div className="relative">
-                <Calendar className="w-4 h-4 text-[#777078] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Calendar className="w-4 h-4 text-[#5B5560] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="number"
                   required
@@ -182,7 +182,7 @@ export const RegisterPage: React.FC = () => {
                 Kota Domisili
               </label>
               <div className="relative">
-                <MapPin className="w-4 h-4 text-[#777078] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <MapPin className="w-4 h-4 text-[#5B5560] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   required
@@ -215,7 +215,7 @@ export const RegisterPage: React.FC = () => {
               Profesi / Pekerjaan Saat Ini
             </label>
             <div className="relative">
-              <Briefcase className="w-4 h-4 text-[#777078] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Briefcase className="w-4 h-4 text-[#5B5560] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 required
@@ -233,7 +233,7 @@ export const RegisterPage: React.FC = () => {
               Alamat Email Aktif
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#777078] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-[#5B5560] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="email"
                 required
@@ -250,7 +250,7 @@ export const RegisterPage: React.FC = () => {
               Kata Sandi (Minimal 6 Karakter)
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#777078] absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[#5B5560] absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="password"
                 required
@@ -279,7 +279,7 @@ export const RegisterPage: React.FC = () => {
         </form>
 
         {/* Footer Redirect */}
-        <div className="text-center pt-2 text-xs text-[#777078]">
+        <div className="text-center pt-2 text-xs text-[#5B5560]">
           Sudah memiliki akun terdaftar?{' '}
           <Link to="/login" state={location.state} className="font-bold text-[#A95570] hover:underline">
             Masuk ke Akun

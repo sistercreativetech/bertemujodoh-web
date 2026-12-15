@@ -98,7 +98,7 @@ export const DashboardPage: React.FC = () => {
                 className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${
                   activeTab === 'all'
                     ? 'bg-[#A95570] text-white shadow-xs'
-                    : 'text-[#777078] hover:text-[#29252A] hover:bg-[#FFF5F7]'
+                    : 'text-[#5B5560] hover:text-[#29252A] hover:bg-[#FFF5F7]'
                 }`}
               >
                 <Globe className="w-3.5 h-3.5" />
@@ -113,7 +113,7 @@ export const DashboardPage: React.FC = () => {
                 className={`flex-1 sm:flex-initial px-4 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition ${
                   activeTab === 'following'
                     ? 'bg-[#A95570] text-white shadow-xs'
-                    : 'text-[#777078] hover:text-[#29252A] hover:bg-[#FFF5F7]'
+                    : 'text-[#5B5560] hover:text-[#29252A] hover:bg-[#FFF5F7]'
                 }`}
               >
                 <Users className="w-3.5 h-3.5" />
@@ -123,7 +123,7 @@ export const DashboardPage: React.FC = () => {
 
             <button
               onClick={() => loadData(activeTab)}
-              className="hidden sm:flex p-2 text-[#777078] hover:text-[#A95570] hover:bg-[#FFF5F7] rounded-xl transition"
+              className="hidden sm:flex p-2 text-[#5B5560] hover:text-[#A95570] hover:bg-[#FFF5F7] rounded-xl transition"
               title="Perbarui Feed"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -138,7 +138,7 @@ export const DashboardPage: React.FC = () => {
               </span>
               <button
                 onClick={() => setSelectedTagFilter(null)}
-                className="text-[#777078] hover:text-[#29252A] flex items-center gap-1 text-[11px]"
+                className="text-[#5B5560] hover:text-[#29252A] flex items-center gap-1 text-[11px]"
               >
                 <X className="w-3.5 h-3.5" /> Hapus Saringan
               </button>
@@ -152,7 +152,7 @@ export const DashboardPage: React.FC = () => {
           {loading ? (
             <div className="py-16 text-center space-y-3 bg-white rounded-3xl border border-[#F0E7E9]">
               <div className="w-10 h-10 rounded-full border-3 border-[#F7E6EA] border-t-[#A95570] animate-spin mx-auto" />
-              <p className="text-xs font-medium text-[#777078]">Memuat linimasa refleksi...</p>
+              <p className="text-xs font-medium text-[#5B5560]">Memuat linimasa refleksi...</p>
             </div>
           ) : displayedPosts.length === 0 ? (
             <div className="py-16 text-center space-y-3 bg-white rounded-3xl border border-[#F0E7E9] p-6">
@@ -164,7 +164,7 @@ export const DashboardPage: React.FC = () => {
                   ? 'Belum ada postingan dari anggota yang Anda ikuti'
                   : 'Belum ada postingan pada topik ini'}
               </h3>
-              <p className="text-xs text-[#777078] max-w-sm mx-auto">
+              <p className="text-xs text-[#5B5560] max-w-sm mx-auto">
                 {activeTab === 'following'
                   ? 'Kunjungi tab "Untuk Anda" untuk menemukan penulis nasehat pranikah dan ikuti akun mereka.'
                   : 'Jadilah yang pertama membagikan refleksi atau doa ikhtiar hari ini.'}

@@ -107,7 +107,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({ onPostCreated }) => 
               placeholder="Tulis nasehat pranikah, catatan ikhtiar, atau hikmah hari ini..."
               rows={3}
               maxLength={1000}
-              className="w-full p-3 rounded-2xl bg-[#FFF5F7]/40 border border-[#F0E7E9] text-xs text-[#29252A] placeholder:text-[#777078] focus:outline-none focus:border-[#A95570] focus:bg-white resize-none transition"
+              className="w-full p-3 rounded-2xl bg-[#FFF5F7]/40 border border-[#F0E7E9] text-xs text-[#29252A] placeholder:text-[#5B5560] focus:outline-none focus:border-[#A95570] focus:bg-white resize-none transition"
             />
 
             {/* Media Previews */}
@@ -150,7 +150,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({ onPostCreated }) => 
             <button
               type="button"
               onClick={() => setShowMediaInput(false)}
-              className="px-2 py-1.5 text-xs text-[#777078]"
+              className="px-2 py-1.5 text-xs text-[#5B5560]"
             >
               Batal
             </button>
@@ -159,7 +159,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({ onPostCreated }) => 
 
         {/* Tags Selector */}
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-[11px] text-[#777078] flex items-center gap-1 font-medium">
+          <span className="text-[11px] text-[#5B5560] flex items-center gap-1 font-medium">
             <Tag className="w-3 h-3 text-[#A95570]" /> Tagar:
           </span>
           {POPULAR_TAGS.map((tag) => {
@@ -172,7 +172,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({ onPostCreated }) => 
                 className={`text-[10px] font-semibold px-2.5 py-1 rounded-full transition ${
                   isSelected
                     ? 'bg-[#A95570] text-white shadow-xs'
-                    : 'bg-[#FFF5F7] text-[#777078] hover:text-[#A95570]'
+                    : 'bg-[#FFF5F7] text-[#5B5560] hover:text-[#A95570]'
                 }`}
               >
                 #{tag}
@@ -188,7 +188,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({ onPostCreated }) => 
             <button
               type="button"
               onClick={() => setShowMediaInput(!showMediaInput)}
-              className="flex items-center gap-1.5 text-[#777078] hover:text-[#A95570] transition font-medium"
+              className="flex items-center gap-1.5 text-[#5B5560] hover:text-[#A95570] transition font-medium"
               title="Lampirkan Gambar"
             >
               <ImageIcon className="w-4 h-4 text-[#A95570]" />
@@ -203,7 +203,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({ onPostCreated }) => 
                 className={`px-2 py-0.5 rounded text-[11px] font-medium flex items-center gap-1 transition ${
                   visibility === 'public'
                     ? 'bg-white text-[#A95570] shadow-xs'
-                    : 'text-[#777078]'
+                    : 'text-[#5B5560]'
                 }`}
               >
                 <Globe className="w-3 h-3" />
@@ -215,7 +215,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({ onPostCreated }) => 
                 className={`px-2 py-0.5 rounded text-[11px] font-medium flex items-center gap-1 transition ${
                   visibility === 'followers'
                     ? 'bg-white text-[#A95570] shadow-xs'
-                    : 'text-[#777078]'
+                    : 'text-[#5B5560]'
                 }`}
               >
                 <Users className="w-3 h-3" />
@@ -225,7 +225,7 @@ export const FeedComposer: React.FC<FeedComposerProps> = ({ onPostCreated }) => 
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-[10px] text-[#777078]">
+            <span className="text-[10px] text-[#5B5560]">
               {content.length}/1000
             </span>
 

@@ -37,7 +37,7 @@ export const Navbar: React.FC = () => {
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#F0E7E9]">
       {/* Top Banner */}
-      <div className="bg-[#FFF5F7] border-b border-[#F7E6EA] text-xs py-1.5 px-4 text-[#777078]">
+      <div className="bg-[#FFF5F7] border-b border-[#F7E6EA] text-xs py-1.5 px-4 text-[#5B5560]">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2">
           <span className="truncate">Platform Syar’i Menemukan Jodoh Menuju Pernikahan</span>
           <Link to="/reseller" className="shrink-0 font-semibold text-[#A95570] hover:underline">
@@ -57,7 +57,7 @@ export const Navbar: React.FC = () => {
             <span className="font-serif-editorial text-xl font-bold tracking-tight text-[#29252A]">
               Bertemu<span className="text-[#A95570]">Jodoh</span>
             </span>
-            <span className="block text-[10px] -mt-1 tracking-wider text-[#777078] uppercase font-semibold">
+            <span className="block text-[10px] -mt-1 tracking-wider text-[#5B5560] uppercase font-semibold">
               bertemujodoh.my.id
             </span>
           </div>
@@ -82,7 +82,7 @@ export const Navbar: React.FC = () => {
                   isActive('/daftar-member') ? 'text-[#A95570] bg-[#FFF5F7]' : 'text-[#29252A] hover:text-[#A95570]'
                 }`}
               >
-                Daftar Member
+                Member Taaruf
               </Link>
               <Link
                 to="/undangan"
@@ -216,13 +216,13 @@ export const Navbar: React.FC = () => {
                     {membership?.tier.replace('_', ' ')}
                   </div>
                 </div>
-                <ChevronDown className="w-4 h-4 text-[#777078]" />
+                <ChevronDown className="w-4 h-4 text-[#5B5560]" />
               </button>
 
               {profileDropdownOpen && (
                 <div className="absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-xl border border-[#F0E7E9] py-2 z-50">
                   <div className="px-4 py-2.5 border-b border-[#F0E7E9]">
-                    <p className="text-xs font-medium text-[#777078]">Masuk sebagai:</p>
+                    <p className="text-xs font-medium text-[#5B5560]">Masuk sebagai:</p>
                     <p className="text-sm font-bold text-[#29252A] truncate">
                       {profile?.full_name}
                     </p>
@@ -243,7 +243,7 @@ export const Navbar: React.FC = () => {
                     onClick={() => setProfileDropdownOpen(false)}
                     className="flex items-center gap-2.5 px-4 py-2 text-sm text-[#29252A] hover:bg-[#FFF5F7]"
                   >
-                    <UserIcon className="w-4 h-4 text-[#777078]" />
+                    <UserIcon className="w-4 h-4 text-[#5B5560]" />
                     Lihat Profil Saya
                   </Link>
                   <Link
@@ -267,7 +267,7 @@ export const Navbar: React.FC = () => {
                     onClick={() => setProfileDropdownOpen(false)}
                     className="flex items-center gap-2.5 px-4 py-2 text-sm text-[#29252A] hover:bg-[#FFF5F7]"
                   >
-                    <ShieldCheck className="w-4 h-4 text-[#777078]" />
+                    <ShieldCheck className="w-4 h-4 text-[#5B5560]" />
                     Pengaturan & Membership
                   </Link>
 
@@ -326,7 +326,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => setMobileMenuOpen(false)}
                 className="block px-3 py-2 rounded-lg text-base font-medium text-[#29252A] hover:bg-[#FFF5F7]"
               >
-                Daftar Member (Teaser)
+                Member Taaruf
               </Link>
               <Link
                 to="/undangan"
@@ -373,7 +373,7 @@ export const Navbar: React.FC = () => {
                   <p className="text-xs font-semibold text-[#29252A]">{profile?.full_name}</p>
                   <p className="text-[10px] text-[#A95570] uppercase font-bold">{membership?.tier}</p>
                 </div>
-                <span className="text-xs text-[#777078] bg-white px-2 py-0.5 rounded border border-[#F0E7E9]">
+                <span className="text-xs text-[#5B5560] bg-white px-2 py-0.5 rounded border border-[#F0E7E9]">
                   {profile?.gender === 'male' ? 'Ikhwan' : 'Akhwat'}
                 </span>
               </div>

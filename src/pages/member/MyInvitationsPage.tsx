@@ -58,7 +58,7 @@ const RsvpPanel: React.FC<{ invitationId: string }> = ({ invitationId }) => {
 
   if (err) return <p className="text-xs text-rose-600">{err}</p>;
   if (!rows) return <Loader2 className="w-4 h-4 animate-spin text-[#A95570]" />;
-  if (rows.length === 0) return <p className="text-xs text-[#777078]">Belum ada tamu yang mengisi RSVP atau ucapan.</p>;
+  if (rows.length === 0) return <p className="text-xs text-[#5B5560]">Belum ada tamu yang mengisi RSVP atau ucapan.</p>;
 
   const count = (a: RsvpEntry['attendance']) => rows.filter((r) => r.attendance === a).length;
   const guests = rows.filter((r) => r.attendance === 'hadir').reduce((n, r) => n + r.guestCount, 0);
@@ -76,7 +76,7 @@ const RsvpPanel: React.FC<{ invitationId: string }> = ({ invitationId }) => {
         ).map(([l, n, cls]) => (
           <div key={l} className="p-2.5 rounded-xl bg-neutral-50">
             <p className={`text-lg font-bold ${cls}`}>{n}</p>
-            <p className="text-[10px] text-[#777078]">{l}</p>
+            <p className="text-[10px] text-[#5B5560]">{l}</p>
           </div>
         ))}
       </div>
@@ -85,12 +85,12 @@ const RsvpPanel: React.FC<{ invitationId: string }> = ({ invitationId }) => {
           <div key={r.id} className="p-2.5 text-xs">
             <div className="flex justify-between gap-2">
               <span className="font-semibold text-[#29252A]">{r.name}</span>
-              <span className="text-[10px] text-[#777078] shrink-0">
+              <span className="text-[10px] text-[#5B5560] shrink-0">
                 {r.attendance === 'hadir' ? `Hadir (${r.guestCount})` : r.attendance === 'tidak' ? 'Tidak hadir' : 'Ragu'} ·{' '}
                 {new Date(r.createdAt).toLocaleDateString('id-ID')}
               </span>
             </div>
-            {r.message && <p className="text-[#777078] mt-0.5">{r.message}</p>}
+            {r.message && <p className="text-[#5B5560] mt-0.5">{r.message}</p>}
           </div>
         ))}
       </div>
@@ -129,7 +129,7 @@ export const MyInvitationsPage: React.FC = () => {
     return (
       <div className="py-24 text-center">
         <Heart className="w-10 h-10 text-[#A95570] mx-auto animate-pulse" />
-        <p className="text-xs text-[#777078] mt-2">Memuat undangan Anda...</p>
+        <p className="text-xs text-[#5B5560] mt-2">Memuat undangan Anda...</p>
       </div>
     );
   }
@@ -139,7 +139,7 @@ export const MyInvitationsPage: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#F0E7E9]">
         <div>
           <h1 className="font-serif-editorial text-3xl font-bold text-[#29252A]">Undangan Saya</h1>
-          <p className="text-xs text-[#777078] mt-1">Atur undangan, pantau RSVP tamu, dan kirim undangan lewat WhatsApp.</p>
+          <p className="text-xs text-[#5B5560] mt-1">Atur undangan, pantau RSVP tamu, dan kirim undangan lewat WhatsApp.</p>
         </div>
         <Link
           to="/undangan-builder"
@@ -184,7 +184,7 @@ export const MyInvitationsPage: React.FC = () => {
       {/* Daftar undangan */}
       {items.length === 0 ? (
         <div className="p-10 rounded-2xl border border-dashed border-[#F0E7E9] text-center space-y-3">
-          <p className="text-sm text-[#777078]">Anda belum punya undangan.</p>
+          <p className="text-sm text-[#5B5560]">Anda belum punya undangan.</p>
           <Link to="/undangan-builder" className="inline-flex px-5 py-2.5 rounded-xl bg-[#A95570] text-white text-xs font-bold">
             Buat Undangan Pertama
           </Link>
@@ -212,7 +212,7 @@ export const MyInvitationsPage: React.FC = () => {
                       </p>
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${STATUS[inv.status].cls}`}>{STATUS[inv.status].text}</span>
                     </div>
-                    <p className="text-[11px] text-[#777078] truncate">
+                    <p className="text-[11px] text-[#5B5560] truncate">
                       Tema {theme?.name || inv.theme}
                       {firstEvent && ` · ${new Date(firstEvent.date).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`}
                     </p>
@@ -275,13 +275,13 @@ export const MyInvitationsPage: React.FC = () => {
                   <p className="font-semibold text-[#29252A]">
                     {o.order_type === 'reseller' ? 'Paket Reseller' : `Undangan /${o.invitations?.slug || '—'}`}
                     {o.requested_domain && o.order_type === 'invitation' && (
-                      <span className="ml-1.5 font-normal text-[#777078]">→ {o.requested_domain}</span>
+                      <span className="ml-1.5 font-normal text-[#5B5560]">→ {o.requested_domain}</span>
                     )}
                   </p>
-                  <p className="text-[#777078]">
+                  <p className="text-[#5B5560]">
                     {new Date(o.created_at).toLocaleString('id-ID')} · {o.amount === 0 ? 'Gratis (kuota reseller)' : formatRupiah(o.amount)}
                   </p>
-                  {o.admin_note && <p className="text-[#777078]">Catatan admin: {o.admin_note}</p>}
+                  {o.admin_note && <p className="text-[#5B5560]">Catatan admin: {o.admin_note}</p>}
                 </div>
                 <span
                   className={`self-start sm:self-auto px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 ${
@@ -298,7 +298,7 @@ export const MyInvitationsPage: React.FC = () => {
       )}
 
       {settings.admin_whatsapp && (
-        <p className="text-center text-xs text-[#777078]">
+        <p className="text-center text-xs text-[#5B5560]">
           Butuh bantuan atau desain custom?{' '}
           <a
             href={`https://wa.me/${settings.admin_whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Halo admin, saya butuh bantuan undangan digital.')}`}

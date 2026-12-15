@@ -64,19 +64,19 @@ export const SidebarProfile: React.FC<SidebarProfileProps> = ({
             >
               {profile.full_name}
             </Link>
-            <p className="text-xs text-[#777078]">{profile.occupation || 'Profesional'}</p>
-            <p className="text-[11px] text-[#777078]">{profile.city}, {profile.province}</p>
+            <p className="text-xs text-[#5B5560]">{profile.occupation || 'Profesional'}</p>
+            <p className="text-[11px] text-[#5B5560]">{profile.city}, {profile.province}</p>
           </div>
 
           {/* Follow / Post Stats */}
           <div className="grid grid-cols-2 gap-2 text-center border-y border-[#F0E7E9] py-2.5 text-xs">
             <div>
               <span className="font-bold text-[#29252A] block">{postsCount}</span>
-              <span className="text-[10px] text-[#777078]">Refleksi Ditulis</span>
+              <span className="text-[10px] text-[#5B5560]">Refleksi Ditulis</span>
             </div>
             <div>
               <span className="font-bold text-[#29252A] block">{followingCount}</span>
-              <span className="text-[10px] text-[#777078]">Mengikuti</span>
+              <span className="text-[10px] text-[#5B5560]">Mengikuti</span>
             </div>
           </div>
 
@@ -86,7 +86,7 @@ export const SidebarProfile: React.FC<SidebarProfileProps> = ({
               <span className="font-bold text-[#A95570] uppercase text-[10px]">
                 {isFreeTrial ? 'Free Trial' : `Paket ${membership?.tier}`}
               </span>
-              <span className="text-[10px] text-[#777078] flex items-center gap-1 font-medium">
+              <span className="text-[10px] text-[#5B5560] flex items-center gap-1 font-medium">
                 <Clock className="w-3 h-3 text-[#A95570]" />
                 Sisa {daysLeft} Hari
               </span>
@@ -102,7 +102,7 @@ export const SidebarProfile: React.FC<SidebarProfileProps> = ({
 
             {isFreeTrial ? (
               <div className="space-y-2 pt-1">
-                <p className="text-[10px] text-[#777078] leading-tight">
+                <p className="text-[10px] text-[#5B5560] leading-tight">
                   Free trial dapat membuat CV Taaruf, belum bisa mengirim pengajuan taaruf.
                 </p>
                 <button
@@ -138,17 +138,17 @@ export const SidebarProfile: React.FC<SidebarProfileProps> = ({
                 <FileText className="w-4 h-4 text-[#A95570]" />
                 Kelola CV Taaruf Saya
               </span>
-              <ChevronRight className="w-4 h-4 text-[#777078]" />
+              <ChevronRight className="w-4 h-4 text-[#5B5560]" />
             </Link>
             <Link
               to="/pengaturan"
               className="flex items-center justify-between p-2 rounded-xl text-[#29252A] hover:bg-[#FFF5F7] transition font-medium"
             >
               <span className="flex items-center gap-2">
-                <Settings className="w-4 h-4 text-[#777078]" />
+                <Settings className="w-4 h-4 text-[#5B5560]" />
                 Pengaturan Akun & Privasi
               </span>
-              <ChevronRight className="w-4 h-4 text-[#777078]" />
+              <ChevronRight className="w-4 h-4 text-[#5B5560]" />
             </Link>
           </div>
         </div>

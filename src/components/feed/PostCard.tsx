@@ -140,7 +140,7 @@ export const PostCard: React.FC<PostCardProps> = ({
               </span>
             </div>
 
-            <div className="flex items-center gap-2 text-[11px] text-[#777078] mt-0.5">
+            <div className="flex items-center gap-2 text-[11px] text-[#5B5560] mt-0.5">
               <span>{author?.occupation || 'Profesional'}</span>
               <span>•</span>
               <span>{author?.city}</span>
@@ -157,7 +157,7 @@ export const PostCard: React.FC<PostCardProps> = ({
               onClick={handleToggleFollow}
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition ${
                 isFollowing
-                  ? 'bg-neutral-100 text-[#777078] hover:bg-neutral-200'
+                  ? 'bg-neutral-100 text-[#5B5560] hover:bg-neutral-200'
                   : 'bg-[#FFF5F7] text-[#A95570] hover:bg-[#F7E6EA]'
               }`}
             >
@@ -219,7 +219,7 @@ export const PostCard: React.FC<PostCardProps> = ({
       )}
 
       {/* Footer Toolbar: Like, Share, & Taaruf Shortcut */}
-      <div className="border-t border-[#F0E7E9] pt-3 flex items-center justify-between text-xs text-[#777078]">
+      <div className="border-t border-[#F0E7E9] pt-3 flex items-center justify-between text-xs text-[#5B5560]">
         <div className="flex items-center gap-6">
           {/* Like Button */}
           <button

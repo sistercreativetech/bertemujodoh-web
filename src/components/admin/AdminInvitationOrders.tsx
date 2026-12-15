@@ -75,7 +75,7 @@ const OrderRow: React.FC<{ order: InvitationOrder; onDone: () => void }> = ({ or
             {o.order_type === 'reseller' ? 'Paket Reseller' : `Undangan /${o.invitations?.slug || '—'}`}
             <span className="ml-2 text-xs font-semibold text-[#A95570]">{o.amount === 0 ? 'Kuota reseller' : formatRupiah(o.amount)}</span>
           </p>
-          <p className="text-[11px] text-[#777078]">
+          <p className="text-[11px] text-[#5B5560]">
             {o.profiles?.full_name} · {o.contact_email}
             {o.contact_whatsapp ? ` · WA ${o.contact_whatsapp}` : ''} · {o.payment_method.toUpperCase()} · {new Date(o.created_at).toLocaleString('id-ID')}
           </p>
@@ -84,7 +84,7 @@ const OrderRow: React.FC<{ order: InvitationOrder; onDone: () => void }> = ({ or
               Alamat diminta ({o.domain_type}): <b>{o.requested_domain}</b>
             </p>
           )}
-          {o.notes && <p className="text-[11px] text-[#777078] mt-0.5 italic">“{o.notes}”</p>}
+          {o.notes && <p className="text-[11px] text-[#5B5560] mt-0.5 italic">“{o.notes}”</p>}
         </div>
         <div className="flex items-center gap-2">
           {o.status === 'pending' && ageH > 20 && <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">{Math.floor(ageH)} jam</span>}
@@ -102,7 +102,7 @@ const OrderRow: React.FC<{ order: InvitationOrder; onDone: () => void }> = ({ or
             <FileImage className="w-3.5 h-3.5" /> Lihat bukti transfer
           </button>
         ) : (
-          <span className="px-3 py-1.5 rounded-lg bg-neutral-50 text-[11px] text-[#777078]">Tanpa bukti transfer: cek mutasi</span>
+          <span className="px-3 py-1.5 rounded-lg bg-neutral-50 text-[11px] text-[#5B5560]">Tanpa bukti transfer: cek mutasi</span>
         )}
         {o.invitations?.slug && (
           <a href={`/undangan/${o.invitations.slug}`} target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded-lg border border-[#F0E7E9] text-[11px] font-semibold flex items-center gap-1">
@@ -135,7 +135,7 @@ const OrderRow: React.FC<{ order: InvitationOrder; onDone: () => void }> = ({ or
             </button>
           </div>
           {o.domain_type && o.domain_type !== 'path' && (
-            <p className="text-[10px] text-[#777078] sm:col-span-2">
+            <p className="text-[10px] text-[#5B5560] sm:col-span-2">
               Sebelum menyetujui: tambahkan <b>{domain || o.requested_domain}</b> sebagai Custom Domain di proyek Cloudflare Pages (dan DNS-nya). Aplikasi otomatis menampilkan undangan saat
               domain itu dibuka.
             </p>
@@ -208,7 +208,7 @@ const SettingsForm: React.FC = () => {
       </div>
       <div className="flex items-center gap-4">
         <div className="w-24 h-24 rounded-xl border border-[#F0E7E9] bg-neutral-50 flex items-center justify-center overflow-hidden">
-          {s.qris_image_url ? <img src={s.qris_image_url} alt="QRIS" className="w-full h-full object-contain" /> : <span className="text-[10px] text-[#777078]">QRIS</span>}
+          {s.qris_image_url ? <img src={s.qris_image_url} alt="QRIS" className="w-full h-full object-contain" /> : <span className="text-[10px] text-[#5B5560]">QRIS</span>}
         </div>
         <label className="px-3 py-2 rounded-lg bg-[#FFF5F7] text-[#A95570] text-xs font-semibold cursor-pointer flex items-center gap-1.5">
           {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />} Unggah gambar QRIS
@@ -236,7 +236,7 @@ const SettingsForm: React.FC = () => {
         <button onClick={save} disabled={busy} className="px-4 py-2.5 rounded-xl bg-[#A95570] text-white text-xs font-bold flex items-center gap-1.5 disabled:opacity-60">
           {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />} Simpan Pengaturan
         </button>
-        {msg && <span className="text-xs text-[#777078]">{msg}</span>}
+        {msg && <span className="text-xs text-[#5B5560]">{msg}</span>}
       </div>
     </div>
   );
@@ -272,7 +272,7 @@ export const AdminInvitationOrders: React.FC = () => {
             <button
               key={k}
               onClick={() => setFilter(k)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold ${filter === k ? 'bg-[#29252A] text-white' : 'bg-neutral-100 text-[#777078]'}`}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold ${filter === k ? 'bg-[#29252A] text-white' : 'bg-neutral-100 text-[#5B5560]'}`}
             >
               {k === 'pending' ? 'Menunggu' : k === 'approved' ? 'Disetujui' : k === 'rejected' ? 'Ditolak' : 'Semua'}
             </button>
@@ -283,7 +283,7 @@ export const AdminInvitationOrders: React.FC = () => {
         </button>
       </div>
       {err && <p className="text-xs text-rose-600">{err}</p>}
-      {!loading && orders.length === 0 && <p className="text-xs text-[#777078] text-center py-10">Tidak ada pesanan.</p>}
+      {!loading && orders.length === 0 && <p className="text-xs text-[#5B5560] text-center py-10">Tidak ada pesanan.</p>}
       <div className="space-y-3">
         {orders.map((o) => (
           <OrderRow key={o.id} order={o} onDone={load} />

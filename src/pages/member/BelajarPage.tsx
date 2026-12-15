@@ -95,7 +95,7 @@ export const BelajarPage: React.FC = () => {
             <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#29252A]">
               Perpustakaan & Video Kajian Pranikah
             </h1>
-            <p className="text-xs sm:text-sm text-[#777078]">
+            <p className="text-xs sm:text-sm text-[#5B5560]">
               Bekali dirimu dengan kurikulum 15 bab ilmu pernikahan dan kajian video bersama pakar keluarga islami.
             </p>
           </div>
@@ -135,7 +135,7 @@ export const BelajarPage: React.FC = () => {
           className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
             activeTab === 'book'
               ? 'bg-[#A95570] text-white shadow-xs'
-              : 'text-[#777078] hover:bg-[#FFF5F7]'
+              : 'text-[#5B5560] hover:bg-[#FFF5F7]'
           }`}
         >
           <BookOpen className="w-4 h-4" />
@@ -147,7 +147,7 @@ export const BelajarPage: React.FC = () => {
           className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
             activeTab === 'video'
               ? 'bg-[#A95570] text-white shadow-xs'
-              : 'text-[#777078] hover:bg-[#FFF5F7]'
+              : 'text-[#5B5560] hover:bg-[#FFF5F7]'
           }`}
         >
           <PlayCircle className="w-4 h-4" />
@@ -178,7 +178,7 @@ export const BelajarPage: React.FC = () => {
                       Bab {chap.number}
                     </span>
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] text-[#777078] flex items-center gap-1">
+                      <span className="text-[11px] text-[#5B5560] flex items-center gap-1">
                         <Clock className="w-3 h-3 text-[#A95570]" /> {chap.readTime}
                       </span>
                       {isLocked ? (
@@ -196,7 +196,7 @@ export const BelajarPage: React.FC = () => {
                   <h3 className="font-serif-editorial text-base font-bold text-[#29252A] group-hover:text-[#A95570] transition">
                     {chap.title}
                   </h3>
-                  <p className="text-xs text-[#777078] leading-relaxed line-clamp-2">
+                  <p className="text-xs text-[#5B5560] leading-relaxed line-clamp-2">
                     {chap.subtitle}
                   </p>
                 </div>
@@ -277,13 +277,13 @@ export const BelajarPage: React.FC = () => {
                     </button>
                   </div>
 
-                  <p className="text-xs text-[#777078] leading-relaxed">
+                  <p className="text-xs text-[#5B5560] leading-relaxed">
                     {activeVideo.description}
                   </p>
 
                   <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
                     <span className="text-xs font-bold text-[#29252A] block">Poin-poin Kunci Kajian:</span>
-                    <ul className="space-y-1.5 text-xs text-[#777078]">
+                    <ul className="space-y-1.5 text-xs text-[#5B5560]">
                       {activeVideo.keyPoints.map((pt, i) => (
                         <li key={i} className="flex items-center gap-2">
                           <Check className="w-3.5 h-3.5 text-[#A95570]" />
@@ -322,7 +322,7 @@ export const BelajarPage: React.FC = () => {
                     </div>
                     <div className="flex-1 space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] text-[#777078]">{vid.duration}</span>
+                        <span className="text-[10px] text-[#5B5560]">{vid.duration}</span>
                         {isWatched && (
                           <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">
                             Selesai
@@ -332,7 +332,7 @@ export const BelajarPage: React.FC = () => {
                       <h4 className="font-bold text-xs text-[#29252A] line-clamp-2">
                         {vid.title}
                       </h4>
-                      <p className="text-[10px] text-[#777078]">{vid.instructor}</p>
+                      <p className="text-[10px] text-[#5B5560]">{vid.instructor}</p>
                     </div>
                   </div>
                 );
@@ -366,21 +366,21 @@ export const BelajarPage: React.FC = () => {
                 <div className="flex bg-black/5 dark:bg-white/10 p-1 rounded-xl gap-1">
                   <button
                     onClick={() => setReaderTheme('light')}
-                    className={`p-1.5 rounded-lg text-xs ${readerTheme === 'light' ? 'bg-white text-[#29252A] shadow-xs' : 'text-[#777078]'}`}
+                    className={`p-1.5 rounded-lg text-xs ${readerTheme === 'light' ? 'bg-white text-[#29252A] shadow-xs' : 'text-[#5B5560]'}`}
                     title="Mode Terang"
                   >
                     <Sun className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => setReaderTheme('sepia')}
-                    className={`p-1.5 rounded-lg text-xs ${readerTheme === 'sepia' ? 'bg-[#5F4B32] text-white shadow-xs' : 'text-[#777078]'}`}
+                    className={`p-1.5 rounded-lg text-xs ${readerTheme === 'sepia' ? 'bg-[#5F4B32] text-white shadow-xs' : 'text-[#5B5560]'}`}
                     title="Mode Sepia (Nyaman untuk Mata)"
                   >
                     <Coffee className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={() => setReaderTheme('dark')}
-                    className={`p-1.5 rounded-lg text-xs ${readerTheme === 'dark' ? 'bg-neutral-800 text-white shadow-xs' : 'text-[#777078]'}`}
+                    className={`p-1.5 rounded-lg text-xs ${readerTheme === 'dark' ? 'bg-neutral-800 text-white shadow-xs' : 'text-[#5B5560]'}`}
                     title="Mode Gelap"
                   >
                     <Moon className="w-3.5 h-3.5" />

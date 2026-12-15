@@ -101,7 +101,7 @@ export const ProfilePage: React.FC = () => {
     return (
       <div className="py-20 text-center space-y-3">
         <div className="w-10 h-10 border-3 border-[#F7E6EA] border-t-[#A95570] rounded-full animate-spin mx-auto" />
-        <p className="text-xs text-[#777078]">Memuat profil anggota...</p>
+        <p className="text-xs text-[#5B5560]">Memuat profil anggota...</p>
       </div>
     );
   }
@@ -116,7 +116,7 @@ export const ProfilePage: React.FC = () => {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <Link
         to="/dashboard"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#777078] hover:text-[#A95570] transition"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B5560] hover:text-[#A95570] transition"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Kembali ke Linimasa Feed</span>
@@ -158,7 +158,7 @@ export const ProfilePage: React.FC = () => {
                     {profile.gender === 'female' ? 'Akhwat' : 'Ikhwan'}
                   </span>
                 </div>
-                <p className="text-xs text-[#777078] flex items-center gap-1">
+                <p className="text-xs text-[#5B5560] flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5 text-[#A95570]" />
                   <span>{profile.city}, {profile.province}</span>
                 </p>
@@ -207,7 +207,7 @@ export const ProfilePage: React.FC = () => {
           {/* Demographic Attribute Highlights */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-[#F0E7E9] py-4 text-xs">
             <div className="space-y-1">
-              <span className="text-[#777078] block">Profesi Saat Ini:</span>
+              <span className="text-[#5B5560] block">Profesi Saat Ini:</span>
               <p className="font-bold text-[#29252A] flex items-center gap-1.5">
                 <Briefcase className="w-3.5 h-3.5 text-[#A95570]" />
                 {profile.occupation || 'Profesional'}
@@ -215,7 +215,7 @@ export const ProfilePage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <span className="text-[#777078] block">Pendidikan Terakhir:</span>
+              <span className="text-[#5B5560] block">Pendidikan Terakhir:</span>
               <p className="font-bold text-[#29252A] flex items-center gap-1.5">
                 <GraduationCap className="w-3.5 h-3.5 text-[#A95570]" />
                 {profile.education || 'S1'}
@@ -223,7 +223,7 @@ export const ProfilePage: React.FC = () => {
             </div>
 
             <div className="space-y-1">
-              <span className="text-[#777078] block">Usia & Tahun Lahir:</span>
+              <span className="text-[#5B5560] block">Usia & Tahun Lahir:</span>
               <p className="font-bold text-[#29252A] flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-[#A95570]" />
                 {2026 - profile.birth_year} Tahun ({profile.birth_year})
@@ -243,7 +243,7 @@ export const ProfilePage: React.FC = () => {
           </div>
 
           {/* Syar'i Privacy Policy Notice */}
-          <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 text-xs text-[#777078] flex items-start gap-2.5">
+          <div className="p-3.5 rounded-2xl bg-neutral-50 border border-neutral-200 text-xs text-[#5B5560] flex items-start gap-2.5">
             <ShieldCheck className="w-4 h-4 text-[#A95570] shrink-0 mt-0.5" />
             <p className="text-[11px] leading-relaxed">
               <strong className="text-[#29252A]">Prinsip Kerahasiaan Data:</strong> Kontak wali nasab, alamat lengkap, dan detail fisik mendalam hanya dibuka secara resmi setelah kedua pihak saling menyetujui pengajuan taaruf untuk melanjutkan ke tahap nadzor.

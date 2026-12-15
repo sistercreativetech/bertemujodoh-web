@@ -20,6 +20,7 @@ import {
   Wand2,
 } from 'lucide-react';
 import { THEMES, THEME_CATEGORIES } from '@/lib/themes';
+import { SakuraPhoneMockup } from '@/components/invitation/SakuraPhoneMockup';
 import { DEFAULT_PAYMENT_SETTINGS, formatRupiah, getPaymentSettings, SITE_HOST, type PaymentSettings } from '@/services/orderService';
 
 const FEATURES = [
@@ -52,30 +53,37 @@ export const UndanganCatalogPage: React.FC = () => {
 
   return (
     <div className="space-y-20 pb-20">
-      {/* HERO */}
-      <section className="bg-gradient-to-b from-[#FFF5F7] to-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-10 text-center space-y-5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7E6EA] text-[#A95570] text-xs font-semibold">
-            <Sparkles className="w-3.5 h-3.5" /> Undangan Digital Builder
+      {/* HERO + MOCKUP */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#FFF5F7] via-[#FFFAFB] to-white">
+        <div className="absolute -top-32 -right-24 w-[420px] h-[420px] rounded-full bg-[#F7E6EA] blur-3xl opacity-70 pointer-events-none" />
+        <div className="relative max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-16 md:pb-20 grid md:grid-cols-2 gap-10 md:gap-8 items-center">
+          <div className="text-center md:text-left space-y-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#F0D5DC] text-sm font-semibold text-[#A95570] shadow-sm">
+              <Sparkles className="w-4 h-4" /> Undangan Digital
+            </div>
+            <h1 className="font-serif-editorial text-[2.35rem] leading-[1.15] sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-[#29252A]">
+              Undangan pernikahan digital yang <span className="italic text-[#A95570]">kamu banget</span>
+            </h1>
+            <p className="text-lg sm:text-xl text-[#4A444D] leading-relaxed max-w-xl mx-auto md:mx-0">
+              Coba gratis tanpa daftar: pilih tema dan isi datamu sendiri. Cukup <b className="text-[#29252A]">{formatRupiah(settings.invitation_price)}</b> sekali bayar, bebas custom, dan bisa dipakai berkali-kali.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+              <Link
+                to="/undangan-builder"
+                className="px-7 py-4 rounded-2xl bg-[#A95570] text-white font-bold text-base hover:bg-[#92435b] shadow-lg shadow-[#A95570]/30 transition hover:-translate-y-0.5 text-center"
+              >
+                Coba Demo Gratis
+              </Link>
+              <a
+                href="#tema"
+                className="px-7 py-4 rounded-2xl bg-white border-2 border-[#EBD9DE] text-[#29252A] font-bold text-base hover:border-[#A95570] hover:text-[#A95570] transition text-center"
+              >
+                Lihat {THEMES.length} Tema
+              </a>
+            </div>
+            <p className="text-sm text-[#5B5560]">Tanpa akun · Bayar hanya saat ingin menerbitkan</p>
           </div>
-          <h1 className="font-serif-editorial text-4xl sm:text-5xl font-bold text-[#29252A] leading-tight">
-            Undangan Pernikahan Digital
-            <br />
-            <span className="text-[#A95570]">yang Benar-Benar Kamu Banget</span>
-          </h1>
-          <p className="text-sm sm:text-base text-[#777078] max-w-2xl mx-auto leading-relaxed">
-            Coba demo gratis tanpa daftar: pilih tema dan isi datamu sendiri. Buat undangan digital sendiri cukup{' '}
-            <b>{formatRupiah(settings.invitation_price)}</b>, bebas custom, dan bisa dipakai berkali-kali untuk berbagai acara.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3 pt-2">
-            <Link to="/undangan-builder" className="px-6 py-3 rounded-xl bg-[#A95570] text-white text-sm font-bold hover:bg-[#92435b] shadow-lg shadow-[#A95570]/25">
-              Coba Demo Gratis
-            </Link>
-            <a href="#tema" className="px-6 py-3 rounded-xl bg-white border border-[#F0E7E9] text-sm font-bold text-[#29252A] hover:bg-[#FFF5F7]">
-              Lihat Tema
-            </a>
-          </div>
-          <p className="text-[11px] text-[#777078]">Demo gratis tanpa akun · Bayar hanya saat ingin menerbitkan</p>
+          <SakuraPhoneMockup />
         </div>
       </section>
 
@@ -83,14 +91,14 @@ export const UndanganCatalogPage: React.FC = () => {
       <section id="tema" className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6 scroll-mt-24">
         <div className="text-center space-y-2">
           <h2 className="font-serif-editorial text-3xl font-bold text-[#29252A]">Pilih Tema Favoritmu</h2>
-          <p className="text-sm text-[#777078]">Klik “Lihat Contoh” untuk mencoba undangan langsung di layar.</p>
+          <p className="text-sm text-[#5B5560]">Klik “Lihat Contoh” untuk mencoba undangan langsung di layar.</p>
         </div>
         <div className="flex justify-center gap-2 flex-wrap">
           {THEME_CATEGORIES.map((k) => (
             <button
               key={k}
               onClick={() => setCat(k)}
-              className={`px-4 py-1.5 rounded-full text-xs font-semibold transition ${cat === k ? 'bg-[#29252A] text-white' : 'bg-neutral-100 text-[#777078] hover:bg-neutral-200'}`}
+              className={`px-4 py-2 rounded-full text-sm font-semibold transition ${cat === k ? 'bg-[#29252A] text-white' : 'bg-white border border-[#EBD9DE] text-[#4A444D] hover:border-[#A95570]'}`}
             >
               {k}
             </button>
@@ -101,19 +109,19 @@ export const UndanganCatalogPage: React.FC = () => {
             <div key={t.id} className="rounded-3xl overflow-hidden border border-[#F0E7E9] bg-white hover:shadow-xl transition group">
               <div className="aspect-[3/4] relative flex flex-col items-center justify-center text-center p-4 text-white" style={{ background: `linear-gradient(160deg, ${t.colors.coverFrom}, ${t.colors.coverTo})` }}>
                 <span className="text-4xl mb-3 group-hover:scale-110 transition">{t.emoji}</span>
-                <p className="text-[9px] uppercase tracking-[0.3em] opacity-80">The Wedding of</p>
+                <p className="text-[10px] uppercase tracking-[0.3em] opacity-80">The Wedding of</p>
                 <p className="text-2xl" style={{ fontFamily: t.font === 'script' ? "'Great Vibes', cursive" : t.font === 'display' ? "'Bebas Neue', sans-serif" : t.font === 'playful' ? "'Fredoka', sans-serif" : t.font === 'mono' ? "'Courier Prime', monospace" : "'Cormorant Garamond', serif" }}>
                   Alif & Nisa
                 </p>
-                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/20 backdrop-blur text-[9px] font-semibold">{t.category}</span>
+                <span className="absolute top-3 left-3 px-2 py-0.5 rounded-full bg-white/20 backdrop-blur text-[10px] font-semibold">{t.category}</span>
               </div>
               <div className="p-3.5 space-y-2">
-                <p className="text-sm font-bold text-[#29252A]">{t.name}</p>
-                <p className="text-[11px] text-[#777078] line-clamp-2 min-h-[2.5em]">{t.desc}</p>
+                <p className="text-base font-bold text-[#29252A]">{t.name}</p>
+                <p className="text-sm text-[#5B5560] line-clamp-2 min-h-[2.5em]">{t.desc}</p>
                 <Link
                   to={`/undangan/contoh/${t.id}`}
                   target="_blank"
-                  className="w-full py-2 rounded-xl border border-[#F0E7E9] text-[11px] font-semibold text-[#A95570] hover:bg-[#FFF5F7] flex items-center justify-center gap-1"
+                  className="w-full py-2 rounded-xl border border-[#F0E7E9] text-sm font-bold text-[#A95570] hover:bg-[#FFF5F7] flex items-center justify-center gap-1"
                 >
                   <Eye className="w-3.5 h-3.5" /> Lihat Contoh
                 </Link>
@@ -127,7 +135,7 @@ export const UndanganCatalogPage: React.FC = () => {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="text-center space-y-2">
           <h2 className="font-serif-editorial text-3xl font-bold text-[#29252A]">Semua yang Kamu Butuhkan</h2>
-          <p className="text-sm text-[#777078]">Fitur lengkap, kamu bebas pilih mana yang ditampilkan.</p>
+          <p className="text-sm text-[#5B5560]">Fitur lengkap, kamu bebas pilih mana yang ditampilkan.</p>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {FEATURES.map(({ icon: Icon, title, text }) => (
@@ -137,7 +145,7 @@ export const UndanganCatalogPage: React.FC = () => {
               </div>
               <div>
                 <p className="text-sm font-bold text-[#29252A]">{title}</p>
-                <p className="text-xs text-[#777078] leading-relaxed mt-0.5">{text}</p>
+                <p className="text-sm text-[#5B5560] leading-relaxed mt-0.5">{text}</p>
               </div>
             </div>
           ))}
@@ -148,15 +156,15 @@ export const UndanganCatalogPage: React.FC = () => {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="text-center space-y-2">
           <h2 className="font-serif-editorial text-3xl font-bold text-[#29252A]">Harga Transparan</h2>
-          <p className="text-sm text-[#777078]">Tanpa langganan. Bayar sekali, undangan aktif selamanya dan bisa dipakai ulang.</p>
+          <p className="text-sm text-[#5B5560]">Tanpa langganan. Bayar sekali, undangan aktif selamanya dan bisa dipakai ulang.</p>
         </div>
         <div className="grid md:grid-cols-2 gap-5">
           <div className="p-7 rounded-3xl border-2 border-[#A95570] bg-white space-y-4 relative">
-            <span className="absolute -top-3 left-7 px-3 py-0.5 rounded-full bg-[#A95570] text-white text-[10px] font-bold">Paling Populer</span>
+            <span className="absolute -top-3 left-7 px-3 py-0.5 rounded-full bg-[#A95570] text-white text-[11px] font-bold">Paling Populer</span>
             <p className="text-sm font-bold text-[#29252A]">Buat Undangan Sendiri</p>
             <p className="text-4xl font-bold text-[#A95570]">{formatRupiah(settings.invitation_price)}</p>
-            <p className="text-xs text-[#777078]">sekali bayar · bebas custom · bisa dipakai berkali-kali</p>
-            <ul className="space-y-2 text-xs text-[#29252A]">
+            <p className="text-sm text-[#5B5560]">sekali bayar · bebas custom · bisa dipakai berkali-kali</p>
+            <ul className="space-y-2.5 text-sm text-[#29252A]">
               {[
                 'Semua tema & fitur, bebas custom',
                 `Link ${SITE_HOST}/undangan/nama`,
@@ -169,7 +177,7 @@ export const UndanganCatalogPage: React.FC = () => {
                   <BadgeCheck className="w-4 h-4 text-[#A95570] shrink-0" /> {x}
                 </li>
               ))}
-              <li className="flex gap-2 text-[#777078]">
+              <li className="flex gap-2 text-[#5B5560]">
                 <Globe className="w-4 h-4 shrink-0" /> Subdomain +{formatRupiah(settings.subdomain_price)} · domain sendiri (.com/.id) +
                 {formatRupiah(settings.custom_domain_price)}
               </li>
@@ -184,8 +192,8 @@ export const UndanganCatalogPage: React.FC = () => {
               {formatRupiah(settings.reseller_price)}
               <span className="text-sm font-normal opacity-70"> sekali bayar</span>
             </p>
-            <p className="text-xs opacity-70">jual undangan dengan brand sendiri, keuntungan berkali lipat</p>
-            <ul className="space-y-2 text-xs">
+            <p className="text-sm opacity-70">jual undangan dengan brand sendiri, keuntungan berkali lipat</p>
+            <ul className="space-y-2.5 text-sm">
               {[
                 `${settings.reseller_free_quota} undangan pertama gratis (domain dari web)`,
                 `Selanjutnya ${formatRupiah(settings.reseller_invitation_price)} per undangan`,
@@ -203,7 +211,7 @@ export const UndanganCatalogPage: React.FC = () => {
             </Link>
           </div>
         </div>
-        <p className="text-center text-xs text-[#777078]">
+        <p className="text-center text-sm text-[#5B5560]">
           Ingin desain custom sesuai request? <Link to="/reseller#kontak" className="font-semibold text-[#A95570] underline">Hubungi admin</Link>.
         </p>
       </section>
@@ -212,7 +220,7 @@ export const UndanganCatalogPage: React.FC = () => {
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="rounded-[2rem] p-8 sm:p-12 bg-gradient-to-br from-[#A95570] via-[#8E3F5B] to-[#29252A] text-white grid md:grid-cols-5 gap-8 items-center">
           <div className="md:col-span-3 space-y-4">
-            <p className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
+            <p className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-sm font-semibold">
               <Store className="w-3.5 h-3.5" /> Peluang Usaha
             </p>
             <h2 className="font-serif-editorial text-3xl sm:text-4xl font-bold leading-tight">Masih jual undangan digital secara affiliate?</h2>
@@ -234,7 +242,7 @@ export const UndanganCatalogPage: React.FC = () => {
             ].map(([a, b]) => (
               <div key={b} className="p-4 rounded-2xl bg-white/10 border border-white/15">
                 <p className="text-2xl font-bold">{a}</p>
-                <p className="text-[11px] opacity-80">{b}</p>
+                <p className="text-xs opacity-80">{b}</p>
               </div>
             ))}
           </div>

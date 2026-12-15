@@ -15,7 +15,7 @@ const FullScreenMessage: React.FC<{ icon: React.ReactNode; title: string; text: 
     <div className="max-w-sm text-center space-y-3">
       <div className="w-14 h-14 mx-auto rounded-full bg-white border border-[#F7E6EA] flex items-center justify-center text-[#A95570]">{icon}</div>
       <h1 className="font-serif-editorial text-2xl font-bold text-[#29252A]">{title}</h1>
-      <p className="text-sm text-[#777078]">{text}</p>
+      <p className="text-sm text-[#5B5560]">{text}</p>
       <Link to="/undangan" className="inline-block text-xs font-semibold text-[#A95570] underline pt-2">
         Buat undangan digitalmu sendiri
       </Link>

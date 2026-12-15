@@ -99,7 +99,7 @@ export const ResellerPage: React.FC = () => {
     <div className="pb-20">
       <section className="bg-[#29252A] text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 text-center space-y-5">
-          <p className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold">
+          <p className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-sm font-semibold">
             <Store className="w-3.5 h-3.5" /> Undangan Builder untuk Reseller
           </p>
           <h1 className="font-serif-editorial text-4xl sm:text-5xl font-bold leading-tight">
@@ -107,7 +107,7 @@ export const ResellerPage: React.FC = () => {
             <br />
             secara affiliate?
           </h1>
-          <p className="text-sm sm:text-base opacity-85 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-base sm:text-lg opacity-85 max-w-2xl mx-auto leading-relaxed">
             Dengan Undangan Builder kamu bisa <b>punya brand sendiri</b> dan <b>jual berkali-kali</b>. Cukup bayar{' '}
             <b>{formatRupiah(settings.reseller_price)} sekali</b>, dapat <b>{settings.reseller_free_quota} undangan gratis</b>, setelah itu hanya{' '}
             <b>{formatRupiah(settings.reseller_invitation_price)} per undangan</b>. Jual dengan hargamu sendiri, keuntungan berkali lipat.
@@ -137,7 +137,7 @@ export const ResellerPage: React.FC = () => {
               </li>
             ))}
           </ul>
-          <div className="p-5 rounded-2xl bg-[#FFF5F7] border border-[#F7E6EA] text-xs text-[#29252A] space-y-1">
+          <div className="p-5 rounded-2xl bg-[#FFF5F7] border border-[#F7E6EA] text-sm text-[#29252A] space-y-1">
             <p className="font-bold">Simulasi sederhana (jual Rp 150.000 per undangan)</p>
             <p>
               20 undangan × Rp 150.000 = <b>{formatRupiah(20 * 150000)}</b>. Modal: paket {formatRupiah(settings.reseller_price)} +{' '}
@@ -153,7 +153,7 @@ export const ResellerPage: React.FC = () => {
               </b>
               .
             </p>
-            <p className="text-[#777078]">Hasil nyata tergantung harga jual & jumlah klienmu.</p>
+            <p className="text-[#5B5560]">Hasil nyata tergantung harga jual & jumlah klienmu.</p>
           </div>
         </div>
         <div className="space-y-4">
@@ -163,7 +163,7 @@ export const ResellerPage: React.FC = () => {
               <span className="w-8 h-8 shrink-0 rounded-full bg-[#A95570] text-white text-sm font-bold flex items-center justify-center">{i + 1}</span>
               <div>
                 <p className="text-sm font-bold text-[#29252A]">{t}</p>
-                <p className="text-xs text-[#777078]">{d}</p>
+                <p className="text-sm text-[#5B5560]">{d}</p>
               </div>
             </div>
           ))}
@@ -175,7 +175,7 @@ export const ResellerPage: React.FC = () => {
           <h2 className="font-serif-editorial text-2xl font-bold text-[#29252A]">Aktifkan Paket Reseller</h2>
 
           {!user ? (
-            <div className="text-sm text-[#777078] space-y-3">
+            <div className="text-sm text-[#5B5560] space-y-3">
               <p>Masuk atau daftar akun terlebih dahulu untuk mengaktifkan paket reseller.</p>
               <div className="flex gap-2">
                 <Link to="/login" className="px-5 py-2.5 rounded-xl bg-[#A95570] text-white text-sm font-bold">
@@ -189,7 +189,7 @@ export const ResellerPage: React.FC = () => {
           ) : (
             <form onSubmit={submit} className="space-y-4">
               {active && (
-                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2">
+                <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-sm text-emerald-900 flex items-start gap-2">
                   <Check className="w-4 h-4 shrink-0" />
                   <span>
                     Paket reseller <b>aktif</b>.{' '}
@@ -200,7 +200,7 @@ export const ResellerPage: React.FC = () => {
                 </div>
               )}
               {pending && (
-                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+                <div className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900 flex items-start gap-2">
                   <Clock className="w-4 h-4 shrink-0" /> Pengajuan {new Date(pending.created_at).toLocaleDateString('id-ID')} sedang ditinjau admin.
                 </div>
               )}
@@ -212,7 +212,7 @@ export const ResellerPage: React.FC = () => {
                   <input value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} placeholder="Website / link Instagram" className={input} />
                 </div>
                 {(brand || active) && (
-                  <button type="button" onClick={saveBrandOnly} disabled={busy} className="text-xs font-semibold text-[#A95570] underline">
+                  <button type="button" onClick={saveBrandOnly} disabled={busy} className="text-sm font-semibold text-[#A95570] underline">
                     Simpan brand saja
                   </button>
                 )}
@@ -221,7 +221,7 @@ export const ResellerPage: React.FC = () => {
               {!pending && !active && (
                 <>
                   <div className="p-4 rounded-2xl bg-[#FFF5F7] flex items-center justify-between">
-                    <span className="text-xs text-[#777078]">Paket reseller · sekali bayar, aktif selamanya</span>
+                    <span className="text-sm text-[#5B5560]">Paket reseller · sekali bayar, aktif selamanya</span>
                     <span className="text-xl font-bold text-[#A95570]">{formatRupiah(settings.reseller_price)}</span>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -245,12 +245,12 @@ export const ResellerPage: React.FC = () => {
                     <div className="p-4 rounded-2xl border border-[#F0E7E9] text-sm">
                       {settings.account_number ? (
                         <>
-                          <p className="text-xs text-[#777078]">{settings.bank_name}</p>
+                          <p className="text-sm text-[#5B5560]">{settings.bank_name}</p>
                           <p className="font-mono font-bold text-lg">{settings.account_number}</p>
-                          <p className="text-xs text-[#777078]">a.n. {settings.account_holder}</p>
+                          <p className="text-sm text-[#5B5560]">a.n. {settings.account_holder}</p>
                         </>
                       ) : (
-                        <p className="text-xs text-amber-700">Rekening belum diatur admin. Hubungi admin untuk detail pembayaran.</p>
+                        <p className="text-sm text-amber-700">Rekening belum diatur admin. Hubungi admin untuk detail pembayaran.</p>
                       )}
                     </div>
                   ) : (
@@ -258,13 +258,13 @@ export const ResellerPage: React.FC = () => {
                       {settings.qris_image_url ? (
                         <img src={settings.qris_image_url} alt="QRIS" className="mx-auto w-52 h-52 object-contain" />
                       ) : (
-                        <p className="text-xs text-amber-700">QRIS belum tersedia. Gunakan transfer bank.</p>
+                        <p className="text-sm text-amber-700">QRIS belum tersedia. Gunakan transfer bank.</p>
                       )}
                     </div>
                   )}
                   <label className="block p-4 rounded-2xl border-2 border-dashed border-[#F0E7E9] text-center cursor-pointer">
                     <Upload className="w-5 h-5 mx-auto text-[#A95570]" />
-                    <span className="block text-xs font-semibold mt-1">{proof ? proof.name : 'Unggah bukti transfer (opsional)'}</span>
+                    <span className="block text-sm font-semibold mt-1">{proof ? proof.name : 'Unggah bukti transfer (opsional)'}</span>
                     <input type="file" accept="image/jpeg,image/png,image/webp,application/pdf" className="hidden" onChange={(e) => setProof(e.target.files?.[0] || null)} />
                   </label>
                   <button disabled={busy} className="w-full py-3.5 rounded-xl bg-[#A95570] text-white text-sm font-bold flex items-center justify-center gap-2 disabled:opacity-60">
@@ -272,12 +272,12 @@ export const ResellerPage: React.FC = () => {
                   </button>
                 </>
               )}
-              {msg && <p className={`text-xs p-3 rounded-xl ${msg.ok ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-700'}`}>{msg.text}</p>}
+              {msg && <p className={`text-sm p-3 rounded-xl ${msg.ok ? 'bg-emerald-50 text-emerald-800' : 'bg-rose-50 text-rose-700'}`}>{msg.text}</p>}
             </form>
           )}
         </div>
 
-        <div id="kontak" className="text-center mt-8 text-sm text-[#777078] scroll-mt-24">
+        <div id="kontak" className="text-center mt-8 text-sm text-[#5B5560] scroll-mt-24">
           Butuh undangan custom sesuai request atau punya pertanyaan?{' '}
           {waAdmin ? (
             <a

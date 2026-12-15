@@ -89,7 +89,7 @@ export const CvTaarufPage: React.FC = () => {
           <h1 className="font-serif-editorial text-2xl font-bold text-[#29252A]">
             Penyusun CV Taaruf Syar'i
           </h1>
-          <p className="text-xs text-[#777078]">
+          <p className="text-xs text-[#5B5560]">
             Lengkapi 7 bagian biodata diri. Data tersimpan otomatis dan siap diekspor menjadi lembar A4 PDF.
           </p>
         </div>
@@ -99,7 +99,7 @@ export const CvTaarufPage: React.FC = () => {
           <button
             type="button"
             onClick={handleLoadSample}
-            className="px-3.5 py-2 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#777078] hover:bg-neutral-50 transition flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#5B5560] hover:bg-neutral-50 transition flex items-center gap-1.5"
             title="Isi form dengan data contoh otomatis"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -113,7 +113,7 @@ export const CvTaarufPage: React.FC = () => {
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 viewMode === 'editor'
                   ? 'bg-[#A95570] text-white shadow-xs'
-                  : 'text-[#777078] hover:text-[#29252A]'
+                  : 'text-[#5B5560] hover:text-[#29252A]'
               }`}
             >
               Formulir
@@ -123,7 +123,7 @@ export const CvTaarufPage: React.FC = () => {
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                 viewMode === 'preview'
                   ? 'bg-[#A95570] text-white shadow-xs'
-                  : 'text-[#777078] hover:text-[#29252A]'
+                  : 'text-[#5B5560] hover:text-[#29252A]'
               }`}
             >
               Pratinjau A4
@@ -147,7 +147,7 @@ export const CvTaarufPage: React.FC = () => {
           {/* Step Navigation Sidebar (md: 4 cols) */}
           <div className="md:col-span-4 space-y-2">
             <div className="bg-white rounded-3xl border border-[#F0E7E9] p-4 space-y-1 shadow-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#777078] block px-3 py-1">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#5B5560] block px-3 py-1">
                 Tahapan Pengisian:
               </span>
               {SECTIONS.map((sec, idx) => {
@@ -528,7 +528,7 @@ export const CvTaarufPage: React.FC = () => {
                   <ShieldCheck className="w-5 h-5 text-[#A95570]" />
                   7. Kontak Wali Nasab (Kerahasiaan Terjaga)
                 </h3>
-                <p className="text-xs text-[#777078]">
+                <p className="text-xs text-[#5B5560]">
                   Nomor ini hanya dibuka ketika permohonan taaruf disetujui bersama untuk melanjutkan nadzor.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -574,7 +574,7 @@ export const CvTaarufPage: React.FC = () => {
                 type="button"
                 disabled={activeTab === 0}
                 onClick={() => setActiveTab(activeTab - 1)}
-                className="px-4 py-2 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#777078] hover:bg-neutral-50 disabled:opacity-30"
+                className="px-4 py-2 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#5B5560] hover:bg-neutral-50 disabled:opacity-30"
               >
                 Sebelumnya
               </button>
@@ -625,7 +625,7 @@ export const CvTaarufPage: React.FC = () => {
               <h2 className="font-serif-editorial text-2xl font-bold uppercase tracking-wider text-[#29252A]">
                 BIODATA & CURRICULUM VITAE TAARUF
               </h2>
-              <p className="text-[11px] text-[#777078] tracking-widest uppercase">
+              <p className="text-[11px] text-[#5B5560] tracking-widest uppercase">
                 bertemujodoh.my.id — Dokumen Resmi Ikhtiar Menuju Pernikahan
               </p>
             </div>
@@ -636,16 +636,16 @@ export const CvTaarufPage: React.FC = () => {
                 I. IDENTITAS PRIBADI & GAMBARAN FISIK
               </h3>
               <div className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-xs">
-                <div><span className="font-semibold text-[#777078]">Nama Lengkap:</span> {cvData.fullName}</div>
-                <div><span className="font-semibold text-[#777078]">Panggilan:</span> {cvData.nickname}</div>
-                <div><span className="font-semibold text-[#777078]">Jenis Kelamin:</span> {cvData.gender === 'female' ? 'Wanita (Akhwat)' : 'Pria (Ikhwan)'}</div>
-                <div><span className="font-semibold text-[#777078]">Tempat, Tgl Lahir:</span> {cvData.birthPlace}, {cvData.birthDate}</div>
-                <div><span className="font-semibold text-[#777078]">Status:</span> {cvData.maritalStatus}</div>
-                <div><span className="font-semibold text-[#777078]">Golongan Darah:</span> {cvData.bloodType}</div>
-                <div><span className="font-semibold text-[#777078]">Tinggi / Berat:</span> {cvData.height} cm / {cvData.weight} kg</div>
-                <div><span className="font-semibold text-[#777078]">Warna Kulit:</span> {cvData.skinColor}</div>
-                <div className="col-span-2"><span className="font-semibold text-[#777078]">Ciri Khas Fisik:</span> {cvData.distinctiveFeatures}</div>
-                <div className="col-span-2"><span className="font-semibold text-[#777078]">Domisili:</span> {cvData.address}</div>
+                <div><span className="font-semibold text-[#5B5560]">Nama Lengkap:</span> {cvData.fullName}</div>
+                <div><span className="font-semibold text-[#5B5560]">Panggilan:</span> {cvData.nickname}</div>
+                <div><span className="font-semibold text-[#5B5560]">Jenis Kelamin:</span> {cvData.gender === 'female' ? 'Wanita (Akhwat)' : 'Pria (Ikhwan)'}</div>
+                <div><span className="font-semibold text-[#5B5560]">Tempat, Tgl Lahir:</span> {cvData.birthPlace}, {cvData.birthDate}</div>
+                <div><span className="font-semibold text-[#5B5560]">Status:</span> {cvData.maritalStatus}</div>
+                <div><span className="font-semibold text-[#5B5560]">Golongan Darah:</span> {cvData.bloodType}</div>
+                <div><span className="font-semibold text-[#5B5560]">Tinggi / Berat:</span> {cvData.height} cm / {cvData.weight} kg</div>
+                <div><span className="font-semibold text-[#5B5560]">Warna Kulit:</span> {cvData.skinColor}</div>
+                <div className="col-span-2"><span className="font-semibold text-[#5B5560]">Ciri Khas Fisik:</span> {cvData.distinctiveFeatures}</div>
+                <div className="col-span-2"><span className="font-semibold text-[#5B5560]">Domisili:</span> {cvData.address}</div>
               </div>
             </div>
 
@@ -655,11 +655,11 @@ export const CvTaarufPage: React.FC = () => {
                 II. IBADAH, AGAMA & MANHAJ
               </h3>
               <div className="space-y-1 text-xs">
-                <div><span className="font-semibold text-[#777078]">Shalat Wajib:</span> {cvData.shalatFardhu}</div>
-                <div><span className="font-semibold text-[#777078]">Hafalan Al-Qur’an:</span> {cvData.hafalanQuran}</div>
-                <div><span className="font-semibold text-[#777078]">Kajian Rutin:</span> {cvData.kajianRutin}</div>
-                <div><span className="font-semibold text-[#777078]">Asatidz Panutan:</span> {cvData.asatidzFavorit}</div>
-                <div><span className="font-semibold text-[#777078]">Kebiasaan Merokok:</span> {cvData.smokingHabit}</div>
+                <div><span className="font-semibold text-[#5B5560]">Shalat Wajib:</span> {cvData.shalatFardhu}</div>
+                <div><span className="font-semibold text-[#5B5560]">Hafalan Al-Qur’an:</span> {cvData.hafalanQuran}</div>
+                <div><span className="font-semibold text-[#5B5560]">Kajian Rutin:</span> {cvData.kajianRutin}</div>
+                <div><span className="font-semibold text-[#5B5560]">Asatidz Panutan:</span> {cvData.asatidzFavorit}</div>
+                <div><span className="font-semibold text-[#5B5560]">Kebiasaan Merokok:</span> {cvData.smokingHabit}</div>
               </div>
             </div>
 
@@ -669,10 +669,10 @@ export const CvTaarufPage: React.FC = () => {
                 III. PENDIDIKAN & PEKERJAAN
               </h3>
               <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs">
-                <div><span className="font-semibold text-[#777078]">Pendidikan:</span> {cvData.lastEducation} - {cvData.major}</div>
-                <div><span className="font-semibold text-[#777078]">Pekerjaan:</span> {cvData.currentOccupation}</div>
-                <div><span className="font-semibold text-[#777078]">Rentang Penghasilan:</span> {cvData.monthlyIncomeRange}</div>
-                <div className="col-span-2"><span className="font-semibold text-[#777078]">Kesiapan Finansial:</span> {cvData.financialReadiness}</div>
+                <div><span className="font-semibold text-[#5B5560]">Pendidikan:</span> {cvData.lastEducation} - {cvData.major}</div>
+                <div><span className="font-semibold text-[#5B5560]">Pekerjaan:</span> {cvData.currentOccupation}</div>
+                <div><span className="font-semibold text-[#5B5560]">Rentang Penghasilan:</span> {cvData.monthlyIncomeRange}</div>
+                <div className="col-span-2"><span className="font-semibold text-[#5B5560]">Kesiapan Finansial:</span> {cvData.financialReadiness}</div>
               </div>
             </div>
 
@@ -683,16 +683,16 @@ export const CvTaarufPage: React.FC = () => {
               </h3>
               <div className="space-y-2 text-xs">
                 <div>
-                  <span className="font-semibold text-[#777078] block">Visi Rumah Tangga:</span>
+                  <span className="font-semibold text-[#5B5560] block">Visi Rumah Tangga:</span>
                   <p className="italic bg-neutral-50 p-2.5 rounded-lg border border-neutral-200">{cvData.marriageVision}</p>
                 </div>
                 <div>
-                  <span className="font-semibold text-[#777078] block">Misi Menuju Sakinah:</span>
+                  <span className="font-semibold text-[#5B5560] block">Misi Menuju Sakinah:</span>
                   <p className="whitespace-pre-line bg-neutral-50 p-2.5 rounded-lg border border-neutral-200">{cvData.marriageMission}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-4 pt-1">
-                  <div><span className="font-semibold text-[#777078]">Target Menikah:</span> {cvData.targetMarriageYear}</div>
-                  <div><span className="font-semibold text-[#777078]">Kesiapan Domisili:</span> {cvData.willingnessToRelocate}</div>
+                  <div><span className="font-semibold text-[#5B5560]">Target Menikah:</span> {cvData.targetMarriageYear}</div>
+                  <div><span className="font-semibold text-[#5B5560]">Kesiapan Domisili:</span> {cvData.willingnessToRelocate}</div>
                 </div>
               </div>
             </div>
@@ -703,8 +703,8 @@ export const CvTaarufPage: React.FC = () => {
                 V. KRITERIA CALON PASANGAN
               </h3>
               <div className="space-y-1 text-xs">
-                <div><span className="font-semibold text-[#777078]">Rentang Usia:</span> {cvData.criteriaAgeMin} - {cvData.criteriaAgeMax} Tahun</div>
-                <div><span className="font-semibold text-[#777078]">Sifat/Karakter yang Diharapkan:</span> {cvData.criteriaCharacter}</div>
+                <div><span className="font-semibold text-[#5B5560]">Rentang Usia:</span> {cvData.criteriaAgeMin} - {cvData.criteriaAgeMax} Tahun</div>
+                <div><span className="font-semibold text-[#5B5560]">Sifat/Karakter yang Diharapkan:</span> {cvData.criteriaCharacter}</div>
                 <div><span className="font-semibold text-rose-700">Deal-breakers (Kriteria Mutlak):</span> {cvData.criteriaDealBreakers}</div>
               </div>
             </div>
@@ -715,13 +715,13 @@ export const CvTaarufPage: React.FC = () => {
                 VI. KONTAK WALI NASAB
               </h3>
               <div className="grid grid-cols-2 gap-x-6 gap-y-1 text-xs">
-                <div><span className="font-semibold text-[#777078]">Nama Wali:</span> {cvData.waliName} ({cvData.waliRelation})</div>
-                <div><span className="font-semibold text-[#777078]">Kontak WhatsApp:</span> {cvData.waliPhone}</div>
+                <div><span className="font-semibold text-[#5B5560]">Nama Wali:</span> {cvData.waliName} ({cvData.waliRelation})</div>
+                <div><span className="font-semibold text-[#5B5560]">Kontak WhatsApp:</span> {cvData.waliPhone}</div>
               </div>
             </div>
 
             {/* Pernyataan Kebenaran Data */}
-            <div className="pt-4 border-t border-[#F0E7E9] text-[10px] text-[#777078] text-center italic">
+            <div className="pt-4 border-t border-[#F0E7E9] text-[10px] text-[#5B5560] text-center italic">
               "Dengan menyebut nama Allah Yang Maha Melihat, saya menyatakan bahwa seluruh keterangan di atas diisi dengan jujur dan sebenar-benarnya tanpa rekayasa demi menjaga keberkahan ikhtiar."
             </div>
           </div>

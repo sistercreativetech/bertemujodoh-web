@@ -33,7 +33,7 @@ export const SettingsPage: React.FC = () => {
         <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#29252A]">
           Pengaturan Akun & Status Membership
         </h1>
-        <p className="text-xs sm:text-sm text-[#777078]">
+        <p className="text-xs sm:text-sm text-[#5B5560]">
           Kelola privasi data profil taaruf, preferensi notifikasi, dan upgrade paket langganan.
         </p>
       </div>
@@ -48,7 +48,7 @@ export const SettingsPage: React.FC = () => {
             <h3 className="font-serif-editorial text-xl sm:text-2xl font-bold text-[#29252A]">
               {isFreeTrial ? 'Free Trial (7 Hari)' : MEMBERSHIP_PLANS[membership?.tier || 'free_trial'].name}
             </h3>
-            <p className="text-xs text-[#777078] flex items-center gap-1.5 pt-1">
+            <p className="text-xs text-[#5B5560] flex items-center gap-1.5 pt-1">
               <Clock className="w-3.5 h-3.5 text-[#A95570]" />
               Masa aktif tersisa <span className="font-bold text-[#A95570]">{daysLeft} Hari</span> (Hingga {membership?.expires_at ? new Date(membership.expires_at).toLocaleDateString('id-ID') : 'Aktif'})
             </p>
@@ -70,14 +70,14 @@ export const SettingsPage: React.FC = () => {
         {/* Permissions Matrix */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div className="p-3.5 rounded-2xl bg-[#FFF5F7] border border-[#F7E6EA] space-y-1">
-            <span className="text-[10px] text-[#777078] block">Pembuatan CV Taaruf:</span>
+            <span className="text-[10px] text-[#5B5560] block">Pembuatan CV Taaruf:</span>
             <span className="font-bold text-emerald-700 flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" /> Diizinkan
             </span>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-[#FFF5F7] border border-[#F7E6EA] space-y-1">
-            <span className="text-[10px] text-[#777078] block">Pengajuan Taaruf:</span>
+            <span className="text-[10px] text-[#5B5560] block">Pengajuan Taaruf:</span>
             {membership?.can_send_taaruf ? (
               <span className="font-bold text-emerald-700 flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Diizinkan (Lawan Jenis)
@@ -90,7 +90,7 @@ export const SettingsPage: React.FC = () => {
           </div>
 
           <div className="p-3.5 rounded-2xl bg-[#FFF5F7] border border-[#F7E6EA] space-y-1">
-            <span className="text-[10px] text-[#777078] block">Materi Ebook & Video:</span>
+            <span className="text-[10px] text-[#5B5560] block">Materi Ebook & Video:</span>
             {membership?.can_access_premium ? (
               <span className="font-bold text-emerald-700 flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" /> Bebas Akses Penuh
@@ -109,7 +109,7 @@ export const SettingsPage: React.FC = () => {
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#A95570]">
               Pilihan Paket Langganan:
             </h4>
-            <span className="text-[11px] text-[#777078]">Pilih untuk simulasi upgrade instan</span>
+            <span className="text-[11px] text-[#5B5560]">Pilih untuk simulasi upgrade instan</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -118,7 +118,7 @@ export const SettingsPage: React.FC = () => {
               <div className="space-y-2">
                 <span className="text-[10px] font-bold text-[#A95570] uppercase">1 Bulan (30 Hari)</span>
                 <div className="text-xl font-bold text-[#29252A]">Rp 19.000</div>
-                <p className="text-[11px] text-[#777078] leading-tight">
+                <p className="text-[11px] text-[#5B5560] leading-tight">
                   Kirim pengajuan taaruf, ekspor CV Taaruf PDF, dan buka seluruh materi e-book.
                 </p>
               </div>
@@ -142,7 +142,7 @@ export const SettingsPage: React.FC = () => {
                   <span className="text-[11px] text-gray-400 line-through block">Rp 114.000</span>
                   <div className="text-xl font-bold text-[#A95570]">Rp 89.000</div>
                 </div>
-                <p className="text-[11px] text-[#777078] leading-tight">
+                <p className="text-[11px] text-[#5B5560] leading-tight">
                   Prioritas kurasi CV taaruf, builder undangan digital, & wedding budget planner.
                 </p>
               </div>
@@ -166,7 +166,7 @@ export const SettingsPage: React.FC = () => {
                   <span className="text-[11px] text-gray-400 line-through block">Rp 228.000</span>
                   <div className="text-xl font-bold text-[#29252A]">Rp 149.000</div>
                 </div>
-                <p className="text-[11px] text-[#777078] leading-tight">
+                <p className="text-[11px] text-[#5B5560] leading-tight">
                   Pendampingan penuh sampai hari akad & walimah dengan konsultasi syar’i.
                 </p>
               </div>
@@ -200,7 +200,7 @@ export const SettingsPage: React.FC = () => {
             />
             <div>
               <span className="font-bold text-[#29252A] block">Publik (Standar Syar'i)</span>
-              <span className="text-[#777078]">Biodata teaser (usia, profesi, kota) ditampilkan di direktori publik dengan foto asli tetap terburamkan secara otomatis.</span>
+              <span className="text-[#5B5560]">Biodata teaser (usia, profesi, kota) ditampilkan di direktori publik dengan foto asli tetap terburamkan secara otomatis.</span>
             </div>
           </label>
 
@@ -214,7 +214,7 @@ export const SettingsPage: React.FC = () => {
             />
             <div>
               <span className="font-bold text-[#29252A] block">Sensor Ketat (Foto Hanya Terbuka Saat Nadzor)</span>
-              <span className="text-[#777078]">Foto profil hanya dapat diakses setelah pengajuan taaruf disetujui bersama wali nasab.</span>
+              <span className="text-[#5B5560]">Foto profil hanya dapat diakses setelah pengajuan taaruf disetujui bersama wali nasab.</span>
             </div>
           </label>
         </div>

@@ -115,15 +115,15 @@ export const MemberDirectoryPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-[#FFF5F7] to-white border border-[#F7E6EA] rounded-3xl p-6 sm:p-10 text-center space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7E6EA] text-[#A95570] text-xs font-semibold">
+      <div className="bg-gradient-to-r from-[#FFF5F7] to-white border border-[#F7E6EA] rounded-3xl p-7 sm:p-12 text-center space-y-4">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7E6EA] text-[#A95570] text-sm font-semibold">
           <Users className="w-3.5 h-3.5" />
-          <span>Katalog Teaser Anggota Taaruf</span>
+          <span>Member Taaruf</span>
         </div>
         <h1 className="font-serif-editorial text-3xl sm:text-4xl font-bold text-[#29252A]">
-          Jelajahi Profil Calon Pasangan
+          Kenali Member Taaruf
         </h1>
-        <p className="max-w-2xl mx-auto text-xs sm:text-sm text-[#777078] leading-relaxed">
+        <p className="max-w-2xl mx-auto text-base text-[#5B5560] leading-relaxed">
           Sesuai prinsip syariat Islam, foto asli dan data kontak personal diburamkan di ruang publik. Silakan masuk atau daftar akun untuk melihat biodata lengkap dan mengajukan taaruf.
         </p>
       </div>
@@ -134,24 +134,24 @@ export const MemberDirectoryPage: React.FC = () => {
         <div className="flex bg-[#FFF5F7] p-1 rounded-xl w-full sm:w-auto">
           <button
             onClick={() => setSelectedGender('all')}
-            className={`flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
-              selectedGender === 'all' ? 'bg-[#A95570] text-white shadow-xs' : 'text-[#777078] hover:text-[#29252A]'
+            className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-lg text-sm font-semibold transition ${
+              selectedGender === 'all' ? 'bg-[#A95570] text-white shadow-xs' : 'text-[#5B5560] hover:text-[#29252A]'
             }`}
           >
             Semua ({profiles.length})
           </button>
           <button
             onClick={() => setSelectedGender('female')}
-            className={`flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
-              selectedGender === 'female' ? 'bg-[#A95570] text-white shadow-xs' : 'text-[#777078] hover:text-[#29252A]'
+            className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-lg text-sm font-semibold transition ${
+              selectedGender === 'female' ? 'bg-[#A95570] text-white shadow-xs' : 'text-[#5B5560] hover:text-[#29252A]'
             }`}
           >
             Akhwat (Wanita)
           </button>
           <button
             onClick={() => setSelectedGender('male')}
-            className={`flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-semibold transition ${
-              selectedGender === 'male' ? 'bg-[#A95570] text-white shadow-xs' : 'text-[#777078] hover:text-[#29252A]'
+            className={`flex-1 sm:flex-initial px-4 py-2.5 rounded-lg text-sm font-semibold transition ${
+              selectedGender === 'male' ? 'bg-[#A95570] text-white shadow-xs' : 'text-[#5B5560] hover:text-[#29252A]'
             }`}
           >
             Ikhwan (Pria)
@@ -160,13 +160,13 @@ export const MemberDirectoryPage: React.FC = () => {
 
         {/* City Search */}
         <div className="relative w-full sm:w-64">
-          <Search className="w-4 h-4 text-[#777078] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#5B5560] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchCity}
             onChange={(e) => setSearchCity(e.target.value)}
             placeholder="Cari kota domisili..."
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-[#F0E7E9] text-xs focus:outline-none focus:border-[#A95570] focus:ring-1 focus:ring-[#A95570]"
+            className="w-full pl-9 pr-3 py-3 rounded-xl border border-[#F0E7E9] text-sm focus:outline-none focus:border-[#A95570] focus:ring-1 focus:ring-[#A95570]"
           />
         </div>
       </div>
@@ -189,7 +189,7 @@ export const MemberDirectoryPage: React.FC = () => {
                   <div className="w-full h-full backdrop-blur-md flex items-center justify-center bg-white/40">
                     <Lock className="w-5 h-5 text-[#A95570]" />
                   </div>
-                  <span className="absolute bottom-1 text-[9px] font-bold text-[#A95570] uppercase">
+                  <span className="absolute bottom-1 text-[10px] font-bold text-[#A95570] uppercase">
                     Privasi
                   </span>
                 </div>
@@ -197,20 +197,20 @@ export const MemberDirectoryPage: React.FC = () => {
                 <div className="space-y-1 flex-1">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                      className={`text-[11px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                         isFemale ? 'bg-[#FFF0F3] text-[#A95570]' : 'bg-blue-50 text-blue-700'
                       }`}
                     >
                       {isFemale ? 'Akhwat' : 'Ikhwan'}
                     </span>
-                    <span className="text-xs font-semibold text-[#29252A]">
+                    <span className="text-sm font-semibold text-[#29252A]">
                       {age} Tahun
                     </span>
                   </div>
-                  <h3 className="font-bold text-sm text-[#29252A] line-clamp-1">
+                  <h3 className="font-bold text-base text-[#29252A] line-clamp-1">
                     {item.occupation || 'Profesional Muslim'}
                   </h3>
-                  <div className="flex items-center gap-1 text-xs text-[#777078]">
+                  <div className="flex items-center gap-1 text-sm text-[#5B5560]">
                     <MapPin className="w-3.5 h-3.5 text-[#A95570]" />
                     <span>{item.city}, {item.province}</span>
                   </div>
@@ -218,14 +218,14 @@ export const MemberDirectoryPage: React.FC = () => {
               </div>
 
               {/* Education & Bio snippet */}
-              <div className="space-y-2 text-xs text-[#777078] border-t border-[#F0E7E9] pt-3">
+              <div className="space-y-2 text-sm text-[#5B5560] border-t border-[#F0E7E9] pt-3">
                 {item.education && (
                   <div className="flex items-center gap-1.5 font-medium text-[#29252A]">
                     <GraduationCap className="w-3.5 h-3.5 text-[#A95570]" />
                     <span className="truncate">{item.education}</span>
                   </div>
                 )}
-                <p className="line-clamp-2 leading-relaxed italic text-[11px]">
+                <p className="line-clamp-2 leading-relaxed italic text-xs">
                   "{item.bio || 'Berniat mencari pasangan yang shalih/shalihah untuk membangun rumah tangga barakah.'}"
                 </p>
               </div>
@@ -233,7 +233,7 @@ export const MemberDirectoryPage: React.FC = () => {
               {/* Action Button */}
               <Link
                 to={`/login`}
-                className="w-full py-2.5 rounded-xl bg-[#FFF5F7] hover:bg-[#A95570] text-[#A95570] hover:text-white font-semibold text-xs text-center border border-[#F7E6EA] hover:border-[#A95570] transition flex items-center justify-center gap-1.5"
+                className="w-full py-3 rounded-xl bg-[#FFF5F7] hover:bg-[#A95570] text-[#A95570] hover:text-white font-semibold text-sm text-center border border-[#F7E6EA] hover:border-[#A95570] transition flex items-center justify-center gap-1.5"
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>Masuk untuk Ajukan Taaruf</span>
@@ -248,12 +248,12 @@ export const MemberDirectoryPage: React.FC = () => {
         <h3 className="font-serif-editorial text-xl font-bold text-[#29252A]">
           Ingin Profilmu Ditampilkan & Mulai Menemukan Jodoh?
         </h3>
-        <p className="text-xs text-[#777078] max-w-lg mx-auto">
+        <p className="text-sm text-[#5B5560] max-w-lg mx-auto">
           Daftarkan akunmu dalam 2 menit. Dapatkan Free Trial 7 Hari untuk menyusun CV Taaruf lengkap dan menjelajahi seluruh profil anggota.
         </p>
         <Link
           to="/register"
-          className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#A95570] text-white font-semibold text-xs hover:bg-[#92435b] transition"
+          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#A95570] text-white font-bold text-base hover:bg-[#92435b] transition"
         >
           <span>Daftar Akun Gratis Sekarang</span>
           <ArrowRight className="w-3.5 h-3.5" />

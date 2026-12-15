@@ -92,7 +92,7 @@ export const SuratCintaPage: React.FC = () => {
           <h1 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-[#29252A]">
             Surat Cinta untuk Jodoh Impian
           </h1>
-          <p className="text-xs text-[#777078] max-w-xl">
+          <p className="text-xs text-[#5B5560] max-w-xl">
             Ruang privat untuk menuliskan doa, refleksi, dan harapan bagi calon pendamping hidupmu kelak. Bisa disimpan untuk diri sendiri atau dibagikan secara anonim.
           </p>
         </div>
@@ -113,7 +113,7 @@ export const SuratCintaPage: React.FC = () => {
           className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
             activeTab === 'my'
               ? 'bg-[#A95570] text-white shadow-xs'
-              : 'text-[#777078] hover:bg-[#FFF5F7]'
+              : 'text-[#5B5560] hover:bg-[#FFF5F7]'
           }`}
         >
           <Lock className="w-3.5 h-3.5" />
@@ -125,7 +125,7 @@ export const SuratCintaPage: React.FC = () => {
           className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl text-xs font-bold transition ${
             activeTab === 'public'
               ? 'bg-[#A95570] text-white shadow-xs'
-              : 'text-[#777078] hover:bg-[#FFF5F7]'
+              : 'text-[#5B5560] hover:bg-[#FFF5F7]'
           }`}
         >
           <Globe className="w-3.5 h-3.5" />
@@ -143,7 +143,7 @@ export const SuratCintaPage: React.FC = () => {
             <h3 className="font-serif-editorial text-lg font-bold text-[#29252A]">
               Jurnal Surat Anda Masih Kosong
             </h3>
-            <p className="text-xs text-[#777078] max-w-md mx-auto">
+            <p className="text-xs text-[#5B5560] max-w-md mx-auto">
               Tuliskan doa atau unek-unek hatimu untuk belahan jiwa yang saat ini masih dirahasiakan Allah di Lauhul Mahfudz.
             </p>
             <button
@@ -162,7 +162,7 @@ export const SuratCintaPage: React.FC = () => {
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] text-[#777078] flex items-center gap-1">
+                    <span className="text-[10px] text-[#5B5560] flex items-center gap-1">
                       <Calendar className="w-3 h-3 text-[#A95570]" />
                       {new Date(letter.created_at).toLocaleDateString('id-ID', {
                         day: 'numeric',
@@ -175,7 +175,7 @@ export const SuratCintaPage: React.FC = () => {
                     <span
                       className={`text-[9px] font-bold px-2 py-0.5 rounded-full uppercase flex items-center gap-1 ${
                         letter.mode === 'private'
-                          ? 'bg-neutral-100 text-[#777078]'
+                          ? 'bg-neutral-100 text-[#5B5560]'
                           : letter.mode === 'anonymous_public'
                           ? 'bg-[#FFF0F3] text-[#A95570]'
                           : 'bg-purple-50 text-purple-700'
@@ -207,7 +207,7 @@ export const SuratCintaPage: React.FC = () => {
                 </div>
 
                 <div className="pt-2 border-t border-[#F0E7E9] flex items-center justify-between">
-                  <span className="text-[11px] text-[#777078] flex items-center gap-1">
+                  <span className="text-[11px] text-[#5B5560] flex items-center gap-1">
                     <Heart className="w-3.5 h-3.5 text-[#A95570] fill-[#F7E6EA]" />
                     {letter.likes_count} Mengaminkan
                   </span>
@@ -237,7 +237,7 @@ export const SuratCintaPage: React.FC = () => {
                   <span className="text-[10px] font-bold text-[#A95570] bg-[#FFF5F7] px-2.5 py-0.5 rounded-full">
                     ✍️ {letter.pen_name || 'Hamba Allah (Anonim)'}
                   </span>
-                  <span className="text-[10px] text-[#777078]">
+                  <span className="text-[10px] text-[#5B5560]">
                     {new Date(letter.created_at).toLocaleDateString('id-ID')}
                   </span>
                 </div>
@@ -255,7 +255,7 @@ export const SuratCintaPage: React.FC = () => {
                 <button
                   onClick={() => handleLike(letter.id)}
                   className={`flex items-center gap-1.5 text-xs font-semibold transition ${
-                    letter.user_has_liked ? 'text-[#A95570]' : 'text-[#777078] hover:text-[#A95570]'
+                    letter.user_has_liked ? 'text-[#A95570]' : 'text-[#5B5560] hover:text-[#A95570]'
                   }`}
                 >
                   <Heart
@@ -287,7 +287,7 @@ export const SuratCintaPage: React.FC = () => {
               <h3 className="font-serif-editorial text-2xl font-bold text-[#29252A]">
                 Tulis Surat untuk Jodoh Impian
               </h3>
-              <p className="text-xs text-[#777078]">
+              <p className="text-xs text-[#5B5560]">
                 Tumpahkan harapan, doa, dan kalimat terindah yang ingin kamu sampaikan kelak saat akad tiba.
               </p>
             </div>
@@ -325,7 +325,7 @@ export const SuratCintaPage: React.FC = () => {
                     className={`p-3 rounded-xl border cursor-pointer flex flex-col justify-between transition ${
                       mode === 'private'
                         ? 'border-[#A95570] bg-[#FFF5F7] text-[#A95570]'
-                        : 'border-[#F0E7E9] text-[#777078] hover:bg-neutral-50'
+                        : 'border-[#F0E7E9] text-[#5B5560] hover:bg-neutral-50'
                     }`}
                   >
                     <input
@@ -345,7 +345,7 @@ export const SuratCintaPage: React.FC = () => {
                     className={`p-3 rounded-xl border cursor-pointer flex flex-col justify-between transition ${
                       mode === 'anonymous_public'
                         ? 'border-[#A95570] bg-[#FFF5F7] text-[#A95570]'
-                        : 'border-[#F0E7E9] text-[#777078] hover:bg-neutral-50'
+                        : 'border-[#F0E7E9] text-[#5B5560] hover:bg-neutral-50'
                     }`}
                   >
                     <input
@@ -365,7 +365,7 @@ export const SuratCintaPage: React.FC = () => {
                     className={`p-3 rounded-xl border cursor-pointer flex flex-col justify-between transition ${
                       mode === 'pen_name'
                         ? 'border-[#A95570] bg-[#FFF5F7] text-[#A95570]'
-                        : 'border-[#F0E7E9] text-[#777078] hover:bg-neutral-50'
+                        : 'border-[#F0E7E9] text-[#5B5560] hover:bg-neutral-50'
                     }`}
                   >
                     <input
@@ -401,7 +401,7 @@ export const SuratCintaPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setComposerOpen(false)}
-                  className="px-4 py-2.5 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#777078]"
+                  className="px-4 py-2.5 rounded-xl border border-[#F0E7E9] text-xs font-semibold text-[#5B5560]"
                 >
                   Batal
                 </button>
